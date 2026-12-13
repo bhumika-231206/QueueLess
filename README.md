@@ -6,11 +6,11 @@ QueueLess is a predictive queue intelligence portfolio project investigating
 waiting-time forecasts, crowd levels, recommended visiting times, and operational
 analytics for businesses.
 
-**Status:** Phase 1B QueueSim implemented and validated. Typed contracts, a SimPy
-engine, seven configurable scenario profiles, exact state-integral metrics, and a
-command-line demonstration are available. The 183-test suite includes replicated
-M/M/1 and Little's-law checks. No bulk research datasets, trained models, API,
-frontend, or real-world predictive results exist.
+**Status:** Phase 1C provides strict CSV/Parquet datasets, versioned manifests,
+run-isolated splits, structural quality reports and privacy-preserving ingestion.
+QueueSim and all Phase 1A contracts remain available. Only the approved synthetic
+pilot and its temporary repeat are generated; the full research dataset is blocked.
+No trained models, API, frontend or real-world predictive results exist.
 
 ## Research question
 
@@ -22,7 +22,7 @@ real-world predictive performance will be reported separately.
 ## Local development (Windows PowerShell)
 
 Use the existing Python 3.12 `.venv` from the repository root. No environment
-activation, Node.js, Docker, paid API, or GitHub Codespaces is needed for Phase 1B.
+activation, Node.js, Docker, paid API, or GitHub Codespaces is needed for Phase 1C.
 
 ```powershell
 & .\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements/windows-py312.lock
@@ -61,7 +61,8 @@ no dataset files. Other scenario choices: `quiet_afternoon`, `lunch_rush`,
 The library entry point is `queueless.simulation.simulate`. Use `summary_only=True`
 to omit returned traces/observations while still constructing and validating
 observations internally. Exact percentiles require per-customer state; this is not
-a constant-memory streaming mode. Full mode retains events and observations.
+a constant-memory streaming mode. Full mode retains events and observations. Use `retain_events=False` with
+`summary_only=False` to retain validated observations without event traces.
 
 For fast development checks, run `python -m pytest -m "not statistical"` through
 the explicit `.venv\Scripts\python.exe` interpreter. Plain pytest includes the full
@@ -115,3 +116,28 @@ will assess real-world performance separately from simulator benchmarks.
 - [Scientific validation and measured results](docs/SIMULATION_VALIDATION.md)
 - [Dependency lock and platform limitations](docs/DEPENDENCIES.md)
 - [Development instructions](AGENTS.md)
+
+## Dataset pipeline
+
+The hash lock includes PyArrow; the portable optional extra is `datasets`. The pilot
+command refuses existing destinations. Review the fixed configuration before creating
+another version. Full research generation is disabled even if its config is supplied.
+
+```powershell
+& .\.venv\Scripts\python.exe -m queueless.data generate --config configs/datasets/pilot_v1.json --output data/synthetic/queueless-pilot-v1
+& .\.venv\Scripts\python.exe -m queueless.data validate data/synthetic/queueless-pilot-v1
+& .\.venv\Scripts\python.exe -m queueless.data inspect data/synthetic/queueless-pilot-v1
+& .\.venv\Scripts\python.exe -m queueless.data quality data/synthetic/queueless-pilot-v1
+```
+
+The generated bundle contains CSV, Parquet, splits, quality reports and a checksummed
+manifest. It is ignored by Git. `tools/verify_pilot.py` generates into that same new
+path, validates a temporary repeat, removes the repeat and records structural evidence;
+it must not be rerun against an existing dataset. The header-only real template is
+`templates/real_observations.csv`; no real records have been collected.
+
+- [Dataset architecture, formats and split design](docs/DATASET_PIPELINE.md)
+- [Synthetic dataset card](docs/DATASET_CARD.md)
+- [Actual pilot report](docs/PILOT_DATASET_REPORT.md)
+- [Machine-readable pilot evidence](docs/PILOT_EVIDENCE.json)
+- [Future observation collection procedure](docs/DATA_COLLECTION_GUIDE.md)

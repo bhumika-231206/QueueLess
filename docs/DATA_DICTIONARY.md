@@ -4,7 +4,8 @@
 
 Phase 1A established typed in-memory contracts and validation. Phase 1B QueueSim now
 produces validated observations in memory for bounded demonstrations and scientific
-checks. No bulk research datasets or real observations are collected. Handwritten
+checks. Phase 1C exports the approved synthetic pilot with strict CSV/Parquet
+round trips. No full research dataset or real observations are collected. Handwritten
 fixtures remain contract examples, distinct from measured simulation results.
 
 Initial observation schema: **1.0.0**, exported as `OBSERVATION_SCHEMA_VERSION`.
@@ -242,3 +243,29 @@ The correction/residual is unavailable when cohort waiting targets remain censor
 An empty cohort has no mean wait, although its zero total waiting contribution and
 carry-in correction can still be evaluated. No exact finite-window uncorrected
 equality or real-world accuracy is claimed.
+
+## Phase 1C persistence and feature boundaries
+
+CSV and Parquet persist the existing 16 observation fields without adding derived
+target columns. CSV UTC timestamps have six fractional digits and a Z suffix; empty
+optional cells are None. Parquet uses UTC microsecond timestamps, nullable int64
+counts, validated enum strings and explicit schema metadata. Bundle/config versions
+are independent of observation schema 1.0.0. See DATASET_PIPELINE for migration rules.
+
+| Information category | Treatment |
+| --- | --- |
+| Current arrival timestamp, measured queue length, operational/busy counters | Existing arrival allowlist only, subject to prediction-time availability |
+| Past arrival/service aggregates | Future transforms; require past-only availability and training-only fitting |
+| Service start/end, observation end, abandonment and outcome | Targets/censoring/post-outcome evidence; excluded from predictors |
+| Observation/location/run/scenario IDs, seeds, fingerprints, source/schema | Provenance/grouping; never automatically selected as model features |
+
+No new transformations are implemented. The existing extractor rejects an origin
+before arrival; current-arrival state is not known 15/30/60 minutes earlier. Planned
+staffing is distinct from future realized operational counts. Real measurement latency
+needs explicit treatment before forecasting. The model-input allowlist is unchanged.
+
+Quality reports distinguish known waits, right-censored waits, still in service,
+completed, abandoned and unknown. Known wait is a target-availability count, not a
+mutually exclusive outcome; it overlaps in-service and completed. Reports include
+all configurations, families and partitions, including zero-row groups. Missingness
+is per raw field; it is not equivalent to sensor failure or unknown outcome.

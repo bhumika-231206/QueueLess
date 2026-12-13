@@ -2,8 +2,8 @@
 
 ## Status and decision context
 
-This document separates implemented Phase 1A contracts and Phase 1B QueueSim from
-the intended application architecture. The project uses Windows and the existing
+This document separates implemented Phase 1A contracts, Phase 1B QueueSim and
+Phase 1C dataset engineering from the intended application architecture. The project uses Windows and the existing
 Python 3.12 environment. No bulk research dataset, ML model, API, or frontend exists.
 
 ## Decisions
@@ -53,7 +53,7 @@ features, seed/run/provenance metadata, and SHA-256 configuration fingerprints.
 `data.validation` performs in-memory cross-record checks. `tests/unit` covers these
 contracts, while the existing smoke test covers editable installation. Other listed
 modules remain planned except for the Phase 1B simulation package described below.
-No file ingestion adapter exists.
+Phase 1C now includes a strict CSV ingestion adapter with collection-session metadata.
 
 ## Phase 1B QueueSim
 
@@ -77,7 +77,8 @@ There is no replacement event heap or mutation of private SimPy Resource capacit
 | validation | Bounded replicated benchmark and distribution diagnostics |
 | __main__ | One-scenario CLI with explicit metric units |
 
-The engine imports the domain/data layers; domain/data do not import SimPy or NumPy.
+The engine imports domain and data.validation; domain/data.validation do not import
+SimPy or NumPy. Phase 1C data orchestration imports the simulation entry point.
 Every result builds existing observations and passes collection validation. Summary
 mode discards those objects after validation and avoids event trace retention, while
 retaining raw per-customer state during execution for exact quantiles. Memory is
@@ -163,3 +164,18 @@ See [DATA_DICTIONARY](DATA_DICTIONARY.md) for implemented contracts and limitati
 [SIMULATION_VALIDATION](SIMULATION_VALIDATION.md) for actual benchmark evidence,
 [PROJECT_PLAN](PROJECT_PLAN.md) for the research and pilot protocols, and
 [PROGRESS](PROGRESS.md) for actual implemented capabilities and validation.
+
+## Phase 1C dataset engineering
+
+Dataset orchestration wraps existing domain contracts, never duplicates them. Strict
+serializers, run-level split assignments, manifests and structural quality form a
+separate data layer. PyArrow is optional for core simulation but required for dataset
+commands. CSV/Parquet are both written and compared to the original observations.
+Generation stages files and publishes only after domain/integrity checks. No database,
+API, frontend or ML dependency is introduced.
+
+Fixed global replication indices prevent stream reuse across configurations. Behavioral
+identity supplements the existing full configuration fingerprint to catch relabeled
+held-out duplicates. Observation-only retention preserves results and drops event
+traces. See DATASET_PIPELINE for module boundaries, memory limitations, logical identity,
+strict formats and future four-part research splits.

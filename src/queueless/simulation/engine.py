@@ -65,6 +65,7 @@ def simulate(
     replication_index: int = 0,
     origin: datetime = datetime(2026, 1, 1, tzinfo=UTC),
     summary_only: bool = False,
+    retain_events: bool = True,
     arrival_schedule: Iterable[float] | None = None,
     service_sampler: Callable[[ServiceCounterConfig, int], float] | None = None,
 ) -> SimulationResult:
@@ -121,7 +122,7 @@ def simulate(
             all(c.operational for c in counters if c.customer is not None),
             "busy counter is unavailable",
         )
-        if not summary_only:
+        if not summary_only and retain_events:
             events.append(
                 SimulationEvent(
                     float(env.now),

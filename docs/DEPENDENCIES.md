@@ -6,10 +6,10 @@ Windows x86-64, CPython 3.12.10. New runtime dependencies: NumPy 2.5.5 and SimPy
 4.1.2. Setuptools 80.10.2 is now installed in the existing venv to support an editable
 build without an unpinned isolated build environment. No environment was recreated.
 
-`requirements/windows-py312.lock` pins all 11 third-party distributions, including
+`requirements/windows-py312.lock` pins all 12 third-party distributions, including
 pytest/Ruff dependencies, pip, and setuptools, with SHA-256 hashes of actual downloaded
 wheels. QueueLess itself remains a local editable project and is installed separately.
-The lock contains platform-specific Windows wheels for NumPy and Ruff. The portable
+The lock contains platform-specific Windows wheels for NumPy, PyArrow and Ruff. The portable
 dependency intent remains in pyproject.toml; do not use this lock as a Linux lock.
 
 ## Installation in the existing environment
@@ -56,3 +56,13 @@ resolved wheel hashes, installation validation, and deterministic/statistical ch
 No Linux run, cross-platform reproducibility, or bitwise equivalence across NumPy
 versions is claimed. Exact hashes improve artifact reproducibility; they do not
 replace code revision, seed strategy, configuration fingerprint, or platform records.
+
+## Phase 1C addition
+
+PyArrow 26.0.1 (CPython 3.12 Windows x86-64 wheel) is the sole new distribution.
+The optional `datasets` extra expresses portable intent (`pyarrow>=18,<27`); the
+verified lock selects the exact tested artifact. No pandas or timezone package is
+required: UTC decoding uses standard-library integer-microsecond conversion.
+All other installed versions are unchanged. The lock was regenerated from actual
+wheel SHA-256 hashes and verified with the `--ignore-installed --dry-run` command
+above; editable reinstall used `--no-deps --no-build-isolation`.

@@ -7,9 +7,9 @@ crowd estimates, optimal visiting-time recommendations, and operational analytic
 The research objective is to test whether a hybrid of queueing theory and ML can
 outperform analytical and standalone ML baselines. No improvement is presumed.
 
-Phases 0 and 1A are complete. Phase 1B QueueSim engine, bounded demonstrations,
-statistical validation, dependency locking, and documentation are authorized. Bulk
-research datasets, ML, APIs, frontend, abandonment simulation, Node.js, paid APIs,
+Phases 0, 1A and 1B are complete. Phase 1C dataset engineering, PyArrow, pilot
+generation and a temporary reproducibility repeat are authorized. Full research
+dataset generation, ML, APIs, frontend, abandonment simulation, Node.js, paid APIs,
 Codespaces, commits, and pushes remain outside this approval.
 
 ## Phases and acceptance criteria
@@ -19,6 +19,7 @@ Codespaces, commits, and pushes remain outside this approval.
 | 0: Foundation | Documentation, package, tooling, smoke test | Existing venv works; editable import, pytest, Ruff and dependency checks pass; actual versions and outcomes recorded |
 | 1A: Contracts and design | Typed schema, validation, provenance, feature allowlist, engine specification | Domain/collection tests, stable fingerprints, documented censoring/abandonment and horizon semantics |
 | 1B: Simulation engine | SimPy execution using approved contracts | Seeded independent replications, event/FIFO invariants, warm-up and closing policies verified before research data generation |
+| 1C: Dataset engineering | Strict CSV/Parquet bundles, manifests, fixed splits and approved pilot | Round-trip and repeat equality, structural quality, measured resource report and preserved tests |
 | 2: Analytical baselines | Historical and queueing-theory estimates | Formula assumptions, units, stability conditions, and baseline errors checked |
 | 3: ML and hybrid research | Features, standalone ML, residual hybrid, evaluation | Leakage-safe splits, comparable information, held-out results with variability and reproducible artifacts |
 | 4: Backend | FastAPI, SQLite, forecast/recommendation services | Contract and integration tests; versioned inference; freshness and uncertainty handling |
@@ -179,6 +180,15 @@ The exact Windows/Python 3.12 dependency lock is verified. Summary mode avoids l
 retained event traces; measured performance/memory limits are recorded. No benchmark
 was rerolled or acceptance tolerance widened. Previous progress entries remain intact.
 
-Phase 1C is not yet authorized or fully scoped. A suitable next planning step is
-versioned dataset export/ingestion, validation reports, and scenario manifests before
-controlled research dataset generation. Do not start those tasks automatically.
+Phase 1C was subsequently approved: strict CSV/Parquet export/import, versioned
+manifests, split isolation, quality reports, real-observation template/adapter and
+pilot reproducibility evidence. Preserve all previous tests and progress history.
+The full research configuration is planned only: 35 configurations, 700 independent
+runs, expected 97,105 observations, 60/10/10/20 percent train/validation/ID/OOD runs.
+Review pilot quality and resource estimates before separately authorizing that generation.
+No EDA notebooks, preprocessing fitting or model training belong to this phase.
+
+Phase 1C acceptance requires fixed seeds, source/environment digests, strict ingestion,
+all status/target distinctions, original-versus-round-trip equality, temporary repeat
+equality, actual performance measurements, preserved tests and updated hash lock.
+See DATASET_PIPELINE, DATASET_CARD and PILOT_DATASET_REPORT for implementation/evidence.

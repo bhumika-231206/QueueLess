@@ -239,3 +239,12 @@ is still constructed/validated once before release. Raw customer state and exact
 percentiles remain O(arrivals) memory per run. Sequential replication summaries are
 small; there is no bulk customer dataset export. Metadata execution time is wall
 clock and intentionally excluded from deterministic replay comparisons.
+
+## Phase 1C retention and data integration
+
+`simulate(..., retain_events=False)` retains validated observations and metrics with
+no event trace when summary_only is false. The default remains backward compatible.
+This mode is tested against full retention using identical deterministic inputs.
+The sequential dataset pipeline uses this mode; simulation still holds per-customer
+state and exact quantiles, so this is not constant-memory streaming. Arrival/service
+algorithms, scientific acceptance criteria and the observation contract are unchanged.

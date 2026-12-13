@@ -200,3 +200,13 @@ Zero median wait is genuine immediate service, not a missing-value replacement.
 - Same-seed test injections are explicitly marked but not configuration-fingerprinted.
 - No real cafeteria validation, ML accuracy, deployment readiness, or user recommendation
   effectiveness is established by these synthetic results.
+
+## Phase 1C regression verification (2026-12-14)
+
+The unchanged scientific tests were rerun with the dataset additions: all 223 tests
+passed in 76.95 seconds, including the original 183 tests. The historical benchmark
+results and acceptance criteria above, SIMULATION_RESULTS.json and
+SIMULATION_PERFORMANCE.json are preserved. This rerun does not replace those measured
+values. Observation-only retention was tested for identical observations/metrics.
+Pilot structural results are reported separately in PILOT_DATASET_REPORT.md; they
+are not evidence of real-world accuracy or a new analytical benchmark.

@@ -258,3 +258,86 @@ Phase 1B is complete. Phase 1C needs separate scoping/approval; suggested planni
 is versioned export/ingestion and validation reporting before controlled research data
 generation. No bulk research dataset, ML, API, frontend, paid API, Codespaces, or
 personal-data collection was introduced.
+
+
+## Phase 1C implementation and pilot verification - 2026-12-14
+
+### Authorization and implemented scope
+
+User approved PyArrow, dataset pipeline implementation, one synthetic pilot and a
+repeat in a temporary directory. Full research generation remains blocked. Existing
+Phase 0/1A/1B history above is preserved verbatim; all 183 tracked tests are unchanged.
+
+Implemented strict generation configuration, label-independent behavioral signatures,
+fixed run schedules and global replication/stream isolation; CSV and typed Parquet
+codecs; validated staged publication; manifest/file/source hashes; exact environment
+inventory; structural quality reports and four CLI commands. Observation-only engine
+retention preserves metrics/observations without event traces. Existing arrival-feature
+allowlist and schema 1.0.0 are unchanged. Header-only real template and session-aware
+adapter require no personal identifiers; no real observations were collected.
+
+Added DATASET_PIPELINE, DATA_COLLECTION_GUIDE, DATASET_CARD, PILOT_DATASET_REPORT and
+machine-readable PILOT_EVIDENCE. Updated architecture, dictionary, project plan,
+simulation design/validation, README, instructions and dependency procedures.
+
+### Actual verification
+
+- `python -m pytest --tb=short` through the existing .venv: **223 passed in 76.95 s**,
+  including the 183 original tests and unchanged replicated statistical criteria.
+  The earlier non-statistical run passed 214 tests before five more integrity/empty-run
+  tests were added. No seeds/tolerances were changed to make tests pass.
+- `python -m ruff check .`: all checks passed. `python -m ruff format --check .`:
+  68 files already formatted in the final check. Ruff is not a static type checker.
+- `python -m pip check`: no broken requirements found.
+- Exact-wheel lock verification with `pip install --no-index --find-links
+  .dependency_wheels --require-hashes --ignore-installed --dry-run -r
+  requirements/windows-py312.lock`: all 12 pinned distributions resolved and hashes
+  checked. Editable install `pip install -e . --no-deps --no-build-isolation` succeeded.
+- `tools/verify_pilot.py`: generated and fully validated 3,937 observations, then
+  generated/validated a temporary repeat with identical logical digest and hashes for
+  CSV, Parquet, splits and both quality artifacts. Temporary repeat removed.
+- CLI `inspect`, `validate` and `quality` succeeded on the retained pilot; validate
+  reported valid=true and record_count=3937. No full dataset generated.
+- `git diff --check`: passed; Git only noted LF/CRLF conversion warnings for two
+  source/config files. Ignore checks confirm dataset, wheel cache and .venv exclusion.
+
+Initial restricted pytest/pip operations hit external temporary-directory permissions.
+An initial functional test run then found two Parquet failures and eight fixture errors
+because Windows lacked timezone-database support. Reading UTC microseconds with the
+standard library resolved it without another dependency. Pilot staging and read-only
+CLI attempts also hit sandbox permissions; authorized outside-sandbox retries succeeded.
+The verified-empty failed staging directory was removed. No failed run is reported as
+successful. The generated bundle remains accessible under the normal user context.
+
+### Pilot outcome and measured resources
+
+Fixed seed 2026121401; 21 configurations, seven families, 28 independent runs. Expected
+3,864 observations; actual 3,937. Partitions: train 1,744 rows/14 runs, validation
+934/7, held-out test 1,259/7. All 345 unfinished records retained: 303 waiting-censored
+and 42 in service. Completed 3,592; known waits 3,634; abandoned/unknown zero. Duplicate
+IDs zero, CSV/Parquet exact logical equality and all structural checks passed.
+
+First generation: total 23.866649 s, simulation 2.293592 s, CSV 0.453707 s, Parquet
+0.236152 s, import/validation 9.200245 s, artifact checksums 0.040079 s, final integrity
+validation 10.182020 s. CSV 958,378 bytes; Parquet 204,979 bytes. Python traced peak
+7,753,994 bytes; Arrow process-lifetime pool peak 1,138,624 bytes. These exclude some
+native/interpreter allocations and are not total RSS. Temporary repeat total 20.656128 s.
+
+Linear 100k-row estimate: 606.2 s, CSV 24.34 MB plus Parquet 5.21 MB; neither runtime
+nor full-size memory/storage was measured. Source/environment/checksums and all
+configuration-level target counts are in PILOT_EVIDENCE and the bundle manifest.
+See PILOT_DATASET_REPORT for memory sensitivity, limitations and detailed tables.
+
+### Dependency inventory and next boundary
+
+Only new distribution: PyArrow 26.0.1, locked to the actual Windows CPython 3.12 wheel.
+Existing: Python 3.12.10, queueless 0.1.0 editable, numpy 2.5.5, simpy 4.1.2,
+pytest 9.2.0, ruff 0.17.7, setuptools 80.10.2, pip 25.0.1, colorama 0.4.6,
+iniconfig 2.3.1, packaging 26.4, pluggy 1.7.0 and Pygments 2.21.0.
+No environment was recreated. No pandas, timezone package, Node.js or ML dependency added.
+
+Phase 1C pilot implementation is complete. Future research config proposes 35 behavior
+configurations and 700 runs (420 train/70 validation/70 ID test/140 OOD test), expected
+97,105 rows. Review the synthetic assumptions and pilot report before separate approval
+and removal of the explicit full-generation guard. Keep ID and OOD evaluation distinct.
+No full dataset, model, EDA notebook, API, frontend, commit or push was created.

@@ -1,0 +1,1339 @@
+{
+  "version": "1.0.0",
+  "profile": "pilot",
+  "dataset_id": "queueless-pilot-v1",
+  "master_seed": 2026121401,
+  "origin": "2026-01-01T00:00:00.000000Z",
+  "scenarios": [
+    {
+      "scenario_id": "normal_weekday-A",
+      "kind": "normal_weekday",
+      "location": {
+        "location_id": "synthetic-location-f3755c17cd04",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.5
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": []
+    },
+    {
+      "scenario_id": "normal_weekday-B",
+      "kind": "normal_weekday",
+      "location": {
+        "location_id": "synthetic-location-5132ffd15637",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.4
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": []
+    },
+    {
+      "scenario_id": "normal_weekday-H",
+      "kind": "normal_weekday",
+      "location": {
+        "location_id": "synthetic-location-dc7969b8dec2",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.6
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": []
+    },
+    {
+      "scenario_id": "lunch_rush-A",
+      "kind": "lunch_rush",
+      "location": {
+        "location_id": "synthetic-location-f3755c17cd04",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 3600.0,
+          "arrivals_per_minute": 0.5
+        },
+        {
+          "start_seconds": 3600.0,
+          "end_seconds": 7200.0,
+          "arrivals_per_minute": 1.5
+        },
+        {
+          "start_seconds": 7200.0,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.5
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": []
+    },
+    {
+      "scenario_id": "lunch_rush-B",
+      "kind": "lunch_rush",
+      "location": {
+        "location_id": "synthetic-location-5132ffd15637",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 3600.0,
+          "arrivals_per_minute": 0.4
+        },
+        {
+          "start_seconds": 3600.0,
+          "end_seconds": 7200.0,
+          "arrivals_per_minute": 1.2000000000000002
+        },
+        {
+          "start_seconds": 7200.0,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.4
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": []
+    },
+    {
+      "scenario_id": "lunch_rush-H",
+      "kind": "lunch_rush",
+      "location": {
+        "location_id": "synthetic-location-dc7969b8dec2",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 3600.0,
+          "arrivals_per_minute": 0.6
+        },
+        {
+          "start_seconds": 3600.0,
+          "end_seconds": 7200.0,
+          "arrivals_per_minute": 1.7999999999999998
+        },
+        {
+          "start_seconds": 7200.0,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.6
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": []
+    },
+    {
+      "scenario_id": "quiet_afternoon-A",
+      "kind": "quiet_afternoon",
+      "location": {
+        "location_id": "synthetic-location-f3755c17cd04",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.25
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": []
+    },
+    {
+      "scenario_id": "quiet_afternoon-B",
+      "kind": "quiet_afternoon",
+      "location": {
+        "location_id": "synthetic-location-5132ffd15637",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.25
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": []
+    },
+    {
+      "scenario_id": "quiet_afternoon-H",
+      "kind": "quiet_afternoon",
+      "location": {
+        "location_id": "synthetic-location-dc7969b8dec2",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.3
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": []
+    },
+    {
+      "scenario_id": "arrival_burst-A",
+      "kind": "arrival_burst",
+      "location": {
+        "location_id": "synthetic-location-f3755c17cd04",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 5400.0,
+          "arrivals_per_minute": 0.5
+        },
+        {
+          "start_seconds": 5400.0,
+          "end_seconds": 6000.0,
+          "arrivals_per_minute": 2
+        },
+        {
+          "start_seconds": 6000.0,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.5
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": []
+    },
+    {
+      "scenario_id": "arrival_burst-B",
+      "kind": "arrival_burst",
+      "location": {
+        "location_id": "synthetic-location-5132ffd15637",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0,
+          "end_seconds": 3600,
+          "arrivals_per_minute": 0.4
+        },
+        {
+          "start_seconds": 3600,
+          "end_seconds": 3900,
+          "arrivals_per_minute": 2
+        },
+        {
+          "start_seconds": 3900,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.4
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": []
+    },
+    {
+      "scenario_id": "arrival_burst-H",
+      "kind": "arrival_burst",
+      "location": {
+        "location_id": "synthetic-location-dc7969b8dec2",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0,
+          "end_seconds": 6600,
+          "arrivals_per_minute": 0.6
+        },
+        {
+          "start_seconds": 6600,
+          "end_seconds": 7800,
+          "arrivals_per_minute": 2
+        },
+        {
+          "start_seconds": 7800,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.6
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": []
+    },
+    {
+      "scenario_id": "counter_breakdown-A",
+      "kind": "counter_breakdown",
+      "location": {
+        "location_id": "synthetic-location-f3755c17cd04",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.75
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": [
+        {
+          "at_seconds": 5400.0,
+          "counter_id": "counter-1",
+          "operational": false
+        },
+        {
+          "at_seconds": 7200.0,
+          "counter_id": "counter-1",
+          "operational": true
+        }
+      ]
+    },
+    {
+      "scenario_id": "counter_breakdown-B",
+      "kind": "counter_breakdown",
+      "location": {
+        "location_id": "synthetic-location-5132ffd15637",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.6000000000000001
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": [
+        {
+          "at_seconds": 3600,
+          "counter_id": "counter-1",
+          "operational": false
+        },
+        {
+          "at_seconds": 4500,
+          "counter_id": "counter-1",
+          "operational": true
+        }
+      ]
+    },
+    {
+      "scenario_id": "counter_breakdown-H",
+      "kind": "counter_breakdown",
+      "location": {
+        "location_id": "synthetic-location-dc7969b8dec2",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.8999999999999999
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": [
+        {
+          "at_seconds": 6000,
+          "counter_id": "counter-1",
+          "operational": false
+        },
+        {
+          "at_seconds": 9600,
+          "counter_id": "counter-1",
+          "operational": true
+        }
+      ]
+    },
+    {
+      "scenario_id": "understaffing-A",
+      "kind": "understaffing",
+      "location": {
+        "location_id": "synthetic-location-b6a3fbaf6101",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": false
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.75
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": []
+    },
+    {
+      "scenario_id": "understaffing-B",
+      "kind": "understaffing",
+      "location": {
+        "location_id": "synthetic-location-2a2182a5d3d0",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": false
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.6000000000000001
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": []
+    },
+    {
+      "scenario_id": "understaffing-H",
+      "kind": "understaffing",
+      "location": {
+        "location_id": "synthetic-location-cbaf10d1ff0d",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": false
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.8999999999999999
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": []
+    },
+    {
+      "scenario_id": "weekend-A",
+      "kind": "weekend",
+      "location": {
+        "location_id": "synthetic-location-f3755c17cd04",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "exponential",
+              "mean_seconds": 180,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 3600.0,
+          "arrivals_per_minute": 0.25
+        },
+        {
+          "start_seconds": 3600.0,
+          "end_seconds": 7200.0,
+          "arrivals_per_minute": 0.5
+        },
+        {
+          "start_seconds": 7200.0,
+          "end_seconds": 10800.0,
+          "arrivals_per_minute": 0.75
+        },
+        {
+          "start_seconds": 10800.0,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.25
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": []
+    },
+    {
+      "scenario_id": "weekend-B",
+      "kind": "weekend",
+      "location": {
+        "location_id": "synthetic-location-5132ffd15637",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "deterministic",
+              "mean_seconds": 120,
+              "coefficient_of_variation": null
+            },
+            "initially_operational": true
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 3600.0,
+          "arrivals_per_minute": 0.25
+        },
+        {
+          "start_seconds": 3600.0,
+          "end_seconds": 7200.0,
+          "arrivals_per_minute": 0.4
+        },
+        {
+          "start_seconds": 7200.0,
+          "end_seconds": 10800.0,
+          "arrivals_per_minute": 0.6000000000000001
+        },
+        {
+          "start_seconds": 10800.0,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.25
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": []
+    },
+    {
+      "scenario_id": "weekend-H",
+      "kind": "weekend",
+      "location": {
+        "location_id": "synthetic-location-dc7969b8dec2",
+        "timezone_label": "UTC",
+        "counters": [
+          {
+            "counter_id": "counter-1",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-2",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          },
+          {
+            "counter_id": "counter-3",
+            "service_time": {
+              "distribution": "lognormal",
+              "mean_seconds": 240,
+              "coefficient_of_variation": 1.0
+            },
+            "initially_operational": true
+          }
+        ],
+        "discipline": "FIFO"
+      },
+      "duration_seconds": 14400,
+      "arrival_segments": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 3600.0,
+          "arrivals_per_minute": 0.3
+        },
+        {
+          "start_seconds": 3600.0,
+          "end_seconds": 7200.0,
+          "arrivals_per_minute": 0.6
+        },
+        {
+          "start_seconds": 7200.0,
+          "end_seconds": 10800.0,
+          "arrivals_per_minute": 0.8999999999999999
+        },
+        {
+          "start_seconds": 10800.0,
+          "end_seconds": 14400,
+          "arrivals_per_minute": 0.3
+        }
+      ],
+      "warmup_seconds": 0,
+      "closing_policy": "censor",
+      "max_drain_seconds": 0,
+      "availability_events": []
+    }
+  ],
+  "runs": [
+    {
+      "scenario_id": "normal_weekday-A",
+      "replication_index": 0,
+      "partition": "train"
+    },
+    {
+      "scenario_id": "normal_weekday-A",
+      "replication_index": 1,
+      "partition": "validation"
+    },
+    {
+      "scenario_id": "normal_weekday-B",
+      "replication_index": 2,
+      "partition": "train"
+    },
+    {
+      "scenario_id": "normal_weekday-H",
+      "replication_index": 3,
+      "partition": "test"
+    },
+    {
+      "scenario_id": "lunch_rush-A",
+      "replication_index": 4,
+      "partition": "train"
+    },
+    {
+      "scenario_id": "lunch_rush-A",
+      "replication_index": 5,
+      "partition": "validation"
+    },
+    {
+      "scenario_id": "lunch_rush-B",
+      "replication_index": 6,
+      "partition": "train"
+    },
+    {
+      "scenario_id": "lunch_rush-H",
+      "replication_index": 7,
+      "partition": "test"
+    },
+    {
+      "scenario_id": "quiet_afternoon-A",
+      "replication_index": 8,
+      "partition": "train"
+    },
+    {
+      "scenario_id": "quiet_afternoon-A",
+      "replication_index": 9,
+      "partition": "validation"
+    },
+    {
+      "scenario_id": "quiet_afternoon-B",
+      "replication_index": 10,
+      "partition": "train"
+    },
+    {
+      "scenario_id": "quiet_afternoon-H",
+      "replication_index": 11,
+      "partition": "test"
+    },
+    {
+      "scenario_id": "arrival_burst-A",
+      "replication_index": 12,
+      "partition": "train"
+    },
+    {
+      "scenario_id": "arrival_burst-A",
+      "replication_index": 13,
+      "partition": "validation"
+    },
+    {
+      "scenario_id": "arrival_burst-B",
+      "replication_index": 14,
+      "partition": "train"
+    },
+    {
+      "scenario_id": "arrival_burst-H",
+      "replication_index": 15,
+      "partition": "test"
+    },
+    {
+      "scenario_id": "counter_breakdown-A",
+      "replication_index": 16,
+      "partition": "train"
+    },
+    {
+      "scenario_id": "counter_breakdown-A",
+      "replication_index": 17,
+      "partition": "validation"
+    },
+    {
+      "scenario_id": "counter_breakdown-B",
+      "replication_index": 18,
+      "partition": "train"
+    },
+    {
+      "scenario_id": "counter_breakdown-H",
+      "replication_index": 19,
+      "partition": "test"
+    },
+    {
+      "scenario_id": "understaffing-A",
+      "replication_index": 20,
+      "partition": "train"
+    },
+    {
+      "scenario_id": "understaffing-A",
+      "replication_index": 21,
+      "partition": "validation"
+    },
+    {
+      "scenario_id": "understaffing-B",
+      "replication_index": 22,
+      "partition": "train"
+    },
+    {
+      "scenario_id": "understaffing-H",
+      "replication_index": 23,
+      "partition": "test"
+    },
+    {
+      "scenario_id": "weekend-A",
+      "replication_index": 24,
+      "partition": "train"
+    },
+    {
+      "scenario_id": "weekend-A",
+      "replication_index": 25,
+      "partition": "validation"
+    },
+    {
+      "scenario_id": "weekend-B",
+      "replication_index": 26,
+      "partition": "train"
+    },
+    {
+      "scenario_id": "weekend-H",
+      "replication_index": 27,
+      "partition": "test"
+    }
+  ]
+}

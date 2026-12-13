@@ -1,0 +1,1 @@
+observation_id,location_id,arrival_time,observation_end_time,queue_length_at_arrival,active_counters,source_type,outcome_status,service_start_time,service_end_time,abandonment_time,busy_counters_at_arrival,scenario_id,run_id,incomplete_reason,schema_version

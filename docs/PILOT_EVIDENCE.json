@@ -1,0 +1,470 @@
+{
+  "dataset_id": "queueless-pilot-v1",
+  "expected_observations": 3864.0,
+  "actual_observations": 3937,
+  "runs": 28,
+  "configurations": 21,
+  "runs_by_partition": {
+    "train": 14,
+    "validation": 7,
+    "test": 7
+  },
+  "master_seed": 2026121401,
+  "logical_digest": "5664c2e65313cd950743995927dcadad6353484cc5586ae6f4c6ac459091203e",
+  "observation_digest": "397ac97751507534555bf02d3177c17232eafc168977f1febcb795d00801c31f",
+  "source": {
+    "revision": "d1dcb8fc597cd82c2e2bc784eb54e275d3705424",
+    "dirty": true,
+    "files": {
+      "pyproject.toml": "6672db8753fa7080e3609fb0e8c5f1fc27020fe61f465b161dba699b59bbc37b",
+      "src/queueless/__init__.py": "fe91e5d1a6f01ad74589fa424e83d146fd3a3c385696513e74ee108045975c3a",
+      "src/queueless/data/__init__.py": "ad12799cb685bc93bec5a2e37c9b740f5df2791a904add31c3f4bb49411d2b52",
+      "src/queueless/data/__main__.py": "0b205fae5fbcce7516a20386ed4d5ff36080ecb12e462cdbe465ce0170d51656",
+      "src/queueless/data/bundle.py": "94fe2dfb8c7cda604283d4e4c6fa210e8e598f282270bfe836bf1dbb753ef261",
+      "src/queueless/data/configuration.py": "3e57a8739d14168164ae278ebecafa86efa5f4ddc3a4677ab48c1c028ebde1cf",
+      "src/queueless/data/csv_io.py": "0b3a3f5ce901422974fdd7aaae4b4f81717627ba501f6fb977be80ebf66c72c7",
+      "src/queueless/data/generation.py": "80cc73051e839fd99f1f59ed62f5d41e2df9ef3b75bb52c04218edf2d84c7324",
+      "src/queueless/data/ingestion.py": "7f675b6b663eea11756baa610d5947848e63570950797959ab46c30e448732fd",
+      "src/queueless/data/manifests.py": "620c899fc2d1cb6e95d9501f7889258abb10f51e5fbf4577e774492765744465",
+      "src/queueless/data/parquet_io.py": "92debbe8d13396af53a7fb9eb068f4d0b95f4c2e0003983442d072243fa24f5d",
+      "src/queueless/data/quality.py": "96135870889bc75b3cbcff4349eb282b11d4374d011938da8891dec7be283889",
+      "src/queueless/data/serialization.py": "63546700b8c713f3faf1f3ab4461949617465ca02ceccc08c958afcb3afe9d2b",
+      "src/queueless/data/splits.py": "f8a784e2f8a6348b877a36cbd879baa8dde28473f0b945986bb964a0086f16c1",
+      "src/queueless/data/validation.py": "f8bfecbbdb76a4df48f41be6768c4ddcc63ba7b31a33b579d1c4df95cc36526c",
+      "src/queueless/domain/__init__.py": "c3ac65774e642319e96e64f63ff9f3046f5491fd8e88a90efee01fcd691c5601",
+      "src/queueless/domain/configuration.py": "c8aed8d82106b1893d23aac4ae74f4e961990301e351393632b68f7eaf418863",
+      "src/queueless/domain/enums.py": "23e302b547667afb2aca16a1f10730d50f27ecd83a5bee06d79d9b2fba19b783",
+      "src/queueless/domain/observations.py": "ca670f69a6d05359ee0bca4546bbd7e59b8f97d329373a89b9a551604bbb30dd",
+      "src/queueless/domain/provenance.py": "e073c0074292c434a2bebe29ea310c33925ca02d97c05afccf277b95331d38f3",
+      "src/queueless/domain/validation.py": "23b06de5288e97a3ff63c162e877c5bc58b0876c18679cdd39368ee76c64d682",
+      "src/queueless/simulation/__init__.py": "d609fe2962caa3e7694a7324ea4e6d8168241ec9245d6e062bd9fb6dd1825924",
+      "src/queueless/simulation/__main__.py": "1fba7b1ac2769a01f8d66a62d9fe6e53676d946aea97e6b8ccf19fb34857857e",
+      "src/queueless/simulation/arrivals.py": "7d6ef1f0e91b72a235a206f379e6a54168ee1a560c88b0e11a706ef6c58fe7aa",
+      "src/queueless/simulation/counters.py": "5fe4515f8b65928b966666b8df68b7683c7ed94b7c17247862cb035c20ca851a",
+      "src/queueless/simulation/engine.py": "bb644d32d2bed6fbe8fe997b035f868427ad0e42c841b33d6b228f8591349f88",
+      "src/queueless/simulation/metrics.py": "dc1fc745ef48d62d3a7f8513de8a72d9d029fea11866db39ea816a92908a4484",
+      "src/queueless/simulation/queue.py": "b7e48d00092aa45748e2fb9b69718030b36e3eee992d1c5455adf673605ecdd2",
+      "src/queueless/simulation/random_streams.py": "31cea19a160f466c465208916971e5eebffd5adbdaf7177d55dddc645cc4de47",
+      "src/queueless/simulation/recording.py": "56fef8d1cc6c1da3bd8459dfde6aae103096fb2ef38cd56763f129ca1d49cdcb",
+      "src/queueless/simulation/results.py": "60056bc34ed9b982e32ec8edc494ec51bbd873847e688c21eab0ff0869a2837a",
+      "src/queueless/simulation/scenarios.py": "f78162ca1149c3bac7718c0bdcc8e51ec38bb90043c1225d0965a1848b938587",
+      "src/queueless/simulation/service.py": "f201f4f18307114a55da835a0cc03d97f39965c94fa8abe80ccf529c19fb427c",
+      "src/queueless/simulation/validation.py": "d71ac0fd83a92f31ad42406cdf4de7d364135deadd4d1dfe5ec0915c6031ba40"
+    },
+    "digest": "f5021be8fb98f054615e4b66af5aeca3e6b0e8afd9ed3bbf3dd6592b709b6007"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "dependencies": {
+      "colorama": "0.4.6",
+      "iniconfig": "2.3.1",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pip": "25.0.1",
+      "pluggy": "1.7.0",
+      "pyarrow": "26.0.1",
+      "pygments": "2.21.0",
+      "pytest": "9.2.0",
+      "queueless": "0.1.0",
+      "ruff": "0.17.7",
+      "setuptools": "80.10.2",
+      "simpy": "4.1.2"
+    }
+  },
+  "lock_sha256": "d0604a8450c2b7087b4d8b7893632c6098e94ea865240e736fa9d559920d4071",
+  "files": {
+    "observations.csv": {
+      "sha256": "22bc16248770c6373f92ed38f62438bf24cb0d6c09ccd08cf5797284869533a9",
+      "bytes": 958378
+    },
+    "observations.parquet": {
+      "sha256": "8c1a53e55dcdc400efb6c6a7b7caa53ad649b92b8992858565905729e7b093eb",
+      "bytes": 204979
+    },
+    "splits.csv": {
+      "sha256": "2c24a8a7fb66c49755682f98cee80979f90826e4938e8885909827a6e3541c61",
+      "bytes": 1457
+    },
+    "quality.json": {
+      "sha256": "e02425307456fe8c8ad7f4237a15cd56fb3ba05ee0f325068ace7ebb1815f72c",
+      "bytes": 7505
+    },
+    "quality.md": {
+      "sha256": "09b7b585972a52b9d7d69e792901f16ee7ce009a666bcf0ff854dc00bb4d2ade",
+      "bytes": 441
+    }
+  },
+  "manifest_sha256": "fdb74539d70c453f7362c5042296f8191840991bd02f3f11e8526bc9aa2bc359",
+  "quality": {
+    "version": "1.0.0",
+    "totals": {
+      "observations": 3937,
+      "known_waits": 3634,
+      "right_censored_waits": 303,
+      "still_in_service": 42,
+      "completed": 3592,
+      "abandoned": 0,
+      "unknown": 0
+    },
+    "by_family": {
+      "normal_weekday": {
+        "observations": 488,
+        "known_waits": 487,
+        "right_censored_waits": 1,
+        "still_in_service": 7,
+        "completed": 480,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "lunch_rush": {
+        "observations": 738,
+        "known_waits": 681,
+        "right_censored_waits": 57,
+        "still_in_service": 5,
+        "completed": 676,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "quiet_afternoon": {
+        "observations": 278,
+        "known_waits": 278,
+        "right_censored_waits": 0,
+        "still_in_service": 4,
+        "completed": 274,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "arrival_burst": {
+        "observations": 540,
+        "known_waits": 540,
+        "right_censored_waits": 0,
+        "still_in_service": 6,
+        "completed": 534,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "counter_breakdown": {
+        "observations": 750,
+        "known_waits": 654,
+        "right_censored_waits": 96,
+        "still_in_service": 10,
+        "completed": 644,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "understaffing": {
+        "observations": 718,
+        "known_waits": 569,
+        "right_censored_waits": 149,
+        "still_in_service": 7,
+        "completed": 562,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "weekend": {
+        "observations": 425,
+        "known_waits": 425,
+        "right_censored_waits": 0,
+        "still_in_service": 3,
+        "completed": 422,
+        "abandoned": 0,
+        "unknown": 0
+      }
+    },
+    "by_configuration": {
+      "normal_weekday-A": {
+        "observations": 232,
+        "known_waits": 231,
+        "right_censored_waits": 1,
+        "still_in_service": 4,
+        "completed": 227,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "normal_weekday-B": {
+        "observations": 108,
+        "known_waits": 108,
+        "right_censored_waits": 0,
+        "still_in_service": 1,
+        "completed": 107,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "normal_weekday-H": {
+        "observations": 148,
+        "known_waits": 148,
+        "right_censored_waits": 0,
+        "still_in_service": 2,
+        "completed": 146,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "lunch_rush-A": {
+        "observations": 380,
+        "known_waits": 380,
+        "right_censored_waits": 0,
+        "still_in_service": 2,
+        "completed": 378,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "lunch_rush-B": {
+        "observations": 132,
+        "known_waits": 132,
+        "right_censored_waits": 0,
+        "still_in_service": 0,
+        "completed": 132,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "lunch_rush-H": {
+        "observations": 226,
+        "known_waits": 169,
+        "right_censored_waits": 57,
+        "still_in_service": 3,
+        "completed": 166,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "quiet_afternoon-A": {
+        "observations": 117,
+        "known_waits": 117,
+        "right_censored_waits": 0,
+        "still_in_service": 2,
+        "completed": 115,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "quiet_afternoon-B": {
+        "observations": 61,
+        "known_waits": 61,
+        "right_censored_waits": 0,
+        "still_in_service": 1,
+        "completed": 60,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "quiet_afternoon-H": {
+        "observations": 100,
+        "known_waits": 100,
+        "right_censored_waits": 0,
+        "still_in_service": 1,
+        "completed": 99,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "arrival_burst-A": {
+        "observations": 269,
+        "known_waits": 269,
+        "right_censored_waits": 0,
+        "still_in_service": 3,
+        "completed": 266,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "arrival_burst-B": {
+        "observations": 92,
+        "known_waits": 92,
+        "right_censored_waits": 0,
+        "still_in_service": 1,
+        "completed": 91,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "arrival_burst-H": {
+        "observations": 179,
+        "known_waits": 179,
+        "right_censored_waits": 0,
+        "still_in_service": 2,
+        "completed": 177,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "counter_breakdown-A": {
+        "observations": 353,
+        "known_waits": 351,
+        "right_censored_waits": 2,
+        "still_in_service": 4,
+        "completed": 347,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "counter_breakdown-B": {
+        "observations": 145,
+        "known_waits": 144,
+        "right_censored_waits": 1,
+        "still_in_service": 3,
+        "completed": 141,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "counter_breakdown-H": {
+        "observations": 252,
+        "known_waits": 159,
+        "right_censored_waits": 93,
+        "still_in_service": 3,
+        "completed": 156,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "understaffing-A": {
+        "observations": 353,
+        "known_waits": 321,
+        "right_censored_waits": 32,
+        "still_in_service": 4,
+        "completed": 317,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "understaffing-B": {
+        "observations": 130,
+        "known_waits": 130,
+        "right_censored_waits": 0,
+        "still_in_service": 1,
+        "completed": 129,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "understaffing-H": {
+        "observations": 235,
+        "known_waits": 118,
+        "right_censored_waits": 117,
+        "still_in_service": 2,
+        "completed": 116,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "weekend-A": {
+        "observations": 194,
+        "known_waits": 194,
+        "right_censored_waits": 0,
+        "still_in_service": 1,
+        "completed": 193,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "weekend-B": {
+        "observations": 112,
+        "known_waits": 112,
+        "right_censored_waits": 0,
+        "still_in_service": 1,
+        "completed": 111,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "weekend-H": {
+        "observations": 119,
+        "known_waits": 119,
+        "right_censored_waits": 0,
+        "still_in_service": 1,
+        "completed": 118,
+        "abandoned": 0,
+        "unknown": 0
+      }
+    },
+    "by_partition": {
+      "train": {
+        "observations": 1744,
+        "known_waits": 1732,
+        "right_censored_waits": 12,
+        "still_in_service": 18,
+        "completed": 1714,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "validation": {
+        "observations": 934,
+        "known_waits": 910,
+        "right_censored_waits": 24,
+        "still_in_service": 10,
+        "completed": 900,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "test": {
+        "observations": 1259,
+        "known_waits": 992,
+        "right_censored_waits": 267,
+        "still_in_service": 14,
+        "completed": 978,
+        "abandoned": 0,
+        "unknown": 0
+      }
+    },
+    "missing_values": {
+      "observation_id": 0,
+      "location_id": 0,
+      "arrival_time": 0,
+      "observation_end_time": 0,
+      "queue_length_at_arrival": 0,
+      "active_counters": 0,
+      "source_type": 0,
+      "outcome_status": 0,
+      "service_start_time": 303,
+      "service_end_time": 345,
+      "abandonment_time": 3937,
+      "busy_counters_at_arrival": 0,
+      "scenario_id": 0,
+      "run_id": 0,
+      "incomplete_reason": 3592,
+      "schema_version": 0
+    },
+    "checks": {
+      "schema": "passed",
+      "duplicates": 0,
+      "timestamp_order": "passed",
+      "capacity": "passed",
+      "conservation": "passed",
+      "split_isolation": "passed",
+      "csv_parquet_roundtrip": "passed"
+    }
+  },
+  "validation_passed": true,
+  "repeat_logical_equal": true,
+  "repeat_artifact_byte_equality": {
+    "observations.csv": true,
+    "observations.parquet": true,
+    "splits.csv": true,
+    "quality.json": true,
+    "quality.md": true
+  },
+  "temporary_repeat_removed": true,
+  "performance": {
+    "simulation_seconds": 2.2935918990988284,
+    "csv_serialization_seconds": 0.45370670035481453,
+    "parquet_serialization_seconds": 0.2361519003752619,
+    "import_validation_seconds": 9.20024499995634,
+    "checksum_seconds": 0.04007949982769787,
+    "total_generation_seconds": 23.86664910009131,
+    "python_peak_bytes": 7753994,
+    "arrow_pool_peak_bytes": 1138624,
+    "memory_limitations": "tracemalloc excludes many native allocations; Arrow pool peak is process-lifetime, not total RSS; timings include tracemalloc overhead",
+    "final_integrity_validation_seconds": 10.182020499836653
+  },
+  "repeat_performance": {
+    "simulation_seconds": 1.713908700272441,
+    "csv_serialization_seconds": 0.39220339991152287,
+    "parquet_serialization_seconds": 0.20429450063966215,
+    "import_validation_seconds": 8.884092499967664,
+    "checksum_seconds": 0.008063199929893017,
+    "total_generation_seconds": 20.656127899885178,
+    "python_peak_bytes": 4344683,
+    "arrow_pool_peak_bytes": 1184192,
+    "memory_limitations": "tracemalloc excludes many native allocations; Arrow pool peak is process-lifetime, not total RSS; timings include tracemalloc overhead",
+    "final_integrity_validation_seconds": 8.352405299898237
+  },
+  "storage_bytes_per_row": {
+    "observations.csv": 243.42849885699772,
+    "observations.parquet": 52.06477012954026,
+    "splits.csv": 0.3700787401574803,
+    "quality.json": 1.906273812547625,
+    "quality.md": 0.11201422402844806
+  },
+  "extrapolation_100000_rows": {
+    "generation_seconds_linear": 606.2140995705183,
+    "csv_bytes_linear": 24342849.88569977,
+    "parquet_bytes_linear": 5206477.0129540255,
+    "assumptions": "Linear row scaling at pilot workload/instrumentation; not measured research performance. Run-count scaling and configuration/row-group overhead may differ. No measured full-dataset RAM estimate."
+  }
+}
