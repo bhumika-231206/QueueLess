@@ -1,0 +1,43 @@
+.venv/
+
+# Python, packaging, and tool outputs
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.ipynb_checkpoints/
+
+# Local configuration and credentials; examples must contain placeholders only
+.env
+.env.*
+!.env.example
+.aws/
+credentials.json
+*.pem
+*.key
+
+# Generated data and local persistence; curated test fixtures remain trackable
+/data/synthetic/
+/data/real/
+/artifacts/
+/mlruns/
+/mlartifacts/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+
+# Future frontend outputs and operating-system files
+node_modules/
+.DS_Store
+Thumbs.db

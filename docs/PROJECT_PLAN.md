@@ -1,0 +1,140 @@
+# QueueLess project plan
+
+## Objective and scope
+
+Build a predictive queue intelligence portfolio project: waiting-time forecasts,
+crowd estimates, optimal visiting-time recommendations, and operational analytics.
+The research objective is to test whether a hybrid of queueing theory and ML can
+outperform analytical and standalone ML baselines. No improvement is presumed.
+
+Phase 0 alone is authorized. No datasets, models, API, frontend, Node.js installation,
+paid APIs, Codespaces, commits, or pushes belong to this phase.
+
+## Phases and acceptance criteria
+
+| Phase | Deliverable | Completion evidence |
+| --- | --- | --- |
+| 0: Foundation | Documentation, package, tooling, smoke test | Existing venv works; editable import, pytest, Ruff and dependency checks pass; actual versions and outcomes recorded |
+| 1: Simulation and contracts | Explicit event schema, SimPy scenarios, data validation | Seeded independent replications, queue invariants, provenance, and synthetic labels verified |
+| 2: Analytical baselines | Historical and queueing-theory estimates | Formula assumptions, units, stability conditions, and baseline errors checked |
+| 3: ML and hybrid research | Features, standalone ML, residual hybrid, evaluation | Leakage-safe splits, comparable information, held-out results with variability and reproducible artifacts |
+| 4: Backend | FastAPI, SQLite, forecast/recommendation services | Contract and integration tests; versioned inference; freshness and uncertainty handling |
+| 5: Frontend | React/Tailwind user and business views | Accessible views communicate forecasts, uncertainty, freshness, and unavailable data honestly |
+| 6: Delivery and pilot | CI, Docker, operational checks, campus cafeteria pilot | Reproducible checks; approved privacy-conscious collection; real-world evaluation reported separately |
+
+Later phases require separate authorization. Introduce each dependency only when
+needed. Do not generate empty future modules during Phase 0.
+
+## Prediction and observation definitions
+
+- Primary target: waiting time from arrival until service starts, in minutes.
+  Service duration and total visit duration are separate quantities.
+- Distinguish an estimate for an arrival now from a forecast for a future arrival;
+  record prediction timestamp, target timestamp, horizon, and available information.
+- Define crowd categories using observed queue length or occupancy relative to
+  capacity; select and document thresholds before evaluating classification.
+- Future records should use anonymous counts, staffing, durations, and appropriate
+  time buckets. Names, phone numbers, facial identities, persistent device IDs,
+  and other personally identifiable information must not be required.
+- Record source type (`synthetic` or `real`), schema version, units, time zone,
+  collection/generation time, and data quality. Use timezone-aware timestamps.
+
+## Experimental protocol
+
+Compare historical/time-of-week, analytical queueing, standalone ML, and hybrid
+baselines. The initial hybrid candidate is an analytical wait estimate plus an ML
+residual correction. Specify nonnegative-output handling before evaluation and
+apply it consistently; record any clamping and its effect.
+
+All approaches must use comparable information and identical evaluation windows.
+Estimate arrival/service rates from past observations only. Fit feature transforms
+on training data alone. Use chronological train/validation/test splits; tune models,
+thresholds, and interval calibration without inspecting the final test set.
+Avoid overlapping-window leakage with suitable gaps. Keep complete simulation
+replications/scenarios separated where needed to avoid sharing correlated events.
+Hold out demand regimes and scenarios to assess generalization.
+
+Primary metric: MAE in minutes. Secondary metrics: RMSE, upper-tail absolute error,
+and errors by load regime, horizon, and staffing scenario. Report variability and
+paired comparisons across independent runs; use time-aware/block methods for
+correlated observations rather than treating each event as independent evidence.
+Report failed scenarios, exclusions, sample sizes, and non-improving results.
+
+Document analytical assumptions: stationary M/M/c models require suitable arrival
+and service distributions and utilization rho = lambda / (c * mu) < 1. At or above
+one, do not report a finite steady-state wait. Finite-horizon simulation can still
+describe transient behavior. Vary arrival/service distributions, staffing, demand
+surges, and service discipline to avoid favoring the theory-derived hybrid by
+construction. Ablations should show the contribution of theory features/correction.
+
+## Reproducibility and seed management
+
+Phase 0 records the installed environment in PROGRESS; version ranges are not a
+fully reproducible dependency lock. Establish a platform-aware dependency lock
+before substantive experiments and preserve actual environment inventories.
+
+Future experiments will record a master seed in versioned configuration. Derive
+independent child seeds for scenario generation, each replication, data splitting,
+and each stochastic estimator, using NumPy SeedSequence when NumPy is introduced.
+Pass generators explicitly rather than depending on global random state. Control
+Python random and estimator `random_state` where applicable; a SimPy process must
+receive its stochastic draws from managed generators.
+
+Use a predefined suite of seeds, never cherry-pick successful runs, and pair models
+on the same evaluation data. Record master/child seeds, configuration, dataset
+hash/provenance, code revision and dirty status, Python/dependency versions,
+hardware, thread settings, and model parameters. Seeds alone do not guarantee
+bitwise reproducibility across platforms or parallel numerical implementations.
+
+## Future uncertainty and freshness
+
+Support prediction intervals with documented nominal coverage, measured empirical
+coverage and width, and calibration by horizon/load regime. Use a separate
+calibration window; reassess calibration under temporal drift. If crowd estimates
+are probabilistic, assess probability calibration as well. Do not confuse a
+prediction interval for an individual wait with a confidence interval for mean
+model performance, or present an arbitrary confidence score as calibrated.
+
+Expose observation time, prediction-generation time, data age, horizon, and model
+version. Define stale/missing-data thresholds and fallback behavior before serving
+predictions. Visiting-time recommendations must respect opening hours, staffing,
+freshness, and uncertainty. None of these capabilities is implemented in Phase 0.
+
+## Campus cafeteria pilot (future)
+
+Obtain campus/operator permission and agree on collection scope before a pilot.
+Collect anonymous queue counts, staffing, and aggregate/minimally precise wait and
+service durations across varied time windows. Do not require camera identification
+or personal identifiers. Assess re-identification risks from precise timestamps;
+define restricted access, retention/deletion, and allowed aggregated publication.
+
+Define the measurement protocol, missingness policy, sample coverage, target, and
+evaluation windows before collection. Start with shadow predictions that do not
+influence visitor behavior. Evaluate on future held-out days and report coverage
+of peak/off-peak conditions, measurement error, drift, accuracy, and interval
+calibration. Keep simulated benchmark results and real-world pilot results in
+separate tables. A small single-site pilot does not establish general performance.
+
+## Risks and safeguards
+
+| Risk | Safeguard |
+| --- | --- |
+| Simulator favors hybrid assumptions | Varied distributions and out-of-distribution scenarios; transparent limitations |
+| Temporal leakage | Past-only features, chronological splits, training-only transforms |
+| Invalid steady-state calculations | Explicit analytical validity checks and unstable-regime handling |
+| Synthetic-to-real gap | Separate claims and future held-out campus validation |
+| Ambiguous labels/units | Versioned data contracts before generation |
+| Misleading recommendations | Opening-hour/staffing constraints, intervals, freshness and fallbacks |
+| Windows compatibility/dependency drift | Incremental installation, tested inventory, later lock and CI |
+| Scope growth | Phase gates and one demonstrable slice at a time |
+| Sensitive data or artifacts in Git | Minimal anonymous collection, targeted ignores, diff review |
+| SQLite concurrency or migration limits | Isolated storage adapters, explicit migration and load testing later |
+
+## Phase 0 acceptance checklist
+
+- Foundation files and minimal package/test exist and agree on scope.
+- Existing virtual environment is preserved; .venv remains ignored.
+- Editable installation, pytest, Ruff, and dependency checks pass.
+- Actual installed versions and verification outcomes are recorded.
+- Privacy, seeds, uncertainty, model independence, and pilot protocol are documented.
+- No future-phase functionality or experimental results are claimed.
