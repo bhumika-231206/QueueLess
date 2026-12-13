@@ -1,11 +1,11 @@
-# QueueLess future discrete-event simulation design
+# QueueLess QueueSim discrete-event simulation design
 
 ## Phase boundary
 
-Phase 1A implements contracts and validation only. This document specifies future
-SimPy behavior; no engine, sampling, generated datasets, or experiment results exist.
-SimPy and NumPy are not installed for Phase 1A. Scenario kinds label configurable
-experiments; no calibrated preset rates or service distributions are claimed.
+Phase 1A established the contracts. Phase 1B now implements the SimPy behavior below,
+except explicitly deferred extensions such as patience/abandonment and interrupted
+service. NumPy 2.5.5 and SimPy 4.1.2 are installed. Bounded in-memory validation has
+run; no bulk research dataset exists. Defaults are synthetic, not calibrated data.
 
 ## Scenario families
 
@@ -19,7 +19,8 @@ experiments; no calibrated preset rates or service distributions are claimed.
 | UNDERSTAFFING | Fewer initially operational counters or scheduled reductions |
 | WEEKEND | A separately specified demand profile |
 
-Scenario labels do not impose numerical defaults. Use comparable service assumptions
+Phase 1B's make_scenario factory provides overridable synthetic defaults (below).
+Use comparable service assumptions
 and demand seeds when comparisons require pairing, and document that pairing.
 Batch/group arrivals, priority queues, balking, interrupted service, and patience
 models require future explicit extensions; an intensity burst is not a batch model.
@@ -130,7 +131,7 @@ implemented in Phase 1A. Completed-only evaluation must disclose selection bias.
 
 ## Seeds and independent replications
 
-Future execution uses a configured master seed and NumPy SeedSequence to derive
+Execution uses a configured master seed and NumPy SeedSequence to derive
 recorded replication and stream seeds. Do not seed from Python hash(), wall-clock time,
 process ID, or task completion order. Derive child assignments in a deterministic,
 versioned ordering and persist the manifest; record the actual generator algorithm.
@@ -179,10 +180,62 @@ The future cafeteria pilot needs operator permission, anonymous measurements,
 appropriate timestamp precision, access/retention rules, and held-out future days.
 Keep pilot results separate from simulator benchmarks. No pilot has been run.
 
-## Phase 1B implementation gates
+## Phase 1B validation gates
 
-Implement and test event ordering, FIFO invariants, worker-state transitions,
-zero-demand behavior, warm-up membership, censor/drain boundaries, deterministic
-replay, and independent runs before generating research datasets. Decide exact
-initial scenario parameters and sampling algorithm; install only then-needed NumPy
-and SimPy versions. Abandonment simulation remains a separately scoped extension.
+Event ordering, FIFO invariants, worker-state transitions, zero demand, warm-up,
+censor/drain boundaries, deterministic replay, and independent runs now have tests.
+The analytical/distribution validation passed its predeclared criteria; see
+[SIMULATION_VALIDATION](SIMULATION_VALIDATION.md). This does not authorize bulk
+research dataset generation. Abandonment remains a separately scoped extension.
+
+## Implemented defaults and execution details
+
+Default horizon: 14,400 seconds; three configured counters; exponential service mean
+180 seconds; warm-up zero; CENSOR closing. Factories accept counter count, duration,
+service distribution/mean, lognormal CV, warm-up, and closing/drain overrides. All
+seven profiles are dispatched through make_scenario(ScenarioKind). Explicit custom
+rates remain available through the existing SimulationScenario contract.
+
+| Profile | Arrivals/hour | Staffing |
+| --- | --- | --- |
+| Quiet afternoon | 15 | Three operational |
+| Normal weekday | 30 | Three operational |
+| Lunch rush | 30; 90 in minutes 60-120; 30 | Three operational |
+| Understaffing | 45 | Last configured counter initially unavailable |
+| Counter breakdown | 45 | Counter 1 withdrawal requested at minute 90; recovery at 120 |
+| Arrival burst | 30; 120 in minutes 90-100; 30 | Three operational |
+| Weekend | 15, 30, 45, 15 in successive hours | Three operational |
+
+Intervals scale as fractions when the horizon changes. Nominal service capacity is
+20/hour/counter, or 60/hour with three counters; overload periods are intentional
+transient stress tests, not stationary M/M/c benchmarks.
+
+Arrival generation samples exponential spacings separately within each constant-rate
+segment. A candidate at/beyond its segment end is discarded and a new draw starts
+at the next segment boundary; zero-rate segments draw nothing. No old-rate spacing
+continues unchanged into a new rate. This uses independent Poisson increments.
+
+The engine drives a SimPy Environment using public processes, timeouts, peek, and
+step. Producers publish notifications; the reducer batches a timestamp before
+applying the documented ordering. Newly scheduled positive-duration services cannot
+finish in the current batch. At closing/cap the reducer processes same-time
+completions and dispatch before snapshot, consistent with schema semantics.
+
+Availability events remain restricted by the existing contract to before closing.
+During drain, final availability/pending-withdrawal state carries forward; recovery
+after closing requires a future explicit contract extension. All-unavailable drain
+terminates at its cap and preserves unfinished customers.
+
+SeedSequence([master_seed, replication_index]).spawn(2) assigns arrivals then service.
+Four generated uint32 words form each recorded 128-bit seed, least-significant word
+first; separate explicit PCG64 generators consume those seeds. Run IDs hash scenario
+fingerprint, master seed, replication, and UTC origin; observation IDs append admission
+sequence. This supports replay in the tested locked environment, not unverified
+cross-platform/NumPy-version equivalence. Arbitrary injected test samplers/schedules
+are marked in provenance but are not included in the scenario fingerprint.
+
+Summary mode avoids retained event traces and returned observations; each observation
+is still constructed/validated once before release. Raw customer state and exact
+percentiles remain O(arrivals) memory per run. Sequential replication summaries are
+small; there is no bulk customer dataset export. Metadata execution time is wall
+clock and intentionally excluded from deterministic replay comparisons.

@@ -2,9 +2,9 @@
 
 ## Status and decision context
 
-This document separates implemented Phase 1A contracts from the intended application
-architecture. The project uses Windows and the existing Python 3.12 environment.
-No simulator, dataset, model, API, or frontend is implemented or running.
+This document separates implemented Phase 1A contracts and Phase 1B QueueSim from
+the intended application architecture. The project uses Windows and the existing
+Python 3.12 environment. No bulk research dataset, ML model, API, or frontend exists.
 
 ## Decisions
 
@@ -52,7 +52,46 @@ Implemented: `domain` contains validated configuration, observations, enums, arr
 features, seed/run/provenance metadata, and SHA-256 configuration fingerprints.
 `data.validation` performs in-memory cross-record checks. `tests/unit` covers these
 contracts, while the existing smoke test covers editable installation. Other listed
-modules remain planned; no simulation engine or data ingestion adapter exists.
+modules remain planned except for the Phase 1B simulation package described below.
+No file ingestion adapter exists.
+
+## Phase 1B QueueSim
+
+`simulation.engine.simulate` orchestrates a fresh SimPy Environment for each run.
+Arrival, completion, and availability producers use public processes/timeouts. The
+driver drains all notifications at one timestamp using public peek/step interfaces
+before reducing completions, availability requests, FIFO dispatch, and arrivals.
+There is no replacement event heap or mutation of private SimPy Resource capacity.
+
+| Module | Responsibility |
+| --- | --- |
+| arrivals | Piecewise Poisson sampling, including zero-rate segments |
+| service | Deterministic/exponential/lognormal sampling in seconds |
+| queue | Shared FIFO admission sequence |
+| counters | Busy/operational states and pending non-preemptive withdrawal |
+| recording | Raw customer state, event trace, schema-1.0.0 observations |
+| metrics | Exact time integrals, cohort summaries, Little's-law correction |
+| random_streams | SeedSequence child seeds and explicit PCG64 generators |
+| scenarios | Seven configurable synthetic profile factories via make_scenario |
+| results | Immutable result wrapper, existing metadata/observation contracts |
+| validation | Bounded replicated benchmark and distribution diagnostics |
+| __main__ | One-scenario CLI with explicit metric units |
+
+The engine imports the domain/data layers; domain/data do not import SimPy or NumPy.
+Every result builds existing observations and passes collection validation. Summary
+mode discards those objects after validation and avoids event trace retention, while
+retaining raw per-customer state during execution for exact quantiles. Memory is
+linear in arrivals per run, not in the number of sequential replications.
+
+Per-event guards check conservation, nonnegative queue state, counter capacity,
+assignment uniqueness, service-time ordering, availability, and monotonic time.
+Execution metadata (including wall-clock timestamps) is separate from deterministic
+event/observation/metric content. Origin and seed manifests are explicit. Injected
+arrival/service callables are test seams, recorded as such in provenance; the ordinary
+scenario fingerprint does not fingerprint arbitrary injected Python code.
+
+The Windows/Python 3.12 hash lock covers runtime and development tools. Portable
+dependency ranges remain in pyproject.toml; Linux reproducibility is unverified.
 
 ## Phase 1A decisions
 
@@ -120,6 +159,7 @@ intervals and confidence/probability calibration must be evaluated on suitable
 held-out windows and monitored for drift.
 
 See [DATA_DICTIONARY](DATA_DICTIONARY.md) for implemented contracts and limitations,
-[SIMULATION_DESIGN](SIMULATION_DESIGN.md) for the future engine specification,
+[SIMULATION_DESIGN](SIMULATION_DESIGN.md) for engine semantics,
+[SIMULATION_VALIDATION](SIMULATION_VALIDATION.md) for actual benchmark evidence,
 [PROJECT_PLAN](PROJECT_PLAN.md) for the research and pilot protocols, and
 [PROGRESS](PROGRESS.md) for actual implemented capabilities and validation.

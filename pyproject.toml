@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "QueueLess: Know before you go. Predictive queue intelligence research."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = ["numpy>=2,<3", "simpy>=4.1,<5"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
@@ -19,6 +19,7 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--import-mode=importlib --strict-config --strict-markers -ra"
+markers = ["statistical: replicated scientific validation (slower)"]
 
 [tool.ruff]
 target-version = "py312"

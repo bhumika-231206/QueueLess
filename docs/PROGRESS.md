@@ -164,3 +164,97 @@ Phase 1A is complete. Ready to plan Phase 1B under separate authorization: choos
 initial scenario parameters and sampling details, pin then-needed dependencies,
 implement the engine, and validate FIFO, event ordering, warm-up, closing, and replay
 before generating research datasets. Abandonment simulation remains separately scoped.
+
+## 2026-12-14 — Phase 1B: QueueSim
+
+### Scope and starting state
+
+- Read instructions, documentation, domain models, and validation contracts before
+  planning. Starting tree was clean on main at `771afa1` (Phase 1A).
+- User approved QueueSim, Little's-law validation, performance/memory measurement,
+  exact hashed dependencies, one-scenario CLI, and actual scientific reporting.
+- Phase 0 and Phase 1A entries above remain unchanged as historical evidence.
+
+### Implemented
+
+- Modular SimPy engine with arrival/service sampling, one FIFO queue, named counters,
+  scheduled non-preemptive withdrawal/recovery, explicit simultaneous-event ordering,
+  recording, invariant guards, state-integral metrics, and result wrappers.
+- Reused existing schema-1.0.0 observations/configuration/provenance. Every run builds
+  and validates observations, including summary-only runs before releasing output.
+- Seven configurable synthetic profiles, master/replication seed derivation, separate
+  PCG64 arrival/service streams, deterministic run IDs, existing SHA-256 configuration
+  fingerprints, and nondeterministic wall-clock metadata kept separate.
+- CENSOR and bounded DRAIN policies; incomplete customers remain visible. Warm-up
+  cohorts do not reset queue state. Metrics distinguish counts, known waits, censored
+  waits, time windows, operational/configured utilization, and finite-window effects.
+- `python -m queueless.simulation` CLI (through the existing venv interpreter).
+- Exact Windows x86-64/Python 3.12 hash lock, a standard-library wheel-lock helper,
+  installation procedures, and explicit unverified cross-platform limitations.
+- Published validation protocol before running benchmarks, then recorded actual
+  replication summaries, child seeds, uncertainty, warm-up sensitivity, performance,
+  and distribution diagnostics in the validation documents/JSON evidence.
+
+### Actual checks and results
+
+| Check | Actual outcome |
+| --- | --- |
+| Initial non-statistical suite | 179 passed in 0.92s |
+| Full `& .\.venv\Scripts\python.exe -m pytest -s` | 183 passed in 56.49s; no warnings |
+| Original Phase 1A tests | All 142 retained and passing |
+| Statistical checks | Four tests passed; 32 base + 32 doubled-warm-up runs, plus distribution checks |
+| Ruff lint | All checks passed |
+| Ruff format check | Exit 0; 47 files already formatted |
+| `pip check` | No broken requirements found |
+| Hash-locked install | Pinned packages satisfied; setuptools installed successfully |
+| Hash check with `--ignore-installed --dry-run --require-hashes` | All 11 third-party wheel candidates verified |
+| Editable install with `--no-deps --no-build-isolation` | Successful approved retry |
+| Git whitespace check | Passed; Windows LF-to-CRLF informational notices |
+
+M/M/1 measured means (analytical expectation): Wq 4.558643 minutes (4.5), Lq 0.913036
+customers (0.9), utilization 0.602065 (0.6), throughput 12.015062/hour (12). All accuracy
+and precision gates passed. Little's-law uncorrected mean residual was -0.000129758
+customers; maximum boundary-corrected residual was 2.220446049e-16. All cohort waiting
+times were known after drain. No seed reroll, reduced sample requirement, or widened
+tolerance was used. Full details and actual child seeds are in SIMULATION_RESULTS.json.
+
+Representative demo: 115 arrivals, 114 completed services, one still in service;
+known-wait mean 0.805605 minutes. CLI execution took 0.130943 seconds. A separately
+timed summary demo took 0.131451 seconds. Preliminary analytical replication took
+0.629388 seconds, predicting approximately 40.28 seconds for 64 runs; actual statistical
+checks took 55.17 seconds. Separate tracemalloc peaks were 186,379 bytes (demo) and
+9,566,340 bytes (analytical run), not total resident memory. No resource blocker arose.
+
+### Dependency inventory
+
+Existing Python 3.12.10 venv preserved. New runtime distributions: numpy 2.5.5 and
+simpy 4.1.2. Setuptools 80.10.2 is now persistently installed for locked editable
+builds. Remaining inventory unchanged: queueless 0.1.0 editable, pytest 9.2.0,
+ruff 0.17.7, colorama 0.4.6, iniconfig 2.3.1, packaging 26.4, pluggy 1.7.0,
+Pygments 2.21.0, pip 25.0.1. No SciPy, pandas, Node.js, or other package was added.
+
+Restricted pip attempts could not access packages or temporary build files. Approved
+outside-sandbox retries completed download and editable-build actions. Some restricted
+pip commands emitted external Temp cleanup warnings; those unrelated external paths
+were not removed. The full pytest run used approved outside-sandbox execution because
+prior phases established cache-permission restrictions. Initial Ruff findings were
+fixed before the final passing lint check; no failed test result was hidden.
+
+### Review and limitations
+
+Reviewed event ordering, customer conservation, non-preemptive state transitions,
+sampling units, schema integration, summary/full equivalence, finite-window metric
+denominators, Little's-law correction, lock hashes, documentation links, and preserved
+history. No commit or push was performed. Local wheel cache is ignored.
+
+Summary mode remains O(arrivals) per run for exact quantiles and validated observations;
+it avoids retained event traces but is not constant-memory streaming. Numerical replay
+is verified in the locked Windows environment only. The engine has no abandonment,
+preemption, group arrivals, finite waiting capacity, or post-closing availability
+schedule. Injected deterministic test callables are marked but not fingerprinted.
+Synthetic validation does not establish real-world predictive accuracy.
+
+Phase 1B is complete. Phase 1C needs separate scoping/approval; suggested planning topic
+is versioned export/ingestion and validation reporting before controlled research data
+generation. No bulk research dataset, ML, API, frontend, paid API, Codespaces, or
+personal-data collection was introduced.

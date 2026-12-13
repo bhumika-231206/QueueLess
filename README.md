@@ -6,10 +6,11 @@ QueueLess is a predictive queue intelligence portfolio project investigating
 waiting-time forecasts, crowd levels, recommended visiting times, and operational
 analytics for businesses.
 
-**Status:** Phase 1A data contracts and simulation design implemented. Typed domain
-models, object/collection validation, current-arrival feature extraction, and stable
-configuration fingerprints are available. No simulator, datasets, trained models,
-API, frontend, predictions, or experimental results exist yet.
+**Status:** Phase 1B QueueSim implemented and validated. Typed contracts, a SimPy
+engine, seven configurable scenario profiles, exact state-integral metrics, and a
+command-line demonstration are available. The 183-test suite includes replicated
+M/M/1 and Little's-law checks. No bulk research datasets, trained models, API,
+frontend, or real-world predictive results exist.
 
 ## Research question
 
@@ -21,10 +22,11 @@ real-world predictive performance will be reported separately.
 ## Local development (Windows PowerShell)
 
 Use the existing Python 3.12 `.venv` from the repository root. No environment
-activation, Node.js, Docker, paid API, or GitHub Codespaces is needed for Phase 1A.
+activation, Node.js, Docker, paid API, or GitHub Codespaces is needed for Phase 1B.
 
 ```powershell
-& .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+& .\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements/windows-py312.lock
+& .\.venv\Scripts\python.exe -m pip install -e . --no-deps --no-build-isolation
 & .\.venv\Scripts\python.exe -m pip check
 & .\.venv\Scripts\python.exe -m pytest
 & .\.venv\Scripts\python.exe -m ruff check .
@@ -34,12 +36,44 @@ git status --short
 git diff --check
 ```
 
-The smoke test validates editable installation; unit tests cover domain contracts,
-cross-record validation, censoring/abandonment semantics, feature exclusions, and
-fingerprint stability. These checks do not validate prediction quality or an engine.
+The smoke test validates editable installation; unit/integration tests cover contracts,
+FIFO behavior, event ordering, outages, closing, state integrals, and replay. Statistical
+tests use independent replications and fixed acceptance criteria. They validate the
+specified simulation assumptions, not real-world predictive accuracy.
 The tested dependency inventory is recorded in [PROGRESS](docs/PROGRESS.md).
-Dependency ranges in `pyproject.toml` are not a lockfile; later installations may
-resolve different versions. Establish a reproducible lock before experiments.
+Use the exact [Windows/Python 3.12 lock](requirements/windows-py312.lock) for the tested
+environment. `pyproject.toml` retains portable dependency ranges; Linux compatibility
+and cross-platform numerical reproducibility have not been verified. See
+[dependency procedures](docs/DEPENDENCIES.md).
+
+## Run QueueSim
+
+```powershell
+& .\.venv\Scripts\python.exe -m queueless.simulation --scenario normal_weekday --seed 20261214
+```
+
+This runs one synthetic four-hour scenario and prints the configuration fingerprint,
+seed, arrival/completion counts, known-wait summaries, queue statistics, utilization,
+and throughput with explicit units. Undefined metrics print `undefined`. It writes
+no dataset files. Other scenario choices: `quiet_afternoon`, `lunch_rush`,
+`understaffing`, `counter_breakdown`, `arrival_burst`, and `weekend`.
+
+The library entry point is `queueless.simulation.simulate`. Use `summary_only=True`
+to omit returned traces/observations while still constructing and validating
+observations internally. Exact percentiles require per-customer state; this is not
+a constant-memory streaming mode. Full mode retains events and observations.
+
+For fast development checks, run `python -m pytest -m "not statistical"` through
+the explicit `.venv\Scripts\python.exe` interpreter. Plain pytest includes the full
+replicated suite (56.49 seconds in the recorded run). To refresh summary evidence:
+
+```powershell
+$env:QUEUELESS_VALIDATION_OUTPUT = 'docs/SIMULATION_RESULTS.json'
+& .\.venv\Scripts\python.exe -m pytest -s
+Remove-Item Env:QUEUELESS_VALIDATION_OUTPUT
+```
+
+Only replication summaries are saved, never customer-level research datasets.
 
 ## Architecture and planned stack
 
@@ -50,8 +84,9 @@ SQLite is planned initially, with a deliberate PostgreSQL migration later.
 
 Future phase-specific tools include Pandas, NumPy, SciPy, SimPy, scikit-learn,
 XGBoost, FastAPI, MLflow, Docker, and GitHub Actions. Phase 0 installs only the
-packaging and test/lint tooling and its required dependencies. Phase 1A adds no
-dependencies and uses standard-library frozen dataclasses with explicit validation.
+packaging and test/lint tooling and its required dependencies. Phase 1A added no
+dependencies. Phase 1B adds NumPy and SimPy; contracts remain standard-library
+dataclasses, independent of the engine and future API/frontend.
 
 ## Data contracts
 
@@ -76,5 +111,7 @@ will assess real-world performance separately from simulator benchmarks.
 - [Architecture and decisions](docs/ARCHITECTURE.md)
 - [Verified progress and dependency inventory](docs/PROGRESS.md)
 - [Data dictionary and schema](docs/DATA_DICTIONARY.md)
-- [Future simulation design](docs/SIMULATION_DESIGN.md)
+- [Simulation design and implemented algorithms](docs/SIMULATION_DESIGN.md)
+- [Scientific validation and measured results](docs/SIMULATION_VALIDATION.md)
+- [Dependency lock and platform limitations](docs/DEPENDENCIES.md)
 - [Development instructions](AGENTS.md)

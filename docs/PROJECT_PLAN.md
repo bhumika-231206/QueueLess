@@ -7,9 +7,10 @@ crowd estimates, optimal visiting-time recommendations, and operational analytic
 The research objective is to test whether a hybrid of queueing theory and ML can
 outperform analytical and standalone ML baselines. No improvement is presumed.
 
-Phase 0 is complete. Phase 1A contracts, validation, simulation design, and tests are
-authorized. Engine implementation, dataset generation, models, API, frontend, Node.js,
-paid APIs, Codespaces, commits, and pushes remain outside this approval.
+Phases 0 and 1A are complete. Phase 1B QueueSim engine, bounded demonstrations,
+statistical validation, dependency locking, and documentation are authorized. Bulk
+research datasets, ML, APIs, frontend, abandonment simulation, Node.js, paid APIs,
+Codespaces, commits, and pushes remain outside this approval.
 
 ## Phases and acceptance criteria
 
@@ -17,7 +18,7 @@ paid APIs, Codespaces, commits, and pushes remain outside this approval.
 | --- | --- | --- |
 | 0: Foundation | Documentation, package, tooling, smoke test | Existing venv works; editable import, pytest, Ruff and dependency checks pass; actual versions and outcomes recorded |
 | 1A: Contracts and design | Typed schema, validation, provenance, feature allowlist, engine specification | Domain/collection tests, stable fingerprints, documented censoring/abandonment and horizon semantics |
-| 1B: Simulation engine (future) | SimPy execution using approved contracts | Seeded independent replications, event/FIFO invariants, warm-up and closing policies verified before research data generation |
+| 1B: Simulation engine | SimPy execution using approved contracts | Seeded independent replications, event/FIFO invariants, warm-up and closing policies verified before research data generation |
 | 2: Analytical baselines | Historical and queueing-theory estimates | Formula assumptions, units, stability conditions, and baseline errors checked |
 | 3: ML and hybrid research | Features, standalone ML, residual hybrid, evaluation | Leakage-safe splits, comparable information, held-out results with variability and reproducible artifacts |
 | 4: Backend | FastAPI, SQLite, forecast/recommendation services | Contract and integration tests; versioned inference; freshness and uncertainty handling |
@@ -25,7 +26,7 @@ paid APIs, Codespaces, commits, and pushes remain outside this approval.
 | 6: Delivery and pilot | CI, Docker, operational checks, campus cafeteria pilot | Reproducible checks; approved privacy-conscious collection; real-world evaluation reported separately |
 
 Later phases require separate authorization. Introduce each dependency only when
-needed. Do not implement the engine or generate datasets under Phase 1A approval.
+needed. Phase 1B permits in-memory validation runs, not bulk research dataset generation.
 
 ## Prediction and observation definitions
 
@@ -163,5 +164,21 @@ separate tables. A small single-site pilot does not establish general performanc
   independent runs, warm-up, closing, future patience models, and research limitations.
 - No engine, dataset generation, forecasting model, API, or frontend is implemented.
 
-Phase 1B starts only after separate authorization. Contracts are a prerequisite,
-not evidence of engine correctness or real-world predictive accuracy.
+Phase 1B was separately authorized after Phase 1A completion. Contracts alone are a
+prerequisite, not evidence of engine correctness or real-world predictive accuracy.
+
+## Phase 1B acceptance and next boundary
+
+QueueSim now implements all seven scenario profiles, piecewise arrivals, three service
+distributions, shared FIFO, non-preemptive counter outages, bounded drain/censor
+policies, warm-up cohorts, metrics, invariant guards, and a CLI. Actual validation:
+183 tests passed, including 32 base and 32 doubled-warm-up M/M/1 runs and Little's-law
+checks under predeclared criteria. See SIMULATION_VALIDATION for measured values.
+
+The exact Windows/Python 3.12 dependency lock is verified. Summary mode avoids large
+retained event traces; measured performance/memory limits are recorded. No benchmark
+was rerolled or acceptance tolerance widened. Previous progress entries remain intact.
+
+Phase 1C is not yet authorized or fully scoped. A suitable next planning step is
+versioned dataset export/ingestion, validation reports, and scenario manifests before
+controlled research dataset generation. Do not start those tasks automatically.

@@ -5,11 +5,14 @@ QueueLess — Know before you go.
 ## Scope and environment
 
 - Implement only the phase explicitly authorized by the user. Current approval is
-  Phase 1A: typed contracts, validation, simulation design, documentation, and tests.
+  Phase 1B: QueueSim engine, scenario factories, demonstration, dependency lock,
+  deterministic/statistical validation, and documentation.
 - Work in the existing Windows workspace and preserve the existing `.venv`.
 - Run Python through `& .\.venv\Scripts\python.exe`; do not use global Python.
-- Do not install Node.js, use GitHub Codespaces or paid APIs, generate datasets,
-  train models, or implement a simulation engine under Phase 1A approval.
+- Do not install Node.js, use GitHub Codespaces or paid APIs, generate bulk research
+  datasets, train models, implement abandonment simulation, APIs, or frontend.
+- Small in-memory simulation runs and replication-summary evidence are authorized
+  for demonstration and scientific validation, not bulk research data collection.
 - Do not commit or push without user authorization. Never commit credentials,
   personal observations, generated datasets, or large model artifacts.
 - Add dependencies only when an approved phase requires them. Record actual
@@ -50,7 +53,13 @@ QueueLess — Know before you go.
 - Distinguish configured, operational, busy, idle, and unavailable counters.
 - Evaluate analytical baselines only within documented validity conditions.
 - Prediction intervals, confidence calibration, freshness indicators, and a campus
-  cafeteria pilot are future requirements, not implemented Phase 1A capabilities.
+  cafeteria pilot are future requirements, not implemented Phase 1B capabilities.
+- Preserve the predeclared QueueSim validation seeds, replication counts, windows,
+  and tolerances. Never reroll or loosen criteria to obtain a pass. Report failures.
+- Use explicit same-time event ordering and validate queue/counter/conservation
+  invariants. Keep nondeterministic execution metadata separate from replay results.
+- Use the Windows/Python 3.12 hash lock for this environment. Do not claim Linux or
+  cross-platform reproducibility without validating it.
 
 ## Verification and progress
 

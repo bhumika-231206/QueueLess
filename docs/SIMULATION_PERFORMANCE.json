@@ -1,0 +1,67 @@
+{
+  "demo_elapsed_seconds": 0.13145129987969995,
+  "demo_metrics": {
+    "total_arrivals": 115,
+    "completed_customers": 114,
+    "unfinished_customers": 1,
+    "cohort_arrivals": 115,
+    "cohort_completed": 114,
+    "cohort_unfinished": 1,
+    "known_wait_count": 115,
+    "censored_wait_count": 0,
+    "mean_wait_minutes": 0.8056049810127893,
+    "median_wait_minutes": 0.0,
+    "p90_wait_minutes": 3.055394269501541,
+    "p95_wait_minutes": 3.9522186297985167,
+    "maximum_queue_length": 5,
+    "average_queue_length": 0.3860190534019615,
+    "operational_utilization": 0.5337476040648533,
+    "configured_utilization": 0.5337476040648533,
+    "throughput_per_hour": 28.5,
+    "measurement_seconds": 14400,
+    "observed_arrival_rate_per_second": 0.00798611111111111,
+    "little_boundary_correction": 0.0,
+    "little_corrected_residual": 5.551115123125783e-17
+  },
+  "first_replication": {
+    "total_arrivals": 13129,
+    "completed_customers": 13129,
+    "unfinished_customers": 0,
+    "cohort_arrivals": 11913,
+    "cohort_completed": 11913,
+    "cohort_unfinished": 0,
+    "known_wait_count": 11913,
+    "censored_wait_count": 0,
+    "mean_wait_minutes": 4.292211980231518,
+    "median_wait_minutes": 1.3541354183418055,
+    "p90_wait_minutes": 12.777590119913228,
+    "p95_wait_minutes": 17.53243551440381,
+    "maximum_queue_length": 14,
+    "average_queue_length": 0.852220420116671,
+    "operational_utilization": 0.6024711833788956,
+    "configured_utilization": 0.6024711833788956,
+    "throughput_per_hour": 11.915,
+    "measurement_seconds": 3600000,
+    "observed_arrival_rate_per_second": 0.003309166666666667,
+    "little_boundary_correction": 1.7314417030461805e-06,
+    "little_corrected_residual": -3.386522426417418e-17,
+    "replication": 0,
+    "seeds": [
+      {
+        "name": "arrivals",
+        "seed": 245668019369771783830346816083687422232
+      },
+      {
+        "name": "service",
+        "seed": 338274696127274588495752735373783106093
+      }
+    ],
+    "elapsed_seconds": 0.6293880001176149,
+    "little_product": 0.852218688674968,
+    "little_residual": 1.7314417030123153e-06
+  },
+  "estimated_64_replication_seconds": 40.28083200752735,
+  "demo_python_peak_bytes": 186379,
+  "benchmark_python_peak_bytes": 9566340,
+  "memory_note": "tracemalloc Python allocation peaks; separate instrumented runs, not total process RSS"
+}

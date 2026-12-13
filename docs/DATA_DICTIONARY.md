@@ -2,9 +2,10 @@
 
 ## Status and schema version
 
-Phase 1A implements typed in-memory contracts and validation. It does not generate,
-collect, persist, or train on datasets. Small handwritten test objects are contract
-examples, not measured observations or simulated experimental results.
+Phase 1A established typed in-memory contracts and validation. Phase 1B QueueSim now
+produces validated observations in memory for bounded demonstrations and scientific
+checks. No bulk research datasets or real observations are collected. Handwritten
+fixtures remain contract examples, distinct from measured simulation results.
 
 Initial observation schema: **1.0.0**, exported as `OBSERVATION_SCHEMA_VERSION`.
 Observations, run manifests, and dataset provenance must declare this supported
@@ -120,11 +121,12 @@ survival/competing-risk analysis must state its estimand and assumptions.
 Object validation enforces 0 <= busy <= operational. Collection validation enforces
 operational <= configured. `idle_counters_at_arrival` returns None when either
 component is unknown. Configured capacity is contextual, not duplicated in each row.
-The initial future simulator uses non-preemptive withdrawal: a busy counter remains
+The Phase 1B simulator uses non-preemptive withdrawal: a busy counter remains
 operational/busy until its current service finishes, then becomes unavailable.
 Requested outage schedules alone therefore cannot establish the actual busy count
-or exact operational count at every instant. Phase 1A does not reconstruct event
-state or certify queue-length/counter-state dynamics from completed observations.
+or exact operational count at every instant. Domain validation does not reconstruct
+event state from completed observations. QueueSim independently checks these dynamics
+at each event and retains actual arrival-state measurements.
 
 ## Configuration and provenance contracts
 
@@ -201,3 +203,42 @@ Synthetic data tests behavior under selected assumptions. It cannot establish
 accuracy under actual cafeteria demand, customer behavior, measurement error, or
 operational variation. Keep simulated and future held-out real-world performance
 separate, with uncertainty and limitations disclosed.
+
+## Phase 1B outputs and metrics
+
+Observation schema remains 1.0.0. Raw engine offsets are floating-point seconds;
+timestamp export floors offsets to microseconds, preserving ordering. Extremely short
+positive services can therefore have equal exported start/end timestamps; raw event
+time and metric duration remain positive. Closing, warm-up, and maximum-drain bounds
+must be representable in microseconds; the engine rejects incompatible bounds instead
+of silently changing configuration. Date overflow is not silently repaired.
+
+SimulationResult contains existing observation/run/provenance contracts, a tuple of
+SimulationEvent records, metrics, and a summary_only flag. Events contain elapsed
+seconds, kind, anonymous customer admission index, optional counter ID, queue length,
+busy count, and operational count. Intermediate arrival events may show an enqueued
+customer before immediate dispatch; maximum queue metrics use settled dispatch state
+and exclude that artificial immediate-service spike.
+
+The measurement arrival cohort is [warmup, closing), followed to run end. Whole-run
+total/completed/unfinished counts include warm-up arrivals; cohort counts are separate.
+Completed means service ended; unfinished includes waiting and in-service customers.
+Known-wait count includes customers who started service even if service is unfinished.
+Mean/median/p90/p95 wait use those known waits only, with censored-wait count alongside.
+Quantiles use NumPy's explicit linear interpolation. Empty samples yield None.
+
+Time-window metrics use [warmup, closing), excluding drain. Average queue length is
+the integrated waiting population divided by window seconds; the maximum uses actual
+waiting state. Operational utilization is busy counter-seconds / operational
+counter-seconds (None for zero denominator). Configured utilization uses configured
+counter-seconds. Throughput counts completions in the same half-open window per hour,
+including completions of warm-up arrivals but excluding completions exactly at closing.
+These denominator choices must not be mixed with cohort completion fractions.
+
+Little's-law diagnostics use the cohort arrival rate per second and known cohort
+mean wait converted to seconds. When all cohort waits are known, carry-in waiting
+exposure minus cohort waiting after closing gives the finite-window correction.
+The correction/residual is unavailable when cohort waiting targets remain censored.
+An empty cohort has no mean wait, although its zero total waiting contribution and
+carry-in correction can still be evaluated. No exact finite-window uncorrected
+equality or real-world accuracy is claimed.

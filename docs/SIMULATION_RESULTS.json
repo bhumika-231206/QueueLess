@@ -1,0 +1,2604 @@
+{
+  "protocol": "QueueSim-validation-v1",
+  "master_seed": 20261214,
+  "replication_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "simpy": "4.1.2"
+  },
+  "base_configuration_fingerprint": "c89f8b435f6ce2ea670033bb261d3fa6d6e50d84550a8245545e8731764290a4",
+  "sensitivity_configuration_fingerprint": "0443c7e3d81e9e8954929242b1c4fa70a43535abb6de548171f990a2a5216cd3",
+  "base": [
+    {
+      "total_arrivals": 13129,
+      "completed_customers": 13129,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11913,
+      "cohort_completed": 11913,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11913,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.292211980231518,
+      "median_wait_minutes": 1.3541354183418055,
+      "p90_wait_minutes": 12.777590119913228,
+      "p95_wait_minutes": 17.53243551440381,
+      "maximum_queue_length": 14,
+      "average_queue_length": 0.852220420116671,
+      "operational_utilization": 0.6024711833788956,
+      "configured_utilization": 0.6024711833788956,
+      "throughput_per_hour": 11.915,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.003309166666666667,
+      "little_boundary_correction": 1.7314417030461805e-06,
+      "little_corrected_residual": -3.386522426417418e-17,
+      "replication": 0,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 245668019369771783830346816083687422232
+        },
+        {
+          "name": "service",
+          "seed": 338274696127274588495752735373783106093
+        }
+      ],
+      "elapsed_seconds": 0.8305401001125574,
+      "little_product": 0.852218688674968,
+      "little_residual": 1.7314417030123153e-06
+    },
+    {
+      "total_arrivals": 13201,
+      "completed_customers": 13201,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11957,
+      "cohort_completed": 11957,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11957,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.8923610394981365,
+      "median_wait_minutes": 1.5582932372538683,
+      "p90_wait_minutes": 14.54889642599582,
+      "p95_wait_minutes": 20.18516861984466,
+      "maximum_queue_length": 16,
+      "average_queue_length": 0.9749660158213204,
+      "operational_utilization": 0.6019311578836699,
+      "configured_utilization": 0.6019311578836699,
+      "throughput_per_hour": 11.957,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.003321388888888889,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 1,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 231544207997074214066427702913825180903
+        },
+        {
+          "name": "service",
+          "seed": 318997985050054691407549648975342180023
+        }
+      ],
+      "elapsed_seconds": 0.7702363999560475,
+      "little_product": 0.9749660158213204,
+      "little_residual": 0.0
+    },
+    {
+      "total_arrivals": 13284,
+      "completed_customers": 13284,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12122,
+      "cohort_completed": 12122,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12122,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.534314518439035,
+      "median_wait_minutes": 1.482337289363689,
+      "p90_wait_minutes": 13.998422078725026,
+      "p95_wait_minutes": 18.662942781828452,
+      "maximum_queue_length": 12,
+      "average_queue_length": 0.9160826765419664,
+      "operational_utilization": 0.6105412345476485,
+      "configured_utilization": 0.6105412345476485,
+      "throughput_per_hour": 12.122,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033672222222222224,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 2,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 194511056018706179320232921885404418023
+        },
+        {
+          "name": "service",
+          "seed": 174551785735252373500756630435718994678
+        }
+      ],
+      "elapsed_seconds": 0.7603756999596953,
+      "little_product": 0.9160826765419664,
+      "little_residual": 0.0
+    },
+    {
+      "total_arrivals": 13257,
+      "completed_customers": 13257,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12041,
+      "cohort_completed": 12041,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12041,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.138828652326062,
+      "median_wait_minutes": 1.1673587596820048,
+      "p90_wait_minutes": 12.532080123495932,
+      "p95_wait_minutes": 17.258379242076384,
+      "maximum_queue_length": 14,
+      "average_queue_length": 0.8305939300443018,
+      "operational_utilization": 0.5973822358673342,
+      "configured_utilization": 0.5973822358673342,
+      "throughput_per_hour": 12.042,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.003344722222222222,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 3,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 57049016946008059901605385802249670114
+        },
+        {
+          "name": "service",
+          "seed": 1211137350212548696754242987971928445
+        }
+      ],
+      "elapsed_seconds": 0.8179598001297563,
+      "little_product": 0.8305939300443018,
+      "little_residual": 0.0
+    },
+    {
+      "total_arrivals": 13289,
+      "completed_customers": 13289,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12063,
+      "cohort_completed": 12063,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12063,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.913182808550715,
+      "median_wait_minutes": 1.6245203580707313,
+      "p90_wait_minutes": 14.52316147158311,
+      "p95_wait_minutes": 21.142825172239288,
+      "maximum_queue_length": 14,
+      "average_queue_length": 0.9838335740549883,
+      "operational_utilization": 0.6038392017259168,
+      "configured_utilization": 0.6038392017259168,
+      "throughput_per_hour": 12.053,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033508333333333333,
+      "little_boundary_correction": -0.003961829604133058,
+      "little_corrected_residual": 8.673617379884035e-18,
+      "replication": 4,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 221336801979019776635944838686747958539
+        },
+        {
+          "name": "service",
+          "seed": 252758540704290196782459301797991340534
+        }
+      ],
+      "elapsed_seconds": 0.7333072999026626,
+      "little_product": 0.9877954036591212,
+      "little_residual": -0.003961829604132938
+    },
+    {
+      "total_arrivals": 13395,
+      "completed_customers": 13395,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12155,
+      "cohort_completed": 12155,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12155,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.8155266887377675,
+      "median_wait_minutes": 1.52762085806656,
+      "p90_wait_minutes": 14.833577267639342,
+      "p95_wait_minutes": 19.468866452146518,
+      "maximum_queue_length": 18,
+      "average_queue_length": 0.9755454483601261,
+      "operational_utilization": 0.6126316089675332,
+      "configured_utilization": 0.6126316089675332,
+      "throughput_per_hour": 12.155,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.003376388888888889,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 5,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 151615971974234085688439681544614727016
+        },
+        {
+          "name": "service",
+          "seed": 3177226246388795339238513833838459761
+        }
+      ],
+      "elapsed_seconds": 0.7812002000864595,
+      "little_product": 0.9755454483601261,
+      "little_residual": 0.0
+    },
+    {
+      "total_arrivals": 13211,
+      "completed_customers": 13211,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12024,
+      "cohort_completed": 12024,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12024,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.637201795439842,
+      "median_wait_minutes": 1.4501184244756589,
+      "p90_wait_minutes": 14.178267259065391,
+      "p95_wait_minutes": 19.161979886986423,
+      "maximum_queue_length": 15,
+      "average_queue_length": 0.9292999223985846,
+      "operational_utilization": 0.600605181431767,
+      "configured_utilization": 0.600605181431767,
+      "throughput_per_hour": 12.025,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.00334,
+      "little_boundary_correction": 4.6825924401087425e-06,
+      "little_corrected_residual": 2.184159157789939e-17,
+      "replication": 6,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 119222282920848209519102528576243292258
+        },
+        {
+          "name": "service",
+          "seed": 154074971165854811532103409154256187263
+        }
+      ],
+      "elapsed_seconds": 0.691445600008592,
+      "little_product": 0.9292952398061444,
+      "little_residual": 4.682592440241606e-06
+    },
+    {
+      "total_arrivals": 13299,
+      "completed_customers": 13299,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12080,
+      "cohort_completed": 12080,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12080,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.251501522487106,
+      "median_wait_minutes": 1.415964889805764,
+      "p90_wait_minutes": 12.597632217719612,
+      "p95_wait_minutes": 17.28080027475058,
+      "maximum_queue_length": 14,
+      "average_queue_length": 0.8559350083860228,
+      "operational_utilization": 0.6027565719129061,
+      "configured_utilization": 0.6027565719129061,
+      "throughput_per_hour": 12.078,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033555555555555556,
+      "little_boundary_correction": -3.3964808047975464e-05,
+      "little_corrected_residual": 1.6147836106455982e-17,
+      "replication": 7,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 54968661165205093989692265036724213437
+        },
+        {
+          "name": "service",
+          "seed": 286971229754223542552984685527030849484
+        }
+      ],
+      "elapsed_seconds": 0.73664760007523,
+      "little_product": 0.8559689731940707,
+      "little_residual": -3.3964808047959316e-05
+    },
+    {
+      "total_arrivals": 13168,
+      "completed_customers": 13168,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11961,
+      "cohort_completed": 11961,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11961,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.539800500012468,
+      "median_wait_minutes": 1.4177768118679523,
+      "p90_wait_minutes": 13.878303517540918,
+      "p95_wait_minutes": 19.12232865615127,
+      "maximum_queue_length": 16,
+      "average_queue_length": 0.9050092296774856,
+      "operational_utilization": 0.5960452642969827,
+      "configured_utilization": 0.5960452642969827,
+      "throughput_per_hour": 11.961,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033225,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 8,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 47086646087746897727314397066014684812
+        },
+        {
+          "name": "service",
+          "seed": 162907508205193957064343165426517279298
+        }
+      ],
+      "elapsed_seconds": 0.8011967001948506,
+      "little_product": 0.9050092296774855,
+      "little_residual": 1.1102230246251565e-16
+    },
+    {
+      "total_arrivals": 13182,
+      "completed_customers": 13182,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12026,
+      "cohort_completed": 12026,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12026,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.364818117234453,
+      "median_wait_minutes": 1.312818977376446,
+      "p90_wait_minutes": 13.353311793136527,
+      "p95_wait_minutes": 18.708239402863548,
+      "maximum_queue_length": 14,
+      "average_queue_length": 0.874794208468019,
+      "operational_utilization": 0.5941977709371101,
+      "configured_utilization": 0.5941977709371101,
+      "throughput_per_hour": 12.024,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033405555555555554,
+      "little_boundary_correction": -6.0836163006622684e-05,
+      "little_corrected_residual": 1.7245590806097555e-16,
+      "replication": 9,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 128355836526896847888195322414190596101
+        },
+        {
+          "name": "service",
+          "seed": 51309918019136491508430381998332463370
+        }
+      ],
+      "elapsed_seconds": 0.7464276000391692,
+      "little_product": 0.8748550446310255,
+      "little_residual": -6.083616300645023e-05
+    },
+    {
+      "total_arrivals": 13015,
+      "completed_customers": 13015,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11814,
+      "cohort_completed": 11814,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11814,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.248217939121315,
+      "median_wait_minutes": 1.1291332108298473,
+      "p90_wait_minutes": 12.632627249834671,
+      "p95_wait_minutes": 18.211327756539692,
+      "maximum_queue_length": 16,
+      "average_queue_length": 0.836474112212987,
+      "operational_utilization": 0.5888034597632844,
+      "configured_utilization": 0.5888034597632844,
+      "throughput_per_hour": 11.814,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0032816666666666667,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": -2.220446049250313e-16,
+      "replication": 10,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 226718168287606976776339038381187594273
+        },
+        {
+          "name": "service",
+          "seed": 95286372377300405147175055007230957060
+        }
+      ],
+      "elapsed_seconds": 0.7371624000370502,
+      "little_product": 0.836474112212987,
+      "little_residual": 0.0
+    },
+    {
+      "total_arrivals": 13393,
+      "completed_customers": 13393,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12158,
+      "cohort_completed": 12158,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12158,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 5.162923427624978,
+      "median_wait_minutes": 1.825975386501523,
+      "p90_wait_minutes": 15.092427947712144,
+      "p95_wait_minutes": 20.716065464456236,
+      "maximum_queue_length": 15,
+      "average_queue_length": 1.0461803838844081,
+      "operational_utilization": 0.6213257690956943,
+      "configured_utilization": 0.6213257690956943,
+      "throughput_per_hour": 12.157,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033772222222222224,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 11,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 257550263831305321339095523071553274993
+        },
+        {
+          "name": "service",
+          "seed": 188284554059378737957497779178065980356
+        }
+      ],
+      "elapsed_seconds": 0.7904591001570225,
+      "little_product": 1.0461803838844081,
+      "little_residual": 0.0
+    },
+    {
+      "total_arrivals": 13412,
+      "completed_customers": 13412,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12184,
+      "cohort_completed": 12184,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12184,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.781687009140645,
+      "median_wait_minutes": 1.6663121310353746,
+      "p90_wait_minutes": 14.002020006054478,
+      "p95_wait_minutes": 19.293107615298165,
+      "maximum_queue_length": 15,
+      "average_queue_length": 0.9711028237512493,
+      "operational_utilization": 0.6205789588326075,
+      "configured_utilization": 0.6205789588326075,
+      "throughput_per_hour": 12.186,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033844444444444443,
+      "little_boundary_correction": 0.00010158176175551488,
+      "little_corrected_residual": 4.988685246148927e-17,
+      "replication": 12,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 64355860434891357591102915847640232809
+        },
+        {
+          "name": "service",
+          "seed": 286794183534417007803098249281510841462
+        }
+      ],
+      "elapsed_seconds": 0.6891421000473201,
+      "little_product": 0.9710012419894936,
+      "little_residual": 0.00010158176175578681
+    },
+    {
+      "total_arrivals": 13341,
+      "completed_customers": 13341,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12081,
+      "cohort_completed": 12081,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12081,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.690841989929235,
+      "median_wait_minutes": 1.497481622492584,
+      "p90_wait_minutes": 14.133248188245732,
+      "p95_wait_minutes": 19.51179052896332,
+      "maximum_queue_length": 13,
+      "average_queue_length": 0.9445010346722514,
+      "operational_utilization": 0.6088745085529819,
+      "configured_utilization": 0.6088745085529819,
+      "throughput_per_hour": 12.081,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033558333333333335,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 13,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 234859582624117810769222647290362090991
+        },
+        {
+          "name": "service",
+          "seed": 55098986926628826851134214293101247712
+        }
+      ],
+      "elapsed_seconds": 0.7510913999285549,
+      "little_product": 0.9445010346722514,
+      "little_residual": 0.0
+    },
+    {
+      "total_arrivals": 13227,
+      "completed_customers": 13227,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12050,
+      "cohort_completed": 12050,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12050,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.52801241941612,
+      "median_wait_minutes": 1.480501675629057,
+      "p90_wait_minutes": 13.55826227042281,
+      "p95_wait_minutes": 18.47582629755119,
+      "maximum_queue_length": 17,
+      "average_queue_length": 0.9093758275660708,
+      "operational_utilization": 0.6027887875719513,
+      "configured_utilization": 0.6027887875719513,
+      "throughput_per_hour": 12.051,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033472222222222224,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 14,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 199510020841102804646272388926508570702
+        },
+        {
+          "name": "service",
+          "seed": 250931620277883579875286797495753550588
+        }
+      ],
+      "elapsed_seconds": 0.8075916001107544,
+      "little_product": 0.9093758275660707,
+      "little_residual": 1.1102230246251565e-16
+    },
+    {
+      "total_arrivals": 13226,
+      "completed_customers": 13226,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12012,
+      "cohort_completed": 12012,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12012,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.393292311625892,
+      "median_wait_minutes": 1.5291523974379135,
+      "p90_wait_minutes": 12.948319526744307,
+      "p95_wait_minutes": 17.67892359292928,
+      "maximum_queue_length": 14,
+      "average_queue_length": 0.8795861846438647,
+      "operational_utilization": 0.6099298242180385,
+      "configured_utilization": 0.6099298242180385,
+      "throughput_per_hour": 12.012,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033366666666666666,
+      "little_boundary_correction": 4.906385636126894e-05,
+      "little_corrected_residual": -1.0443577426466621e-16,
+      "replication": 15,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 217932666495864190951828411016358331144
+        },
+        {
+          "name": "service",
+          "seed": 17997617852301680173807457827818439982
+        }
+      ],
+      "elapsed_seconds": 0.7235946001019329,
+      "little_product": 0.8795371207875036,
+      "little_residual": 4.9063856361164504e-05
+    },
+    {
+      "total_arrivals": 13415,
+      "completed_customers": 13415,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12265,
+      "cohort_completed": 12265,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12265,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.970780100422638,
+      "median_wait_minutes": 1.5209814525286978,
+      "p90_wait_minutes": 15.095223398827947,
+      "p95_wait_minutes": 20.831880155435446,
+      "maximum_queue_length": 18,
+      "average_queue_length": 1.0162938568392508,
+      "operational_utilization": 0.6110453794433485,
+      "configured_utilization": 0.6110453794433485,
+      "throughput_per_hour": 12.268,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0034069444444444446,
+      "little_boundary_correction": 0.00018355797785652814,
+      "little_corrected_residual": -1.2031933609157885e-16,
+      "replication": 16,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 185718524947857688118038407545376755299
+        },
+        {
+          "name": "service",
+          "seed": 2961660761450900043667333867979810424
+        }
+      ],
+      "elapsed_seconds": 0.7987978998571634,
+      "little_product": 1.0161102988613941,
+      "little_residual": 0.00018355797785662986
+    },
+    {
+      "total_arrivals": 13062,
+      "completed_customers": 13062,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11829,
+      "cohort_completed": 11829,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11829,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.65255306746792,
+      "median_wait_minutes": 1.2834186624735593,
+      "p90_wait_minutes": 13.921460448916388,
+      "p95_wait_minutes": 19.86488741561305,
+      "maximum_queue_length": 17,
+      "average_queue_length": 0.9169295742515471,
+      "operational_utilization": 0.5947140273082381,
+      "configured_utilization": 0.5947140273082381,
+      "throughput_per_hour": 11.825,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0032858333333333333,
+      "little_boundary_correction": -0.0003212629997534936,
+      "little_corrected_residual": 5.805902633659876e-17,
+      "replication": 17,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 316188273594025669000900387560782816940
+        },
+        {
+          "name": "service",
+          "seed": 317281237736967313905563168935253368599
+        }
+      ],
+      "elapsed_seconds": 0.7248734999448061,
+      "little_product": 0.9172508372513005,
+      "little_residual": -0.00032126299975343553
+    },
+    {
+      "total_arrivals": 13227,
+      "completed_customers": 13227,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12015,
+      "cohort_completed": 12015,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12015,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.212606919516272,
+      "median_wait_minutes": 1.188753815794674,
+      "p90_wait_minutes": 13.008595737012413,
+      "p95_wait_minutes": 17.86008154934951,
+      "maximum_queue_length": 13,
+      "average_queue_length": 0.8435745356331334,
+      "operational_utilization": 0.5947807236767664,
+      "configured_utilization": 0.5947807236767664,
+      "throughput_per_hour": 12.016,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033375,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": -2.220446049250313e-16,
+      "replication": 18,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 159108289026764219782571190707040065824
+        },
+        {
+          "name": "service",
+          "seed": 130676489258118766714994508050237826342
+        }
+      ],
+      "elapsed_seconds": 0.7601106001529843,
+      "little_product": 0.8435745356331334,
+      "little_residual": 0.0
+    },
+    {
+      "total_arrivals": 13336,
+      "completed_customers": 13336,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12111,
+      "cohort_completed": 12111,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12111,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.441021382856166,
+      "median_wait_minutes": 1.370181248981195,
+      "p90_wait_minutes": 13.257014192958984,
+      "p95_wait_minutes": 18.381333554647668,
+      "maximum_queue_length": 15,
+      "average_queue_length": 0.8964201661295172,
+      "operational_utilization": 0.5958085379493797,
+      "configured_utilization": 0.5958085379493797,
+      "throughput_per_hour": 12.111,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033641666666666668,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 1.1102230246251565e-16,
+      "replication": 19,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 292189007160718555350324023448036387399
+        },
+        {
+          "name": "service",
+          "seed": 226825655701554108812479816187410368225
+        }
+      ],
+      "elapsed_seconds": 0.7471014000475407,
+      "little_product": 0.8964201661295172,
+      "little_residual": 0.0
+    },
+    {
+      "total_arrivals": 13248,
+      "completed_customers": 13248,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12082,
+      "cohort_completed": 12082,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12082,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.39332918649212,
+      "median_wait_minutes": 1.3328900035276698,
+      "p90_wait_minutes": 13.015746551949608,
+      "p95_wait_minutes": 17.86514333749645,
+      "maximum_queue_length": 15,
+      "average_queue_length": 0.8846700538532964,
+      "operational_utilization": 0.5962806278049572,
+      "configured_utilization": 0.5962806278049572,
+      "throughput_per_hour": 12.082,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.003356111111111111,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 20,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 241181006275317179775003716823498108203
+        },
+        {
+          "name": "service",
+          "seed": 159536066746327363172362636731878356610
+        }
+      ],
+      "elapsed_seconds": 0.6934198001399636,
+      "little_product": 0.8846700538532966,
+      "little_residual": -1.1102230246251565e-16
+    },
+    {
+      "total_arrivals": 13222,
+      "completed_customers": 13222,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12103,
+      "cohort_completed": 12103,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12103,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.388528912654061,
+      "median_wait_minutes": 1.5095498783358683,
+      "p90_wait_minutes": 12.846741716821372,
+      "p95_wait_minutes": 17.844739654730063,
+      "maximum_queue_length": 14,
+      "average_queue_length": 0.8850144656581673,
+      "operational_utilization": 0.6006419562094963,
+      "configured_utilization": 0.6006419562094963,
+      "throughput_per_hour": 12.099,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033619444444444443,
+      "little_boundary_correction": -0.0002249581727007818,
+      "little_corrected_residual": -1.801672960127787e-16,
+      "replication": 21,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 215290494983229526951917260944957301178
+        },
+        {
+          "name": "service",
+          "seed": 35349632485156850312123319152959725498
+        }
+      ],
+      "elapsed_seconds": 0.7667936999350786,
+      "little_product": 0.8852394238308682,
+      "little_residual": -0.00022495817270085094
+    },
+    {
+      "total_arrivals": 13357,
+      "completed_customers": 13357,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12123,
+      "cohort_completed": 12123,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12123,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.243062721087854,
+      "median_wait_minutes": 1.3432102099759504,
+      "p90_wait_minutes": 12.875641539132147,
+      "p95_wait_minutes": 17.06650766277414,
+      "maximum_queue_length": 13,
+      "average_queue_length": 0.8573108227958008,
+      "operational_utilization": 0.5956770199311046,
+      "configured_utilization": 0.5956770199311046,
+      "throughput_per_hour": 12.123,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033675,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 22,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 282884837495527016830040482359766314748
+        },
+        {
+          "name": "service",
+          "seed": 168358892933978671256509583338836704576
+        }
+      ],
+      "elapsed_seconds": 0.763548000017181,
+      "little_product": 0.857310822795801,
+      "little_residual": -1.1102230246251565e-16
+    },
+    {
+      "total_arrivals": 13141,
+      "completed_customers": 13141,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11917,
+      "cohort_completed": 11917,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11917,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.511660336744844,
+      "median_wait_minutes": 1.4346576904179529,
+      "p90_wait_minutes": 13.588138696227686,
+      "p95_wait_minutes": 18.44352629961909,
+      "maximum_queue_length": 14,
+      "average_queue_length": 0.896075696870851,
+      "operational_utilization": 0.6016508316756879,
+      "configured_utilization": 0.6016508316756879,
+      "throughput_per_hour": 11.915,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.003310277777777778,
+      "little_boundary_correction": -1.5240345620808916e-05,
+      "little_corrected_residual": -1.3930981476902027e-16,
+      "replication": 23,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 283963443437435691354815148756403642102
+        },
+        {
+          "name": "service",
+          "seed": 166611929388483532383366582316676229183
+        }
+      ],
+      "elapsed_seconds": 0.7250757999718189,
+      "little_product": 0.8960909372164717,
+      "little_residual": -1.5240345620726181e-05
+    },
+    {
+      "total_arrivals": 13044,
+      "completed_customers": 13044,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11876,
+      "cohort_completed": 11876,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11876,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.912577052063527,
+      "median_wait_minutes": 1.4766045415812794,
+      "p90_wait_minutes": 14.777728235056081,
+      "p95_wait_minutes": 20.686237054602437,
+      "maximum_queue_length": 15,
+      "average_queue_length": 0.972362751171774,
+      "operational_utilization": 0.5959936285005563,
+      "configured_utilization": 0.5959936285005563,
+      "throughput_per_hour": 11.876,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.003298888888888889,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 1.1102230246251565e-16,
+      "replication": 24,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 41958905584683844553388947828646043140
+        },
+        {
+          "name": "service",
+          "seed": 272540387839744951326318357625641857106
+        }
+      ],
+      "elapsed_seconds": 0.7609937000088394,
+      "little_product": 0.9723627511717741,
+      "little_residual": -1.1102230246251565e-16
+    },
+    {
+      "total_arrivals": 13206,
+      "completed_customers": 13206,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11995,
+      "cohort_completed": 11995,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11995,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.296861141238633,
+      "median_wait_minutes": 1.3255762337706982,
+      "p90_wait_minutes": 12.634428775139774,
+      "p95_wait_minutes": 17.6291008854702,
+      "maximum_queue_length": 13,
+      "average_queue_length": 0.8590141564859568,
+      "operational_utilization": 0.6007595903342525,
+      "configured_utilization": 0.6007595903342525,
+      "throughput_per_hour": 11.995,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033319444444444442,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": -1.1102230246251565e-16,
+      "replication": 25,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 170826038824501190862739734832662309156
+        },
+        {
+          "name": "service",
+          "seed": 197820560924264775734915036052254157412
+        }
+      ],
+      "elapsed_seconds": 0.6683210001792759,
+      "little_product": 0.8590141564859567,
+      "little_residual": 1.1102230246251565e-16
+    },
+    {
+      "total_arrivals": 13490,
+      "completed_customers": 13490,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12234,
+      "cohort_completed": 12234,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12234,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 5.216865523069173,
+      "median_wait_minutes": 1.9157846877351403,
+      "p90_wait_minutes": 15.471286062185348,
+      "p95_wait_minutes": 20.790481609234508,
+      "maximum_queue_length": 14,
+      "average_queue_length": 1.0637188801538044,
+      "operational_utilization": 0.626976972626336,
+      "configured_utilization": 0.626976972626336,
+      "throughput_per_hour": 12.233,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033983333333333335,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 26,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 159182505055801531478066281156392501439
+        },
+        {
+          "name": "service",
+          "seed": 255028652874431129827477749218863732382
+        }
+      ],
+      "elapsed_seconds": 0.7953099999576807,
+      "little_product": 1.0637188801538044,
+      "little_residual": 0.0
+    },
+    {
+      "total_arrivals": 13011,
+      "completed_customers": 13011,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11781,
+      "cohort_completed": 11781,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11781,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.177201763279742,
+      "median_wait_minutes": 1.201139561397334,
+      "p90_wait_minutes": 12.957498744820866,
+      "p95_wait_minutes": 17.279412012710235,
+      "maximum_queue_length": 12,
+      "average_queue_length": 0.820319273916345,
+      "operational_utilization": 0.5917824772584624,
+      "configured_utilization": 0.5917824772584624,
+      "throughput_per_hour": 11.784,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0032725,
+      "little_boundary_correction": 0.00012570769636757582,
+      "little_corrected_residual": 8.483881999699072e-17,
+      "replication": 27,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 238640749437347326774011914308935307142
+        },
+        {
+          "name": "service",
+          "seed": 152766079037629700507302859287018039031
+        }
+      ],
+      "elapsed_seconds": 0.7093885999638587,
+      "little_product": 0.8201935662199773,
+      "little_residual": 0.00012570769636766066
+    },
+    {
+      "total_arrivals": 13273,
+      "completed_customers": 13273,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12045,
+      "cohort_completed": 12045,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12045,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.799861075694039,
+      "median_wait_minutes": 1.3799246068034943,
+      "p90_wait_minutes": 14.881263793668088,
+      "p95_wait_minutes": 20.653577479360774,
+      "maximum_queue_length": 17,
+      "average_queue_length": 0.9636014736571339,
+      "operational_utilization": 0.6033059054704766,
+      "configured_utilization": 0.6033059054704766,
+      "throughput_per_hour": 12.049,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033458333333333335,
+      "little_boundary_correction": 2.9362711555683442e-05,
+      "little_corrected_residual": -5.846560215128083e-17,
+      "replication": 28,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 9953427101617777543434129673704511841
+        },
+        {
+          "name": "service",
+          "seed": 32523170145009059274533975584382135667
+        }
+      ],
+      "elapsed_seconds": 0.7291184000205249,
+      "little_product": 0.9635721109455784,
+      "little_residual": 2.9362711555513954e-05
+    },
+    {
+      "total_arrivals": 13021,
+      "completed_customers": 13021,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11799,
+      "cohort_completed": 11799,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11799,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.18096562138656,
+      "median_wait_minutes": 1.1656199068917583,
+      "p90_wait_minutes": 12.587652245253171,
+      "p95_wait_minutes": 17.769989120606336,
+      "maximum_queue_length": 13,
+      "average_queue_length": 0.8221868894456669,
+      "operational_utilization": 0.5907147077944388,
+      "configured_utilization": 0.5907147077944388,
+      "throughput_per_hour": 11.8,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0032775,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 29,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 199670514447060695384037989393871016240
+        },
+        {
+          "name": "service",
+          "seed": 94836123935370731031550429695129652938
+        }
+      ],
+      "elapsed_seconds": 0.7681301000993699,
+      "little_product": 0.822186889445667,
+      "little_residual": -1.1102230246251565e-16
+    },
+    {
+      "total_arrivals": 13018,
+      "completed_customers": 13018,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11793,
+      "cohort_completed": 11793,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11793,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.202401089327823,
+      "median_wait_minutes": 1.1632781788241118,
+      "p90_wait_minutes": 12.674922623576927,
+      "p95_wait_minutes": 17.899446380264113,
+      "maximum_queue_length": 14,
+      "average_queue_length": 0.8259520944505447,
+      "operational_utilization": 0.5857768721023016,
+      "configured_utilization": 0.5857768721023016,
+      "throughput_per_hour": 11.792,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0032758333333333333,
+      "little_boundary_correction": -2.983965683883677e-05,
+      "little_corrected_residual": -5.578897803795724e-17,
+      "replication": 30,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 168012933623940827260052773431267292362
+        },
+        {
+          "name": "service",
+          "seed": 175565760847269818235784892660612130199
+        }
+      ],
+      "elapsed_seconds": 0.7137023999821395,
+      "little_product": 0.8259819341073836,
+      "little_residual": -2.983965683889256e-05
+    },
+    {
+      "total_arrivals": 13059,
+      "completed_customers": 13059,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11881,
+      "cohort_completed": 11881,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11881,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 5.091568025120155,
+      "median_wait_minutes": 1.5536855837097392,
+      "p90_wait_minutes": 15.199564004099617,
+      "p95_wait_minutes": 21.893887872780518,
+      "maximum_queue_length": 19,
+      "average_queue_length": 1.008215328440876,
+      "operational_utilization": 0.605483675292448,
+      "configured_utilization": 0.605483675292448,
+      "throughput_per_hour": 11.881,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.003300277777777778,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": -2.220446049250313e-16,
+      "replication": 31,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 24198182231633960288114250544206068932
+        },
+        {
+          "name": "service",
+          "seed": 217080295175649747362855182914177266958
+        }
+      ],
+      "elapsed_seconds": 0.7740105998236686,
+      "little_product": 1.0082153284408761,
+      "little_residual": -2.220446049250313e-16
+    }
+  ],
+  "sensitivity": [
+    {
+      "total_arrivals": 14303,
+      "completed_customers": 14303,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11915,
+      "cohort_completed": 11915,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11915,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.241739048548237,
+      "median_wait_minutes": 1.3043127620670323,
+      "p90_wait_minutes": 12.622057248797889,
+      "p95_wait_minutes": 17.508518688718322,
+      "maximum_queue_length": 14,
+      "average_queue_length": 0.8423386793908708,
+      "operational_utilization": 0.6000096522214888,
+      "configured_utilization": 0.6000096522214888,
+      "throughput_per_hour": 11.914,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.003309722222222222,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 0,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 245668019369771783830346816083687422232
+        },
+        {
+          "name": "service",
+          "seed": 338274696127274588495752735373783106093
+        }
+      ],
+      "elapsed_seconds": 0.8016923998948187,
+      "little_product": 0.8423386793908708,
+      "little_residual": 0.0
+    },
+    {
+      "total_arrivals": 14369,
+      "completed_customers": 14369,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11943,
+      "cohort_completed": 11943,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11943,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.962242693192796,
+      "median_wait_minutes": 1.5835294592776337,
+      "p90_wait_minutes": 14.880931834947946,
+      "p95_wait_minutes": 20.415128159723242,
+      "maximum_queue_length": 16,
+      "average_queue_length": 0.9881352249569277,
+      "operational_utilization": 0.6027333458143708,
+      "configured_utilization": 0.6027333458143708,
+      "throughput_per_hour": 11.947,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033175,
+      "little_boundary_correction": 0.0004008168769016306,
+      "little_corrected_residual": 1.133533371333595e-16,
+      "replication": 1,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 231544207997074214066427702913825180903
+        },
+        {
+          "name": "service",
+          "seed": 318997985050054691407549648975342180023
+        }
+      ],
+      "elapsed_seconds": 0.757497200043872,
+      "little_product": 0.9877344080800262,
+      "little_residual": 0.0004008168769015219
+    },
+    {
+      "total_arrivals": 14502,
+      "completed_customers": 14502,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12134,
+      "cohort_completed": 12134,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12134,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.698499439771996,
+      "median_wait_minutes": 1.5013393875502516,
+      "p90_wait_minutes": 14.12255832884559,
+      "p95_wait_minutes": 19.091367752280792,
+      "maximum_queue_length": 24,
+      "average_queue_length": 0.9500244072383897,
+      "operational_utilization": 0.6131856318341394,
+      "configured_utilization": 0.6131856318341394,
+      "throughput_per_hour": 12.132,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033705555555555555,
+      "little_boundary_correction": -0.00016879613150014647,
+      "little_corrected_residual": -7.974306978630885e-17,
+      "replication": 2,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 194511056018706179320232921885404418023
+        },
+        {
+          "name": "service",
+          "seed": 174551785735252373500756630435718994678
+        }
+      ],
+      "elapsed_seconds": 0.7992396999616176,
+      "little_product": 0.95019320336989,
+      "little_residual": -0.00016879613150033723
+    },
+    {
+      "total_arrivals": 14472,
+      "completed_customers": 14472,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12071,
+      "cohort_completed": 12071,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12071,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.274735056341117,
+      "median_wait_minutes": 1.3346607765803735,
+      "p90_wait_minutes": 12.845880582963582,
+      "p95_wait_minutes": 17.591806909236283,
+      "maximum_queue_length": 14,
+      "average_queue_length": 0.8599774697268686,
+      "operational_utilization": 0.6030717363618915,
+      "configured_utilization": 0.6030717363618915,
+      "throughput_per_hour": 12.069,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033530555555555557,
+      "little_boundary_correction": -2.797802469175723e-05,
+      "little_corrected_residual": 8.002428472479728e-17,
+      "replication": 3,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 57049016946008059901605385802249670114
+        },
+        {
+          "name": "service",
+          "seed": 1211137350212548696754242987971928445
+        }
+      ],
+      "elapsed_seconds": 0.8750105001963675,
+      "little_product": 0.8600054477515605,
+      "little_residual": -2.797802469189925e-05
+    },
+    {
+      "total_arrivals": 14508,
+      "completed_customers": 14508,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12087,
+      "cohort_completed": 12087,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12087,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 5.028283577953811,
+      "median_wait_minutes": 1.624102572359455,
+      "p90_wait_minutes": 15.124859061335828,
+      "p95_wait_minutes": 21.7409523609296,
+      "maximum_queue_length": 14,
+      "average_queue_length": 1.0131697064238891,
+      "operational_utilization": 0.6033112582597476,
+      "configured_utilization": 0.6033112582597476,
+      "throughput_per_hour": 12.089,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033575,
+      "little_boundary_correction": 0.00022197964509379947,
+      "little_corrected_residual": -6.001059024707267e-17,
+      "replication": 4,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 221336801979019776635944838686747958539
+        },
+        {
+          "name": "service",
+          "seed": 252758540704290196782459301797991340534
+        }
+      ],
+      "elapsed_seconds": 0.7914811000227928,
+      "little_product": 1.0129477267787952,
+      "little_residual": 0.0002219796450939615
+    },
+    {
+      "total_arrivals": 14569,
+      "completed_customers": 14569,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12089,
+      "cohort_completed": 12089,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12089,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.7758550483649795,
+      "median_wait_minutes": 1.544417167509285,
+      "p90_wait_minutes": 14.550296198986477,
+      "p95_wait_minutes": 19.186979858436,
+      "maximum_queue_length": 18,
+      "average_queue_length": 0.9622551946614039,
+      "operational_utilization": 0.6108746970765299,
+      "configured_utilization": 0.6108746970765299,
+      "throughput_per_hour": 12.089,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033580555555555555,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 5,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 151615971974234085688439681544614727016
+        },
+        {
+          "name": "service",
+          "seed": 3177226246388795339238513833838459761
+        }
+      ],
+      "elapsed_seconds": 0.8330080001614988,
+      "little_product": 0.962255194661404,
+      "little_residual": -1.1102230246251565e-16
+    },
+    {
+      "total_arrivals": 14395,
+      "completed_customers": 14395,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11995,
+      "cohort_completed": 11995,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11995,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.766877481933172,
+      "median_wait_minutes": 1.481258965091547,
+      "p90_wait_minutes": 14.607711738999935,
+      "p95_wait_minutes": 19.80010797755307,
+      "maximum_queue_length": 15,
+      "average_queue_length": 0.9529782565964732,
+      "operational_utilization": 0.601601698488826,
+      "configured_utilization": 0.601601698488826,
+      "throughput_per_hour": 11.996,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033319444444444442,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 6,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 119222282920848209519102528576243292258
+        },
+        {
+          "name": "service",
+          "seed": 154074971165854811532103409154256187263
+        }
+      ],
+      "elapsed_seconds": 0.8608190999366343,
+      "little_product": 0.9529782565964731,
+      "little_residual": 1.1102230246251565e-16
+    },
+    {
+      "total_arrivals": 14547,
+      "completed_customers": 14547,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12106,
+      "cohort_completed": 12106,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12106,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.449959325615591,
+      "median_wait_minutes": 1.4506547657889315,
+      "p90_wait_minutes": 13.140843197660676,
+      "p95_wait_minutes": 18.27549130659027,
+      "maximum_queue_length": 14,
+      "average_queue_length": 0.8978534599317056,
+      "operational_utilization": 0.6052717829034155,
+      "configured_utilization": 0.6052717829034155,
+      "throughput_per_hour": 12.107,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.003362777777777778,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 7,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 54968661165205093989692265036724213437
+        },
+        {
+          "name": "service",
+          "seed": 286971229754223542552984685527030849484
+        }
+      ],
+      "elapsed_seconds": 0.7628969000652432,
+      "little_product": 0.8978534599317057,
+      "little_residual": -1.1102230246251565e-16
+    },
+    {
+      "total_arrivals": 14328,
+      "completed_customers": 14328,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11908,
+      "cohort_completed": 11908,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11908,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.493366435048909,
+      "median_wait_minutes": 1.397989642608445,
+      "p90_wait_minutes": 13.665345355026657,
+      "p95_wait_minutes": 18.94958696638001,
+      "maximum_queue_length": 16,
+      "average_queue_length": 0.8916998552160897,
+      "operational_utilization": 0.5976211385305044,
+      "configured_utilization": 0.5976211385305044,
+      "throughput_per_hour": 11.906,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.003307777777777778,
+      "little_boundary_correction": -8.36032599503071e-05,
+      "little_corrected_residual": -7.510810549893332e-17,
+      "replication": 8,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 47086646087746897727314397066014684812
+        },
+        {
+          "name": "service",
+          "seed": 162907508205193957064343165426517279298
+        }
+      ],
+      "elapsed_seconds": 0.7803823000285774,
+      "little_product": 0.8917834584760402,
+      "little_residual": -8.360325995049323e-05
+    },
+    {
+      "total_arrivals": 14330,
+      "completed_customers": 14330,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11951,
+      "cohort_completed": 11951,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11951,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.300431380113155,
+      "median_wait_minutes": 1.1958755581406877,
+      "p90_wait_minutes": 13.166956635432628,
+      "p95_wait_minutes": 18.58479990620399,
+      "maximum_queue_length": 14,
+      "average_queue_length": 0.8565742570622052,
+      "operational_utilization": 0.589866070900096,
+      "configured_utilization": 0.589866070900096,
+      "throughput_per_hour": 11.951,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.003319722222222222,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 9,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 128355836526896847888195322414190596101
+        },
+        {
+          "name": "service",
+          "seed": 51309918019136491508430381998332463370
+        }
+      ],
+      "elapsed_seconds": 0.8557720999233425,
+      "little_product": 0.8565742570622052,
+      "little_residual": 0.0
+    },
+    {
+      "total_arrivals": 14206,
+      "completed_customers": 14206,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11783,
+      "cohort_completed": 11783,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11783,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.183695428030772,
+      "median_wait_minutes": 1.0672922031837515,
+      "p90_wait_minutes": 12.530957907326524,
+      "p95_wait_minutes": 17.845945270752612,
+      "maximum_queue_length": 16,
+      "average_queue_length": 0.8216181297325843,
+      "operational_utilization": 0.5866825335973204,
+      "configured_utilization": 0.5866825335973204,
+      "throughput_per_hour": 11.785,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0032730555555555555,
+      "little_boundary_correction": 1.0075924474707184e-05,
+      "little_corrected_residual": 6.560608989663458e-17,
+      "replication": 10,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 226718168287606976776339038381187594273
+        },
+        {
+          "name": "service",
+          "seed": 95286372377300405147175055007230957060
+        }
+      ],
+      "elapsed_seconds": 0.7546731000766158,
+      "little_product": 0.8216080538081096,
+      "little_residual": 1.0075924474661768e-05
+    },
+    {
+      "total_arrivals": 14576,
+      "completed_customers": 14576,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12133,
+      "cohort_completed": 12133,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12133,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.909433645217223,
+      "median_wait_minutes": 1.7393634399709603,
+      "p90_wait_minutes": 14.287483604134374,
+      "p95_wait_minutes": 19.612790375521087,
+      "maximum_queue_length": 15,
+      "average_queue_length": 0.9927332732949937,
+      "operational_utilization": 0.6171253175296005,
+      "configured_utilization": 0.6171253175296005,
+      "throughput_per_hour": 12.132,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033702777777777776,
+      "little_boundary_correction": -3.603366201562393e-05,
+      "little_corrected_residual": 7.956688693327996e-17,
+      "replication": 11,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 257550263831305321339095523071553274993
+        },
+        {
+          "name": "service",
+          "seed": 188284554059378737957497779178065980356
+        }
+      ],
+      "elapsed_seconds": 0.818217100109905,
+      "little_product": 0.9927693069570094,
+      "little_residual": -3.603366201565539e-05
+    },
+    {
+      "total_arrivals": 14622,
+      "completed_customers": 14622,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12159,
+      "cohort_completed": 12159,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12159,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.652325351732004,
+      "median_wait_minutes": 1.580029704530413,
+      "p90_wait_minutes": 13.814392768175653,
+      "p95_wait_minutes": 18.67747400776522,
+      "maximum_queue_length": 15,
+      "average_queue_length": 0.9427937325284904,
+      "operational_utilization": 0.6156782517571044,
+      "configured_utilization": 0.6156782517571044,
+      "throughput_per_hour": 12.16,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033775,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 12,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 64355860434891357591102915847640232809
+        },
+        {
+          "name": "service",
+          "seed": 286794183534417007803098249281510841462
+        }
+      ],
+      "elapsed_seconds": 0.9143143000546843,
+      "little_product": 0.9427937325284905,
+      "little_residual": -1.1102230246251565e-16
+    },
+    {
+      "total_arrivals": 14552,
+      "completed_customers": 14552,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12106,
+      "cohort_completed": 12106,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12106,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.953401479969039,
+      "median_wait_minutes": 1.6741884870037513,
+      "p90_wait_minutes": 14.904038225531501,
+      "p95_wait_minutes": 20.35335473351297,
+      "maximum_queue_length": 13,
+      "average_queue_length": 0.9994313052750864,
+      "operational_utilization": 0.6136008037893093,
+      "configured_utilization": 0.6136008037893093,
+      "throughput_per_hour": 12.106,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.003362777777777778,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 13,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 234859582624117810769222647290362090991
+        },
+        {
+          "name": "service",
+          "seed": 55098986926628826851134214293101247712
+        }
+      ],
+      "elapsed_seconds": 0.7850061000790447,
+      "little_product": 0.9994313052750866,
+      "little_residual": -2.220446049250313e-16
+    },
+    {
+      "total_arrivals": 14420,
+      "completed_customers": 14420,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12014,
+      "cohort_completed": 12014,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12014,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.468796105505206,
+      "median_wait_minutes": 1.447683518777679,
+      "p90_wait_minutes": 13.457069404732907,
+      "p95_wait_minutes": 18.304532302043423,
+      "maximum_queue_length": 17,
+      "average_queue_length": 0.8945076323164569,
+      "operational_utilization": 0.602390381120744,
+      "configured_utilization": 0.602390381120744,
+      "throughput_per_hour": 12.012,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033372222222222223,
+      "little_boundary_correction": -0.0002943078758686574,
+      "little_corrected_residual": 6.385950795939621e-17,
+      "replication": 14,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 199510020841102804646272388926508570702
+        },
+        {
+          "name": "service",
+          "seed": 250931620277883579875286797495753550588
+        }
+      ],
+      "elapsed_seconds": 0.7749328999780118,
+      "little_product": 0.8948019401923257,
+      "little_residual": -0.00029430787586881557
+    },
+    {
+      "total_arrivals": 14442,
+      "completed_customers": 14442,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12029,
+      "cohort_completed": 12029,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12029,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.435760890315005,
+      "median_wait_minutes": 1.5172341024115061,
+      "p90_wait_minutes": 12.81313585184437,
+      "p95_wait_minutes": 17.780798938494797,
+      "maximum_queue_length": 17,
+      "average_queue_length": 0.8889618663371023,
+      "operational_utilization": 0.6098684074347152,
+      "configured_utilization": 0.6098684074347152,
+      "throughput_per_hour": 12.026,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.003341388888888889,
+      "little_boundary_correction": -0.00033426282288429016,
+      "little_corrected_residual": -1.6263032587282567e-19,
+      "replication": 15,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 217932666495864190951828411016358331144
+        },
+        {
+          "name": "service",
+          "seed": 17997617852301680173807457827818439982
+        }
+      ],
+      "elapsed_seconds": 0.8298883999232203,
+      "little_product": 0.8892961291599866,
+      "little_residual": -0.0003342628228842903
+    },
+    {
+      "total_arrivals": 14654,
+      "completed_customers": 14654,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12243,
+      "cohort_completed": 12243,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12243,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.777994403781306,
+      "median_wait_minutes": 1.5052408032196885,
+      "p90_wait_minutes": 14.591391565085704,
+      "p95_wait_minutes": 19.884517751120338,
+      "maximum_queue_length": 18,
+      "average_queue_length": 0.9751668618583343,
+      "operational_utilization": 0.6084465161095749,
+      "configured_utilization": 0.6084465161095749,
+      "throughput_per_hour": 12.247,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0034008333333333334,
+      "little_boundary_correction": 0.00021710376675884214,
+      "little_corrected_residual": -7.827939685345342e-17,
+      "replication": 16,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 185718524947857688118038407545376755299
+        },
+        {
+          "name": "service",
+          "seed": 2961660761450900043667333867979810424
+        }
+      ],
+      "elapsed_seconds": 0.8385324999690056,
+      "little_product": 0.9749497580915754,
+      "little_residual": 0.0002171037667589859
+    },
+    {
+      "total_arrivals": 14275,
+      "completed_customers": 14275,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11786,
+      "cohort_completed": 11786,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11786,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.505292980274159,
+      "median_wait_minutes": 1.1932821227790553,
+      "p90_wait_minutes": 13.452864293984991,
+      "p95_wait_minutes": 19.177836560523914,
+      "maximum_queue_length": 16,
+      "average_queue_length": 0.8850102155513564,
+      "operational_utilization": 0.5912604765483153,
+      "configured_utilization": 0.5912604765483153,
+      "throughput_per_hour": 11.788,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0032738888888888887,
+      "little_boundary_correction": 2.049779283574834e-05,
+      "little_corrected_residual": 1.1238771957348959e-16,
+      "replication": 17,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 316188273594025669000900387560782816940
+        },
+        {
+          "name": "service",
+          "seed": 317281237736967313905563168935253368599
+        }
+      ],
+      "elapsed_seconds": 0.8837330997921526,
+      "little_product": 0.8849897177585204,
+      "little_residual": 2.049779283597175e-05
+    },
+    {
+      "total_arrivals": 14427,
+      "completed_customers": 14427,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12044,
+      "cohort_completed": 12044,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12044,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.245839656478497,
+      "median_wait_minutes": 1.2233304626560615,
+      "p90_wait_minutes": 13.034945825981762,
+      "p95_wait_minutes": 17.79287200129591,
+      "maximum_queue_length": 13,
+      "average_queue_length": 0.8522815470437837,
+      "operational_utilization": 0.5950456892980026,
+      "configured_utilization": 0.5950456892980026,
+      "throughput_per_hour": 12.044,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033455555555555556,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 18,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 159108289026764219782571190707040065824
+        },
+        {
+          "name": "service",
+          "seed": 130676489258118766714994508050237826342
+        }
+      ],
+      "elapsed_seconds": 0.9741667001508176,
+      "little_product": 0.8522815470437836,
+      "little_residual": 1.1102230246251565e-16
+    },
+    {
+      "total_arrivals": 14533,
+      "completed_customers": 14533,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12079,
+      "cohort_completed": 12079,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12079,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.503056013188341,
+      "median_wait_minutes": 1.3679441568131248,
+      "p90_wait_minutes": 13.442722275021184,
+      "p95_wait_minutes": 18.761431866554002,
+      "maximum_queue_length": 15,
+      "average_queue_length": 0.9065402263883662,
+      "operational_utilization": 0.596964126301983,
+      "configured_utilization": 0.596964126301983,
+      "throughput_per_hour": 12.079,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033552777777777778,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": -1.1102230246251565e-16,
+      "replication": 19,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 292189007160718555350324023448036387399
+        },
+        {
+          "name": "service",
+          "seed": 226825655701554108812479816187410368225
+        }
+      ],
+      "elapsed_seconds": 0.969612899934873,
+      "little_product": 0.9065402263883662,
+      "little_residual": 0.0
+    },
+    {
+      "total_arrivals": 14459,
+      "completed_customers": 14459,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12071,
+      "cohort_completed": 12071,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12071,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.3683791778364895,
+      "median_wait_minutes": 1.3138518920750357,
+      "p90_wait_minutes": 12.905381984527533,
+      "p95_wait_minutes": 17.80955679094962,
+      "maximum_queue_length": 15,
+      "average_queue_length": 0.878845084261071,
+      "operational_utilization": 0.5965279037023248,
+      "configured_utilization": 0.5965279037023248,
+      "throughput_per_hour": 12.071,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033530555555555557,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 20,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 241181006275317179775003716823498108203
+        },
+        {
+          "name": "service",
+          "seed": 159536066746327363172362636731878356610
+        }
+      ],
+      "elapsed_seconds": 0.9285126000177115,
+      "little_product": 0.8788450842610711,
+      "little_residual": -1.1102230246251565e-16
+    },
+    {
+      "total_arrivals": 14350,
+      "completed_customers": 14350,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12052,
+      "cohort_completed": 12052,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12052,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.4003307368154365,
+      "median_wait_minutes": 1.476700080614925,
+      "p90_wait_minutes": 12.870049186086979,
+      "p95_wait_minutes": 17.928266981289873,
+      "maximum_queue_length": 14,
+      "average_queue_length": 0.8838797673349942,
+      "operational_utilization": 0.5973105215440464,
+      "configured_utilization": 0.5973105215440464,
+      "throughput_per_hour": 12.053,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033477777777777776,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 2.220446049250313e-16,
+      "replication": 21,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 215290494983229526951917260944957301178
+        },
+        {
+          "name": "service",
+          "seed": 35349632485156850312123319152959725498
+        }
+      ],
+      "elapsed_seconds": 0.8521596000064164,
+      "little_product": 0.883879767334994,
+      "little_residual": 2.220446049250313e-16
+    },
+    {
+      "total_arrivals": 14548,
+      "completed_customers": 14548,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12138,
+      "cohort_completed": 12138,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12138,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.387428277605675,
+      "median_wait_minutes": 1.4257265379555368,
+      "p90_wait_minutes": 13.257828440269622,
+      "p95_wait_minutes": 18.028802309694,
+      "maximum_queue_length": 13,
+      "average_queue_length": 0.8880752964263041,
+      "operational_utilization": 0.5979944660863239,
+      "configured_utilization": 0.5979944660863239,
+      "throughput_per_hour": 12.144,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033716666666666665,
+      "little_boundary_correction": 0.0004985558666760012,
+      "little_corrected_residual": 1.3021268091550908e-16,
+      "replication": 22,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 282884837495527016830040482359766314748
+        },
+        {
+          "name": "service",
+          "seed": 168358892933978671256509583338836704576
+        }
+      ],
+      "elapsed_seconds": 1.3081718999892473,
+      "little_product": 0.8875767405596281,
+      "little_residual": 0.0004985558666760204
+    },
+    {
+      "total_arrivals": 14328,
+      "completed_customers": 14328,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11869,
+      "cohort_completed": 11869,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11869,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.44259406479811,
+      "median_wait_minutes": 1.4406759982230142,
+      "p90_wait_minutes": 13.385926798488946,
+      "p95_wait_minutes": 17.898234599685924,
+      "maximum_queue_length": 14,
+      "average_queue_length": 0.878764572608299,
+      "operational_utilization": 0.6010213310139202,
+      "configured_utilization": 0.6010213310139202,
+      "throughput_per_hour": 11.868,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0032969444444444444,
+      "little_boundary_correction": -5.457664318046429e-05,
+      "little_corrected_residual": -7.293970115396231e-17,
+      "replication": 23,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 283963443437435691354815148756403642102
+        },
+        {
+          "name": "service",
+          "seed": 166611929388483532383366582316676229183
+        }
+      ],
+      "elapsed_seconds": 1.3097533001564443,
+      "little_product": 0.8788191492514794,
+      "little_residual": -5.457664318042621e-05
+    },
+    {
+      "total_arrivals": 14221,
+      "completed_customers": 14221,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11843,
+      "cohort_completed": 11843,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11843,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.758048275715466,
+      "median_wait_minutes": 1.4761891756090335,
+      "p90_wait_minutes": 14.290946369236337,
+      "p95_wait_minutes": 19.706372504379427,
+      "maximum_queue_length": 15,
+      "average_queue_length": 0.9391594288216376,
+      "operational_utilization": 0.5972034124134831,
+      "configured_utilization": 0.5972034124134831,
+      "throughput_per_hour": 11.842,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.003289722222222222,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": -1.1102230246251565e-16,
+      "replication": 24,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 41958905584683844553388947828646043140
+        },
+        {
+          "name": "service",
+          "seed": 272540387839744951326318357625641857106
+        }
+      ],
+      "elapsed_seconds": 0.8744763000868261,
+      "little_product": 0.9391594288216376,
+      "little_residual": 0.0
+    },
+    {
+      "total_arrivals": 14407,
+      "completed_customers": 14407,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11983,
+      "cohort_completed": 11983,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11983,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.222229771940886,
+      "median_wait_minutes": 1.2752516623120755,
+      "p90_wait_minutes": 12.448371018064213,
+      "p95_wait_minutes": 17.433421532734446,
+      "maximum_queue_length": 13,
+      "average_queue_length": 0.8429341065459968,
+      "operational_utilization": 0.5972428128780264,
+      "configured_utilization": 0.5972428128780264,
+      "throughput_per_hour": 11.98,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.003328611111111111,
+      "little_boundary_correction": -0.00031554940679718533,
+      "little_corrected_residual": 6.326319676452918e-17,
+      "replication": 25,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 170826038824501190862739734832662309156
+        },
+        {
+          "name": "service",
+          "seed": 197820560924264775734915036052254157412
+        }
+      ],
+      "elapsed_seconds": 0.8804447001311928,
+      "little_product": 0.8432496559527939,
+      "little_residual": -0.00031554940679712207
+    },
+    {
+      "total_arrivals": 14688,
+      "completed_customers": 14688,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12228,
+      "cohort_completed": 12228,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12228,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 5.268758208124075,
+      "median_wait_minutes": 1.8924193471961188,
+      "p90_wait_minutes": 15.602561778225937,
+      "p95_wait_minutes": 21.074842463759897,
+      "maximum_queue_length": 14,
+      "average_queue_length": 1.0732329187225567,
+      "operational_utilization": 0.6270044951428997,
+      "configured_utilization": 0.6270044951428997,
+      "throughput_per_hour": 12.228,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033966666666666668,
+      "little_boundary_correction": -0.0005400040931299575,
+      "little_corrected_residual": 1.3747683547116196e-16,
+      "replication": 26,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 159182505055801531478066281156392501439
+        },
+        {
+          "name": "service",
+          "seed": 255028652874431129827477749218863732382
+        }
+      ],
+      "elapsed_seconds": 1.1927269001025707,
+      "little_product": 1.0737729228156867,
+      "little_residual": -0.000540004093130042
+    },
+    {
+      "total_arrivals": 14244,
+      "completed_customers": 14244,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11842,
+      "cohort_completed": 11842,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11842,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.29882101192202,
+      "median_wait_minutes": 1.2631720161977378,
+      "p90_wait_minutes": 13.340721709655675,
+      "p95_wait_minutes": 17.770812382019738,
+      "maximum_queue_length": 12,
+      "average_queue_length": 0.848443973719676,
+      "operational_utilization": 0.5958451754668542,
+      "configured_utilization": 0.5958451754668542,
+      "throughput_per_hour": 11.842,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0032894444444444442,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": -1.1102230246251565e-16,
+      "replication": 27,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 238640749437347326774011914308935307142
+        },
+        {
+          "name": "service",
+          "seed": 152766079037629700507302859287018039031
+        }
+      ],
+      "elapsed_seconds": 1.0506431001704186,
+      "little_product": 0.848443973719676,
+      "little_residual": 0.0
+    },
+    {
+      "total_arrivals": 14521,
+      "completed_customers": 14521,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 12082,
+      "cohort_completed": 12082,
+      "cohort_unfinished": 0,
+      "known_wait_count": 12082,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.753654994033797,
+      "median_wait_minutes": 1.3710289632998562,
+      "p90_wait_minutes": 14.75282949367693,
+      "p95_wait_minutes": 20.61219683109161,
+      "maximum_queue_length": 17,
+      "average_queue_length": 0.9574056857695448,
+      "operational_utilization": 0.60519863933988,
+      "configured_utilization": 0.60519863933988,
+      "throughput_per_hour": 12.085,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.003356111111111111,
+      "little_boundary_correction": 0.00017802513760588933,
+      "little_corrected_residual": 1.189098732673477e-16,
+      "replication": 28,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 9953427101617777543434129673704511841
+        },
+        {
+          "name": "service",
+          "seed": 32523170145009059274533975584382135667
+        }
+      ],
+      "elapsed_seconds": 1.2415364000480622,
+      "little_product": 0.9572276606319389,
+      "little_residual": 0.00017802513760589722
+    },
+    {
+      "total_arrivals": 14239,
+      "completed_customers": 14239,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11831,
+      "cohort_completed": 11831,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11831,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.194694789777402,
+      "median_wait_minutes": 1.1925717743501687,
+      "p90_wait_minutes": 12.647730199596845,
+      "p95_wait_minutes": 17.835998547334263,
+      "maximum_queue_length": 13,
+      "average_queue_length": 0.8271239009642739,
+      "operational_utilization": 0.5943359790364428,
+      "configured_utilization": 0.5943359790364428,
+      "throughput_per_hour": 11.831,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.003286388888888889,
+      "little_boundary_correction": 0.0,
+      "little_corrected_residual": 0.0,
+      "replication": 29,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 199670514447060695384037989393871016240
+        },
+        {
+          "name": "service",
+          "seed": 94836123935370731031550429695129652938
+        }
+      ],
+      "elapsed_seconds": 1.3478387000504881,
+      "little_product": 0.827123900964274,
+      "little_residual": -1.1102230246251565e-16
+    },
+    {
+      "total_arrivals": 14274,
+      "completed_customers": 14274,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11840,
+      "cohort_completed": 11840,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11840,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 4.372254694090672,
+      "median_wait_minutes": 1.2469311232562177,
+      "p90_wait_minutes": 13.168747400786184,
+      "p95_wait_minutes": 18.569507501268525,
+      "maximum_queue_length": 14,
+      "average_queue_length": 0.8630810521544836,
+      "operational_utilization": 0.5905449503251388,
+      "configured_utilization": 0.5905449503251388,
+      "throughput_per_hour": 11.842,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.003288888888888889,
+      "little_boundary_correction": 0.00028945918725767925,
+      "little_corrected_residual": -3.350184712980209e-17,
+      "replication": 30,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 168012933623940827260052773431267292362
+        },
+        {
+          "name": "service",
+          "seed": 175565760847269818235784892660612130199
+        }
+      ],
+      "elapsed_seconds": 1.8066711002029479,
+      "little_product": 0.862791592967226,
+      "little_residual": 0.00028945918725764574
+    },
+    {
+      "total_arrivals": 14329,
+      "completed_customers": 14329,
+      "unfinished_customers": 0,
+      "cohort_arrivals": 11959,
+      "cohort_completed": 11959,
+      "cohort_unfinished": 0,
+      "known_wait_count": 11959,
+      "censored_wait_count": 0,
+      "mean_wait_minutes": 5.349208834681211,
+      "median_wait_minutes": 1.6505324832144348,
+      "p90_wait_minutes": 15.938081340199973,
+      "p95_wait_minutes": 22.773310748134588,
+      "maximum_queue_length": 19,
+      "average_queue_length": 1.0650781174393353,
+      "operational_utilization": 0.6108415597858617,
+      "configured_utilization": 0.6108415597858617,
+      "throughput_per_hour": 11.954,
+      "measurement_seconds": 3600000,
+      "observed_arrival_rate_per_second": 0.0033219444444444446,
+      "little_boundary_correction": -0.001108356793207996,
+      "little_corrected_residual": -2.0231212538579513e-16,
+      "replication": 31,
+      "seeds": [
+        {
+          "name": "arrivals",
+          "seed": 24198182231633960288114250544206068932
+        },
+        {
+          "name": "service",
+          "seed": 217080295175649747362855182914177266958
+        }
+      ],
+      "elapsed_seconds": 1.089236699976027,
+      "little_product": 1.0661864742325433,
+      "little_residual": -0.0011083567932079763
+    }
+  ],
+  "comparisons": {
+    "mean_wait_minutes": {
+      "mean": 4.5586427074449,
+      "standard_error": 0.05591021904672163,
+      "ci95_low": 4.444613063930306,
+      "ci95_high": 4.672672350959494,
+      "expected": 4.5,
+      "absolute_error": 0.058642707444899855,
+      "relative_error": 0.0130317127655333,
+      "acceptance_limit": 0.22364087618688652,
+      "precision_limit": 0.45,
+      "passed": true
+    },
+    "average_queue_length": {
+      "mean": 0.9130362756360619,
+      "standard_error": 0.012021012339872003,
+      "ci95_low": 0.888519259334361,
+      "ci95_high": 0.9375532919377628,
+      "expected": 0.9,
+      "absolute_error": 0.013036275636061911,
+      "relative_error": 0.014484750706735456,
+      "acceptance_limit": 0.04808404935948801,
+      "precision_limit": 0.09000000000000001,
+      "passed": true
+    },
+    "operational_utilization": {
+      "mean": 0.6020654891363304,
+      "standard_error": 0.0016750876421006403,
+      "ci95_low": 0.5986491253670377,
+      "ci95_high": 0.6054818529056231,
+      "expected": 0.6,
+      "absolute_error": 0.002065489136330423,
+      "relative_error": 0.0034424818938840382,
+      "acceptance_limit": 0.018,
+      "precision_limit": 0.06,
+      "passed": true
+    },
+    "throughput_per_hour": {
+      "mean": 12.015062499999999,
+      "standard_error": 0.023055986273074373,
+      "ci95_low": 11.968039505985272,
+      "ci95_high": 12.062085494014726,
+      "expected": 12.0,
+      "absolute_error": 0.01506249999999909,
+      "relative_error": 0.0012552083333332575,
+      "acceptance_limit": 0.36,
+      "precision_limit": 1.2000000000000002,
+      "passed": true
+    }
+  },
+  "warmup_comparisons": {
+    "mean_wait_minutes": {
+      "mean": 0.01773192626499176,
+      "standard_error": 0.022766956355268247,
+      "ci95_low": -0.028701587346072983,
+      "ci95_high": 0.0641654398760565,
+      "expected": 0,
+      "absolute_error": 0.01773192626499176,
+      "relative_error": 0.003940428058887058,
+      "acceptance_limit": 0.135,
+      "precision_limit": 0.45,
+      "passed": true
+    },
+    "average_queue_length": {
+      "mean": 0.003216074560798997,
+      "standard_error": 0.004930135524258427,
+      "ci95_low": -0.0068390031315283244,
+      "ci95_high": 0.013271152253126318,
+      "expected": 0,
+      "absolute_error": 0.003216074560798997,
+      "relative_error": 0.003573416178665552,
+      "acceptance_limit": 0.027,
+      "precision_limit": 0.09000000000000001,
+      "passed": true
+    },
+    "operational_utilization": {
+      "mean": 0.0002995346953221477,
+      "standard_error": 0.0005305907030940178,
+      "ci95_low": -0.0007826121779606955,
+      "ci95_high": 0.0013816815686049908,
+      "expected": 0,
+      "absolute_error": 0.0002995346953221477,
+      "relative_error": 0.0004992244922035795,
+      "acceptance_limit": 0.018,
+      "precision_limit": 0.06,
+      "passed": true
+    },
+    "throughput_per_hour": {
+      "mean": -0.005093749999999786,
+      "standard_error": 0.006632088322249073,
+      "ci95_low": -0.01861998330828635,
+      "ci95_high": 0.008432483308286779,
+      "expected": 0,
+      "absolute_error": 0.005093749999999786,
+      "relative_error": 0.0004244791666666488,
+      "acceptance_limit": 0.36,
+      "precision_limit": 1.2000000000000002,
+      "passed": true
+    }
+  },
+  "little_law": {
+    "mean": -0.00012975761600192426,
+    "standard_error": 0.00012451604357847449,
+    "ci95_low": -0.0003837097611229449,
+    "ci95_high": 0.0001241945291190964,
+    "expected": 0,
+    "absolute_error": 0.00012975761600192426,
+    "relative_error": 0.00014417512889102694,
+    "acceptance_limit": 0.027,
+    "precision_limit": 0.09000000000000001,
+    "passed": true,
+    "maximum_corrected_residual": 2.220446049250313e-16,
+    "mean_product": 0.9131660332520639,
+    "mean_boundary_correction": -0.00012975761600193282
+  },
+  "distributions": {
+    "master_seed": 20261215,
+    "poisson": [
+      {
+        "segment": 0,
+        "expected_total": 80.0,
+        "actual_total": 74,
+        "count_limit": 54.665631459994955,
+        "sample_variance": 1.9637096774193548,
+        "expected_variance": 2.5,
+        "variance_limit": 4.1627669923090895,
+        "passed": true
+      },
+      {
+        "segment": 1,
+        "expected_total": 0,
+        "actual_total": 0,
+        "count_limit": 0.0,
+        "sample_variance": 0.0,
+        "expected_variance": 0,
+        "variance_limit": 0.0,
+        "passed": true
+      },
+      {
+        "segment": 2,
+        "expected_total": 640,
+        "actual_total": 653,
+        "count_limit": 152.7893276880822,
+        "sample_variance": 20.442540322580644,
+        "expected_variance": 20,
+        "variance_limit": 30.846916508210604,
+        "passed": true
+      }
+    ],
+    "service": [
+      {
+        "distribution": "exponential",
+        "sample_count": 100000,
+        "mean": 179.50609610610806,
+        "expected_mean": 180.0,
+        "mean_limit": 3.41525987298185,
+        "second_moment": 64576.40479576504,
+        "expected_second_moment": 64800.0,
+        "second_moment_limit": 2749.2311652532967,
+        "cdf_at_median": 0.50173,
+        "cdf_limit": 0.009486832980505138,
+        "passed": true
+      },
+      {
+        "distribution": "deterministic",
+        "sample_count": 100000,
+        "mean": 180.0,
+        "passed": true
+      },
+      {
+        "distribution": "lognormal",
+        "sample_count": 100000,
+        "mean": 179.92498607630267,
+        "expected_mean": 180.0,
+        "mean_limit": 1.707629936490925,
+        "second_moment": 40411.33514184298,
+        "expected_second_moment": 40500.0,
+        "second_moment_limit": 922.570309820612,
+        "cdf_at_median": 0.5006,
+        "cdf_limit": 0.009486832980505138,
+        "passed": true
+      }
+    ]
+  },
+  "all_cohort_waits_known": true,
+  "elapsed_seconds": 55.16645559994504
+}
