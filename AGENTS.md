@@ -5,11 +5,11 @@ QueueLess — Know before you go.
 ## Scope and environment
 
 - Implement only the phase explicitly authorized by the user. Current approval is
-  Phase 0: documentation, packaging, development tooling, and one smoke test.
+  Phase 1A: typed contracts, validation, simulation design, documentation, and tests.
 - Work in the existing Windows workspace and preserve the existing `.venv`.
 - Run Python through `& .\.venv\Scripts\python.exe`; do not use global Python.
 - Do not install Node.js, use GitHub Codespaces or paid APIs, generate datasets,
-  train models, or implement Phase 1 under Phase 0 approval.
+  train models, or implement a simulation engine under Phase 1A approval.
 - Do not commit or push without user authorization. Never commit credentials,
   personal observations, generated datasets, or large model artifacts.
 - Add dependencies only when an approved phase requires them. Record actual
@@ -24,6 +24,10 @@ QueueLess — Know before you go.
   online inference; reuse feature transformations across both.
 - Prefer small, testable modules over premature services and abstractions.
 - Ruff is a linter/formatter, not a static type checker.
+- Keep contracts frozen and explicitly validated. Never silently repair invalid
+  observations, coerce missing counts to zero, or conflate missingness with censoring.
+- Observation schema 1.0.0 and fingerprint format queueless-config-v1 are versioned
+  separately. Use canonical serialization and SHA-256, never persistent hash().
 
 ## Scientific integrity and privacy
 
@@ -39,9 +43,14 @@ QueueLess — Know before you go.
   replication and stochastic model. Do not select seeds to improve results.
 - Prevent temporal leakage; fit preprocessing only on training data and use only
   information available at prediction time.
+- Keep abandonment separate from completed waits, right censoring, and unknown
+  outcomes. Do not use abandonment duration as a completed waiting-time target.
+- Current-arrival features cannot be reused as known future state for 15/30/60-minute
+  forecasts. Respect measurement availability, not only the event timestamp.
+- Distinguish configured, operational, busy, idle, and unavailable counters.
 - Evaluate analytical baselines only within documented validity conditions.
 - Prediction intervals, confidence calibration, freshness indicators, and a campus
-  cafeteria pilot are future requirements, not implemented Phase 0 capabilities.
+  cafeteria pilot are future requirements, not implemented Phase 1A capabilities.
 
 ## Verification and progress
 

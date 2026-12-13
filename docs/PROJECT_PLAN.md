@@ -7,15 +7,17 @@ crowd estimates, optimal visiting-time recommendations, and operational analytic
 The research objective is to test whether a hybrid of queueing theory and ML can
 outperform analytical and standalone ML baselines. No improvement is presumed.
 
-Phase 0 alone is authorized. No datasets, models, API, frontend, Node.js installation,
-paid APIs, Codespaces, commits, or pushes belong to this phase.
+Phase 0 is complete. Phase 1A contracts, validation, simulation design, and tests are
+authorized. Engine implementation, dataset generation, models, API, frontend, Node.js,
+paid APIs, Codespaces, commits, and pushes remain outside this approval.
 
 ## Phases and acceptance criteria
 
 | Phase | Deliverable | Completion evidence |
 | --- | --- | --- |
 | 0: Foundation | Documentation, package, tooling, smoke test | Existing venv works; editable import, pytest, Ruff and dependency checks pass; actual versions and outcomes recorded |
-| 1: Simulation and contracts | Explicit event schema, SimPy scenarios, data validation | Seeded independent replications, queue invariants, provenance, and synthetic labels verified |
+| 1A: Contracts and design | Typed schema, validation, provenance, feature allowlist, engine specification | Domain/collection tests, stable fingerprints, documented censoring/abandonment and horizon semantics |
+| 1B: Simulation engine (future) | SimPy execution using approved contracts | Seeded independent replications, event/FIFO invariants, warm-up and closing policies verified before research data generation |
 | 2: Analytical baselines | Historical and queueing-theory estimates | Formula assumptions, units, stability conditions, and baseline errors checked |
 | 3: ML and hybrid research | Features, standalone ML, residual hybrid, evaluation | Leakage-safe splits, comparable information, held-out results with variability and reproducible artifacts |
 | 4: Backend | FastAPI, SQLite, forecast/recommendation services | Contract and integration tests; versioned inference; freshness and uncertainty handling |
@@ -23,7 +25,7 @@ paid APIs, Codespaces, commits, or pushes belong to this phase.
 | 6: Delivery and pilot | CI, Docker, operational checks, campus cafeteria pilot | Reproducible checks; approved privacy-conscious collection; real-world evaluation reported separately |
 
 Later phases require separate authorization. Introduce each dependency only when
-needed. Do not generate empty future modules during Phase 0.
+needed. Do not implement the engine or generate datasets under Phase 1A approval.
 
 ## Prediction and observation definitions
 
@@ -38,6 +40,12 @@ needed. Do not generate empty future modules during Phase 0.
   and other personally identifiable information must not be required.
 - Record source type (`synthetic` or `real`), schema version, units, time zone,
   collection/generation time, and data quality. Use timezone-aware timestamps.
+- Schema 1.0.0 uses aware UTC internally. Separate completed service waits,
+  right-censored waits, abandonment, and unknown outcomes; never label abandonment
+  duration as a completed waiting-time target or replace missing counts with zero.
+- Define current-arrival and 15/30/60-minute-ahead tasks separately. Future realized
+  queue length and staffing cannot leak into earlier predictors; planned staffing
+  and genuinely available past measurements have distinct semantics.
 
 ## Experimental protocol
 
@@ -70,7 +78,7 @@ construction. Ablations should show the contribution of theory features/correcti
 ## Reproducibility and seed management
 
 Phase 0 records the installed environment in PROGRESS; version ranges are not a
-fully reproducible dependency lock. Establish a platform-aware dependency lock
+fully reproducible dependency lock. Phase 1A adds no dependencies. Establish a lock
 before substantive experiments and preserve actual environment inventories.
 
 Future experiments will record a master seed in versioned configuration. Derive
@@ -138,3 +146,22 @@ separate tables. A small single-site pilot does not establish general performanc
 - Actual installed versions and verification outcomes are recorded.
 - Privacy, seeds, uncertainty, model independence, and pilot protocol are documented.
 - No future-phase functionality or experimental results are claimed.
+
+## Phase 1A acceptance criteria
+
+- Frozen typed contracts validate required fields, counts, timestamps, outcomes,
+  scenarios, metadata, and cross-record references without silent repair.
+- Schema 1.0.0 distinguishes service completion, censoring, abandonment, and unknown
+  outcomes. Abandonment duration never becomes a completed waiting-time target.
+- Current-arrival extraction excludes outcomes and rejects earlier forecast origins;
+  15/30/60-minute availability requirements are documented separately.
+- Canonical JSON/SHA-256 configuration fingerprints are stable across process hash
+  seeds and sensitive to meaningful configuration changes.
+- Unit tests cover ordinary, boundary, and invalid cases; actual pytest/Ruff results
+  and the unchanged dependency inventory are recorded in PROGRESS.
+- DATA_DICTIONARY and SIMULATION_DESIGN specify privacy, counter states, seeds,
+  independent runs, warm-up, closing, future patience models, and research limitations.
+- No engine, dataset generation, forecasting model, API, or frontend is implemented.
+
+Phase 1B starts only after separate authorization. Contracts are a prerequisite,
+not evidence of engine correctness or real-world predictive accuracy.

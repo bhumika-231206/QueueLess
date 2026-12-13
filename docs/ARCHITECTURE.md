@@ -2,9 +2,9 @@
 
 ## Status and decision context
 
-This document describes the intended architecture. Only the Python package shell,
-development tooling, and smoke test exist in Phase 0. The project uses Windows and
-the existing Python 3.12 environment. No service is running.
+This document separates implemented Phase 1A contracts from the intended application
+architecture. The project uses Windows and the existing Python 3.12 environment.
+No simulator, dataset, model, API, or frontend is implemented or running.
 
 ## Decisions
 
@@ -48,7 +48,32 @@ the existing Python 3.12 environment. No service is running.
 | tests/unit and tests/integration | Future behavior and boundary tests |
 | .github/workflows | Future continuous integration |
 
-Only `src/queueless/__init__.py` and `tests/test_smoke.py` are created now.
+Implemented: `domain` contains validated configuration, observations, enums, arrival
+features, seed/run/provenance metadata, and SHA-256 configuration fingerprints.
+`data.validation` performs in-memory cross-record checks. `tests/unit` covers these
+contracts, while the existing smoke test covers editable installation. Other listed
+modules remain planned; no simulation engine or data ingestion adapter exists.
+
+## Phase 1A decisions
+
+- Use frozen keyword-only dataclasses, immutable tuples, enums, and explicit runtime
+  checks. No new dependency or API framework is needed for research contracts.
+- Keep object validation in the domain and collection/reference validation in data.
+  Construction cannot check external references, so both levels are required.
+- UTC event timestamps and explicit seconds/minutes prevent ambiguous durations.
+  None means unknown; incomplete evidence is not automatically censoring.
+- Abandonment is a separate competing outcome, never a completed service-wait target.
+- Distinguish configured, operational, busy, idle, and unavailable counters. Phase 1A
+  checks bounds but cannot replay dynamics without an engine/event log.
+- Schema 1.0.0 rejects unsupported versions. Future migrations must be explicit,
+  preserve originals, and pass compatibility tests.
+- Fingerprints use versioned canonical JSON and SHA-256. Sequence order is preserved,
+  including counter order for deterministic dispatch; integral floats normalize.
+- The current-arrival extractor returns a small immutable allowlist, requires the
+  prediction origin to equal arrival, and excludes post-outcome/provenance fields.
+  Future 15/30/60-minute forecasting needs its own point-in-time availability contract.
+- Contract metadata describes reproducibility; it does not prove seed derivation,
+  actual collection latency, absence of PII in free text, or simulator execution.
 
 ## Dependency direction and data flow
 
@@ -62,12 +87,12 @@ Simulation / anonymous observations -> data validation -> features
     -> inference services
 ```
 
-The diagram shows logical calls and data flow, not implemented infrastructure.
+The diagram shows planned logical calls and data flow, not deployed infrastructure.
 Core research modules must not depend on services, storage implementations, API,
 or frontend. Orchestration supplies data to the core; storage adapters handle I/O.
 Notebooks call the package rather than duplicating production transformations.
 
-## Future data and prediction contracts
+## Data contracts and future prediction responses
 
 Define waiting time as arrival to service start, in minutes. Record service duration
 separately. Use timezone-aware observation and prediction timestamps, explicit
@@ -94,5 +119,7 @@ performance and held-out real-world predictive performance separately. Predictio
 intervals and confidence/probability calibration must be evaluated on suitable
 held-out windows and monitored for drift.
 
-See [PROJECT_PLAN](PROJECT_PLAN.md) for the research and pilot protocols and
+See [DATA_DICTIONARY](DATA_DICTIONARY.md) for implemented contracts and limitations,
+[SIMULATION_DESIGN](SIMULATION_DESIGN.md) for the future engine specification,
+[PROJECT_PLAN](PROJECT_PLAN.md) for the research and pilot protocols, and
 [PROGRESS](PROGRESS.md) for actual implemented capabilities and validation.

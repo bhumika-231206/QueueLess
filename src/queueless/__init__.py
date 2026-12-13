@@ -1,4 +1,4 @@
 """QueueLess: Know before you go.
 
-Phase 0 provides package infrastructure only; predictive features are planned.
+Phase 1A provides validated data contracts; simulation and prediction are planned.
 """
