@@ -20,7 +20,7 @@ Codespaces, commits, and pushes remain outside this approval.
 | 1A: Contracts and design | Typed schema, validation, provenance, feature allowlist, engine specification | Domain/collection tests, stable fingerprints, documented censoring/abandonment and horizon semantics |
 | 1B: Simulation engine | SimPy execution using approved contracts | Seeded independent replications, event/FIFO invariants, warm-up and closing policies verified before research data generation |
 | 1C: Dataset engineering | Strict CSV/Parquet bundles, manifests, fixed splits and approved pilot | Round-trip and repeat equality, structural quality, measured resource report and preserved tests |
-| 2: Analytical baselines | Historical and queueing-theory estimates | Formula assumptions, units, stability conditions, and baseline errors checked |
+| 2: Scientific EDA | Training-only distributions, queueing regimes, censoring, hypotheses and feature audit | Frozen protocol, cluster uncertainty, clean-kernel notebooks, figures and protected test sets |
 | 3: ML and hybrid research | Features, standalone ML, residual hybrid, evaluation | Leakage-safe splits, comparable information, held-out results with variability and reproducible artifacts |
 | 4: Backend | FastAPI, SQLite, forecast/recommendation services | Contract and integration tests; versioned inference; freshness and uncertainty handling |
 | 5: Frontend | React/Tailwind user and business views | Accessible views communicate forecasts, uncertainty, freshness, and unavailable data honestly |
@@ -205,3 +205,14 @@ Phase 2 may begin only after separate scope authorization. Keep ID/OOD test part
 sealed for final evaluation: structural checks are allowed, but test targets must not
 influence feature selection, transformations, model choice, calibration or thresholds.
 Use training for fitting and validation for tuning. No Phase 2 work has begun.
+
+
+## Phase 2 approval and boundary
+
+Phase 2 scientific EDA is approved after clean research release ff4c665. The frozen
+protocol precedes development outcome analysis. Primary scope is train only; validation
+requires an explicit purpose; ID/OOD tests remain protected. Requirements include
+2,000 whole-run bootstrap replications, conditional survival analysis, 15-minute
+restricted waits with 5/30-minute sensitivities, seven hypothesis assessments, four
+fresh-kernel notebooks, figures, feature audit and measured reproducibility evidence.
+Phase 3 recommendations are documented only; no model or fitted transform is authorized.

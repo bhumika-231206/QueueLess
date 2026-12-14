@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "partition": "train",
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 2026121502,
+  "confidence_level": 0.95,
+  "quantile_method": "linear",
+  "minimum_runs": 10,
+  "minimum_customers": 30,
+  "minimum_tail_customers": 100,
+  "primary_horizon_minutes": 15,
+  "sensitivity_horizons_minutes": [
+    5,
+    30
+  ],
+  "arrival_band_minutes": 30,
+  "near_capacity_threshold": 0.9,
+  "formal_comparisons": [],
+  "hypotheses": {
+    "H1": "Nonlinear congestion near capacity: descriptive, finite horizon",
+    "H2": "Variability effect: not isolated by design",
+    "H3": "Outage tail effect: no matched control; descriptive",
+    "H4": "Overload and censoring: configuration/run association",
+    "H5": "Queue length and wait: within-run Spearman association",
+    "H6": "Same queue count, different conditions: descriptive conditional contrasts",
+    "H7": "Burst vs normal within variant: controlled demand-profile contrast, finite horizon"
+  },
+  "contrast": "arrival_burst minus normal_weekday within each A-D variant; equal-run mean known waits; independent runs",
+  "estimands": [
+    "pooled known waits",
+    "equal-run mean known wait",
+    "mean of run P95",
+    "fixed-follow-up restricted wait",
+    "conditional KM descriptive survival"
+  ],
+  "censoring": "Known waits include in-service; waiting records right-censored; unknown and abandonment excluded from service-wait survival. Potential follow-up uses scheduled run end minus arrival, never service completion. No beyond-closing counterfactual.",
+  "multiplicity": "No formal p-value family: no Holm adjustment invoked. Bootstrap intervals exploratory, pointwise."
+}

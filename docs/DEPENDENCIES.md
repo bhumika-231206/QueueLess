@@ -66,3 +66,27 @@ required: UTC decoding uses standard-library integer-microsecond conversion.
 All other installed versions are unchanged. The lock was regenerated from actual
 wheel SHA-256 hashes and verified with the `--ignore-installed --dry-run` command
 above; editable reinstall used `--no-deps --no-build-isolation`.
+
+## Phase 2 analysis environment
+
+The original dataset generation metadata is unchanged. Analysis uses a separate
+62-distribution Windows/CPython 3.12 hash lock. The resolver retained the prior
+NumPy/PyArrow and tooling pins and selected Pandas 2.3.3 for Lifelines compatibility.
+No JupyterLab or Seaborn is installed. All versions and wheel hashes are in the lock;
+EDA_EVIDENCE records the actual installed environment. Exact dataset-generation replay
+requires the historical Phase 1 environment, not this expanded analysis environment.
+
+| Direct analysis dependency | Installed version |
+| --- | --- |
+| pandas | 2.3.3 |
+| matplotlib | 3.11.2 |
+| scipy | 1.18.1 |
+| lifelines | 0.30.3 |
+| nbformat | 5.11.1 |
+| nbclient | 0.11.0 |
+| ipykernel | 7.4.0 |
+
+Resolve/download wheels before installation, regenerate with tools/lock_dependencies.py,
+install with --require-hashes and verify with --ignore-installed --dry-run. Existing
+package versions were constrained during resolution; no silent upgrade was accepted.
+The lock is Windows-specific; Linux and cross-version reproducibility remain unverified.

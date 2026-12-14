@@ -6,7 +6,8 @@ QueueLess is a predictive queue intelligence portfolio project investigating
 waiting-time forecasts, crowd levels, recommended visiting times, and operational
 analytics for businesses.
 
-**Status:** Phase 1C provides strict CSV/Parquet datasets, versioned manifests,
+**Status:** Phase 2 adds training-only scientific EDA and reproducible notebooks.
+Phase 1C provides strict CSV/Parquet datasets, versioned manifests,
 run-isolated splits, structural quality reports and privacy-preserving ingestion.
 QueueSim and all Phase 1A contracts remain available. The approved synthetic pilot and full research_v1 dataset are generated and validated.
 No trained models, API, frontend or real-world predictive results exist.
@@ -158,3 +159,23 @@ Exact reproduction commands and the recorded source/environment digests are in
 [RESEARCH_DATASET_EVIDENCE](docs/RESEARCH_DATASET_EVIDENCE.json).
 ID and OOD test outcomes are reserved for final evaluation. Structural checks are
 permitted; model, feature and threshold selection must use training/validation only.
+
+
+## Phase 2 scientific EDA
+
+Phase 2 uses the frozen [protocol](docs/EDA_PROTOCOL.md) and defaults to training only.
+The optional `analysis` extra declares intent; use the exact Windows/Python 3.12 lock
+for the tested environment. No full JupyterLab installation is required.
+
+```powershell
+& .\.venv\Scripts\python.exe -m queueless.analysis verify
+& .\.venv\Scripts\python.exe -m queueless.analysis report
+& .\.venv\Scripts\python.exe tools/execute_analysis_notebooks.py
+```
+
+Reports and seven PNG/SVG figure pairs go under ignored `artifacts/analysis/train/`.
+Notebooks are under `notebooks/`; executed copies stay ignored. Validation access
+requires `--partition validation --purpose "frozen protocol check"` and produces a
+separate scope. ID/OOD partitions are rejected by analysis commands.
+See [feature availability](docs/FEATURE_AVAILABILITY.md),
+[EDA report](docs/EDA_RESEARCH_REPORT.md) and [evidence](docs/EDA_EVIDENCE.json).

@@ -392,3 +392,80 @@ passed; `git diff --check` passed with line-ending warnings only; Git confirmed 
 research dataset is ignored. All 223 pre-existing tests were preserved. No EDA,
 preprocessing fit, ML model, API, frontend, real observation, commit or push was added.
 Phase 2 requires its own scope; ID/OOD test sets are reserved for final evaluation.
+
+
+## Phase 2 scientific EDA - implementation checkpoint (2026-12-14)
+
+User approved Phase 2 with the prerequisite of a committed Phase 1 release and clean
+working tree. Verified ff4c665 (research release), 3053dce (pilot) and a clean tree
+before edits. Protocol/settings were written before inspecting development outcomes;
+LF-normalized protocol SHA-256 is
+0c5781bc475c18a573e080691589d245e7652f4f90491c0f06086ac09b9047e8.
+Seeds, 2,000 whole-run replicates, support thresholds and 5/15/30-minute horizons
+were not changed in response to outcomes. Primary analysis uses training only.
+Validation EDA was not performed. ID/OOD outcome analysis is prohibited.
+
+Implemented access/contracts, descriptive/run aggregation, stratified inference,
+queueing annotations, survival/restricted outcomes, feature audit, figures and CLI.
+Four source notebooks call reusable modules; executed copies remain ignored.
+Added 7 direct analysis dependencies; resolver chose Pandas 2.3.3 for Lifelines
+compatibility while preserving all original package pins. All 62 downloaded wheels
+were hash-locked, installed and verified by an ignore-installed dry run. pip check
+passed; editable metadata refreshed without build isolation. Original frozen dataset
+generation metadata was not modified.
+
+Initial unit test exposed CRLF versus LF protocol hashing; verification now normalizes
+newlines without changing protocol content. Initial report execution failed because
+Lifelines returned a scalar for an all-zero-duration survival grid. Normalization and
+an explicit regression test fixed it. Scientific review found all-censored bootstrap
+bands degenerated to [1,1]; the implementation now reports those intervals undefined.
+No seeds, sample sizes, tolerances or statistical methods were relaxed.
+
+An initial successful numerical replay matched the preliminary report. The final
+report after the all-censored correction has numerical digest
+d79b780501c6ad9aaa4e530374c2bdd99b14a40f187bbfa97ee6201eb14f857e.
+Actual final primary time: 76.069755 s, bootstrap/survival/associated calculations
+22.244512 s; sampled peak RSS 349,265,920 bytes (50 ms sampling, not exact peak;
+notebook processes excluded). Earlier tracemalloc diagnostic: 326.759799 s and
+87,000,995 traced bytes; that pre-correction diagnostic is not final evidence.
+The final full numerical replay and notebook receipts will be recorded below.
+
+Primary findings: 55,639 training rows / 420 runs / 28 configurations. Known waits
+51,682; completed customers 51,108; waiting-censored 3,957 (7.1119%); still in service
+574. Known-wait mean 9.636336 min, median 0.464353, pooled P95 51.679027, P99 84.396513.
+Equal-run mean 8.525772 [8.038191, 8.987378] min. No valid extremes were deleted.
+All interpretations, finite-horizon/censoring caveats, hypothesis identifiability and
+Phase 3 recommendations are in EDA_RESEARCH_REPORT; no model was fitted.
+
+
+### Phase 2 final verification and completion
+
+Final full numerical replay matched digest
+`d79b780501c6ad9aaa4e530374c2bdd99b14a40f187bbfa97ee6201eb14f857e`
+in 61.888359 s (bootstrap/survival stage 21.800564 s, without tracemalloc).
+All four notebooks executed twice from fresh local kernels; all numerical outputs
+matched. Eight execution times total 378.554924 s. Per-notebook times and source hashes
+are in EDA_EVIDENCE. Source notebooks contain no outputs or absolute user paths;
+executed copies and local kernelspec remain under ignored artifacts.
+
+Complete pytest: **248 passed, 2 warnings in 214.82 s**. All original 223 tests remain
+unchanged. This test run overlapped read-only dataset verification, so its elapsed time
+is not an isolated performance benchmark. Two warnings were empty legends in sparse
+figure fixtures. Notebook kernels also emitted unencrypted TCP transport warnings;
+no remote notebook server was configured. These warnings did not cause execution
+failures. Ruff lint passed; Ruff format checked 92 files; pip check reported no broken
+requirements; all 62 wheel hashes were verified; Git whitespace and artifact-ignore
+checks passed. No statistical tolerance or replication count was weakened.
+
+Post-analysis full structural validation: valid=true, 97,238 records, original logical
+digest 7dfa8cb9631e33303ddaa34c771a9b02540038e6d8d087ed7bd90977d9232e27.
+Manifest and all artifact hashes remain unchanged. Original generation metadata,
+research/pilot evidence, domain contracts, simulation code, dataset configuration and
+all prior progress text were preserved. Analysis source digest matches the final code.
+
+Seven PNG/SVG pairs were generated; three selected pairs are tracked in docs/figures/
+phase2. Numerical evidence, protocol, feature catalog and EDA report are complete.
+No validation EDA, test-outcome EDA, model training, fitted preprocessing, API, frontend,
+commit or push was performed. Phase 2 is complete. Phase 3 readiness is conditional
+on defining the prediction estimand, censor-aware evaluation and baseline assumptions;
+those recommendations are documented only. Phase 3 has not begun.

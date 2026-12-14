@@ -179,3 +179,18 @@ identity supplements the existing full configuration fingerprint to catch relabe
 held-out duplicates. Observation-only retention preserves results and drops event
 traces. See DATASET_PIPELINE for module boundaries, memory limitations, logical identity,
 strict formats and future four-part research splits.
+
+
+## Phase 2 scientific analysis
+
+The analysis package depends on existing domain/data contracts and does not define
+prediction services. access returns a scoped DevelopmentData object (training by
+default); structural validation returns only identity/count/validity. Protected run
+outcomes and manifest metrics are not returned. Descriptive/run aggregation, inference,
+survival, queueing annotations, figures and reporting are separate modules. The source
+file digest for analysis is distinct from the frozen dataset-generation digest.
+
+Queueing annotations use simulator truth and are retrospective only. Stratified
+whole-run bootstrapping preserves configuration strata; no customer-level iid claim.
+Notebook calculations call package functions and use a local venv kernelspec written
+only under ignored artifacts. Both fresh executions must have equal numerical output.

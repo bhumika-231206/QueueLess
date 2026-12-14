@@ -5,8 +5,8 @@ QueueLess — Know before you go.
 ## Scope and environment
 
 - Implement only the phase explicitly authorized by the user. Current approval is
-  Phase 1C: versioned pipeline, approved pilot and full research_v1 generation,
-  validation, freeze evidence and documentation. Stop before Phase 2.
+  Phase 2: training-first scientific analysis, approved dependencies, four notebooks,
+  figures, evidence and documentation. Stop before Phase 3.
 - Work in the existing Windows workspace and preserve the existing `.venv`.
 - Run Python through `& .\.venv\Scripts\python.exe`; do not use global Python.
 - Do not install Node.js, use GitHub Codespaces or paid APIs, generate unapproved datasets, train models, implement abandonment simulation, APIs, or frontend.
@@ -68,3 +68,6 @@ QueueLess — Know before you go.
 - Mark incomplete work honestly. Separate inspected, implemented, and planned work.
 - Review Git status and ignore behavior before proposing a commit. Ignore rules
   are not a substitute for reviewing changes for secrets.
+
+- Follow frozen configs/analysis/phase2_v1.json; no test-outcome EDA.
+- Preserve the research_v1 bundle and its original generation metadata.

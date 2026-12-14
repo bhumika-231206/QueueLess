@@ -24,8 +24,8 @@ seed streams and file checksums. See [DATA_DICTIONARY](DATA_DICTIONARY.md).
 Splits are fixed by independent run: 14 train, 7 validation and 7 held-out-configuration
 test runs. Whole runs never cross partitions. Training/validation share A behavior
 with independent streams; H behavior appears only in test. This pilot does not have
-a separate ID test partition. Future research plans four partitions with 60/10/10/20
-percent of runs; it has not been generated. See [DATASET_PIPELINE](DATASET_PIPELINE.md).
+a separate ID test partition. The subsequent research release uses four partitions with 60/10/10/20
+percent of runs; see the full release section below. See [DATASET_PIPELINE](DATASET_PIPELINE.md).
 
 Missing targets are not imputed and incomplete rows are not removed. Known waits
 include customers still in service. Right-censored waits mean still waiting at a
@@ -71,3 +71,7 @@ are in [RESEARCH_DATASET_REPORT](RESEARCH_DATASET_REPORT.md) and
 Test partitions are reserved for final evaluation. Their target counts document
 structural availability only; do not use their outcomes for model or feature choices.
 Future changes require a new version and must preserve the v1 bundle.
+
+Phase 2 training-only scientific findings are in EDA_RESEARCH_REPORT.md. Original
+generation metadata and dataset hashes remain unchanged; analysis has a separate lock
+and source digest. No fitted models or real-world accuracy claims follow from EDA.
