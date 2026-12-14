@@ -1,0 +1,153 @@
+{
+  "phase": "3A",
+  "dataset_id": "queueless-research-v1",
+  "dataset_version": "1.0.0",
+  "manifest_sha256": "39410238a5e6915ffb690691d2b6e5479d6088f2619b6d74b10bab0d68d496f3",
+  "logical_dataset_digest": "7dfa8cb9631e33303ddaa34c771a9b02540038e6d8d087ed7bd90977d9232e27",
+  "dataset_modified": false,
+  "partitions_accessed": {
+    "train": {"observations": 55639, "runs": 420},
+    "validation": {"observations": 9112, "runs": 70},
+    "id_test": "protected; not loaded",
+    "ood_test": "protected; not loaded"
+  },
+  "git": {
+    "base_revision": "877f0f235681e45563df13b4b1b15a70929c5f3a",
+    "working_tree_dirty": true
+  },
+  "protocol": {
+    "path": "configs/evaluation/phase3a_v1.json",
+    "sha256": "a292e47d94b1fb691bdf7f9c4ddc5837155af2f78d0eab899101cfa7d2011f7b",
+    "target_version": "restricted_wait_v1",
+    "feature_version": "arrival_features_v1",
+    "baseline_version": "mathematical_baselines_v1",
+    "primary_target": "min(wait_minutes, 15)",
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 2026121502
+  },
+  "eligible_counts": {
+    "train": {"y5": 54621, "y15": 52612, "y30": 49534, "exact_wait": 51682},
+    "validation": {"y5": 8928, "y15": 8587, "y30": 8077, "exact_wait": 8435}
+  },
+  "schedule_only_followup_counts": {
+    "train": {"y5": 54621, "y15": 52612, "y30": 49534},
+    "validation": {"y5": 8928, "y15": 8587, "y30": 8077}
+  },
+  "result_sha256_without_runtime": {
+    "train": "589dc70f27254f03b349161de6612304f1e776cb6177114705090b5e8c167dcd",
+    "validation": "47bb461341a5992087aa5493f639de35017d10d3354ffbb314e34bcb3a697c00"
+  },
+  "reproducibility_repeat": {
+    "partition": "validation",
+    "result_sha256_without_runtime": "47bb461341a5992087aa5493f639de35017d10d3354ffbb314e34bcb3a697c00",
+    "runtime_seconds": 57.23207939998247,
+    "digest_matched": true
+  },
+  "memory_measurement": {
+    "partition": "validation",
+    "sampled_peak_process_tree_rss_mib": 195.7,
+    "sampling_interval_seconds": 0.1,
+    "end_to_end_wall_seconds": 54.99,
+    "method": "psutil RSS sum for evaluator process and descendants; sampled, not exact peak"
+  },
+  "runtime_seconds": {"train": 38.02276899991557, "validation": 44.92558170016855},
+  "training_fitted_rates_per_minute": {
+    "arrival_rate": 0.5519742063492064,
+    "service_rate_per_counter": 0.34684386671986883
+  },
+  "validation_metrics": {
+    "global_mean_mae_minutes": 5.81633601492567,
+    "global_median_mae_minutes": 5.013208987246224,
+    "time_of_day_mae_minutes": 5.602657857757717,
+    "queue_state_fallback_mae_minutes": 0.6637913240544052,
+    "workload_clipped_point_mae_minutes": 0.7479197058801738,
+    "mmc_restricted_mae_minutes": 4.4186195535558195,
+    "mmc_restricted_prediction_coverage": 0.938278793525096,
+    "mmc_service_within_15_brier": 0.18840110263793508,
+    "mm1_unsupported_reason": "unstable_rho_ge_1 for every row"
+  },
+  "validation_unsupported_prediction_counts": {
+    "mm1:unstable_rho_ge_1": 9112,
+    "mmc:unstable_rho_ge_1": 554
+  },
+  "training_unsupported_prediction_counts": {
+    "mm1:unstable_rho_ge_1": 55639,
+    "mmc:unstable_rho_ge_1": 2845
+  },
+  "paired_run_bootstrap_validation": {
+    "global_mean_minus_mmc_mae": {
+      "estimate": 1.7330615649492698,
+      "ci95": [1.6220018421148927, 1.8487063537955943],
+      "n_runs": 67
+    },
+    "time_of_day_minus_queue_state_mae": {
+      "estimate": 4.833891064246582,
+      "ci95": [4.673465140889366, 5.002774561265685],
+      "n_runs": 70
+    }
+  },
+  "validation_common_cohort_composition_by_scenario_family": {
+    "global_mean_minus_mmc": {
+      "customers": 8057,
+      "runs": 67,
+      "arrival_burst": 1258,
+      "counter_breakdown": 1500,
+      "lunch_rush": 1562,
+      "normal_weekday": 1062,
+      "quiet_afternoon": 492,
+      "understaffing": 1169,
+      "weekend": 1014
+    },
+    "time_of_day_minus_queue_state": {
+      "customers": 8587,
+      "runs": 70,
+      "arrival_burst": 1258,
+      "counter_breakdown": 1568,
+      "lunch_rush": 1562,
+      "normal_weekday": 1062,
+      "quiet_afternoon": 492,
+      "understaffing": 1631,
+      "weekend": 1014
+    }
+  },
+  "training_common_cohort_composition_by_scenario_family": {
+    "global_mean_minus_mmc": {
+      "customers": 49919,
+      "runs": 405,
+      "arrival_burst": 7467,
+      "counter_breakdown": 9380,
+      "lunch_rush": 9872,
+      "normal_weekday": 6488,
+      "quiet_afternoon": 3476,
+      "understaffing": 7352,
+      "weekend": 5884
+    },
+    "time_of_day_minus_queue_state": {
+      "customers": 52612,
+      "runs": 420,
+      "arrival_burst": 7467,
+      "counter_breakdown": 9773,
+      "lunch_rush": 9872,
+      "normal_weekday": 6488,
+      "quiet_afternoon": 3476,
+      "understaffing": 9652,
+      "weekend": 5884
+    }
+  },
+  "dependencies": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "pyarrow": "26.0.1",
+    "pytest": "9.2.0",
+    "ruff": "0.17.7"
+  },
+  "limitations": [
+    "Synthetic data only; no real-world accuracy claim.",
+    "Training metrics are resubstitution metrics.",
+    "Historical rates are pooled training-only fallback estimates, not causal per-arrival features.",
+    "M/M assumptions do not represent bursts, outages or other nonstationary regimes.",
+    "The validation split does not evaluate held-out scenario configurations.",
+    "No ID/OOD test outcomes were inspected."
+  ]
+}

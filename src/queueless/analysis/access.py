@@ -79,8 +79,15 @@ def load(scope: Scope | None = None, directory: Path = DATASET) -> DevelopmentDa
                 "variant": observation.scenario_id.rsplit("-", 1)[1],
                 "arrival_minutes": (observation.arrival_time - start).total_seconds()
                 / 60,
+                "arrival_time": observation.arrival_time,
+                "minute_of_day": (
+                    observation.arrival_time.hour * 60
+                    + observation.arrival_time.minute
+                    + observation.arrival_time.second / 60
+                ),
                 "potential_followup": (end - observation.arrival_time).total_seconds()
                 / 60,
+                "run_duration_minutes": (end - start).total_seconds() / 60,
                 "wait": observation.waiting_time_minutes,
                 "service": observation.service_duration_minutes,
                 "censor_duration": observation.waiting_lower_bound_minutes,

@@ -6,7 +6,10 @@ QueueLess is a predictive queue intelligence portfolio project investigating
 waiting-time forecasts, crowd levels, recommended visiting times, and operational
 analytics for businesses.
 
-**Status:** Phase 2 adds training-only scientific EDA and reproducible notebooks.
+**Status:** Phase 3A adds censor-aware targets, mathematical queueing baselines and
+training/validation evaluation infrastructure. ID and OOD test outcomes remain
+protected until Phase 3D. No standalone ML or hybrid model is implemented.
+Phase 2 adds training-only scientific EDA and reproducible notebooks.
 Phase 1C provides strict CSV/Parquet datasets, versioned manifests,
 run-isolated splits, structural quality reports and privacy-preserving ingestion.
 QueueSim and all Phase 1A contracts remain available. The approved synthetic pilot and full research_v1 dataset are generated and validated.
@@ -75,6 +78,18 @@ Remove-Item Env:QUEUELESS_VALIDATION_OUTPUT
 ```
 
 Only replication summaries are saved, never customer-level research datasets.
+
+## Run Phase 3A baselines
+
+```powershell
+& .\.venv\Scripts\python.exe -m queueless.evaluation
+& .\.venv\Scripts\python.exe -m queueless.evaluation --validation
+```
+
+The CLI fits allowed baselines on training data, then reports training resubstitution
+or the explicitly scoped validation partition. It does not load ID/OOD test outcomes.
+Compact summaries go to ignored `artifacts/evaluation/`; target definitions,
+assumptions, and measured synthetic results are documented in the Phase 3A docs.
 
 ## Architecture and planned stack
 
@@ -179,3 +194,8 @@ requires `--partition validation --purpose "frozen protocol check"` and produces
 separate scope. ID/OOD partitions are rejected by analysis commands.
 See [feature availability](docs/FEATURE_AVAILABILITY.md),
 [EDA report](docs/EDA_RESEARCH_REPORT.md) and [evidence](docs/EDA_EVIDENCE.json).
+
+Phase 3A baseline assumptions and results are in
+[prediction targets](docs/PREDICTION_TARGETS.md), [baseline design](docs/BASELINE_DESIGN.md),
+[evaluation protocol](docs/EVALUATION_PROTOCOL.md), and
+[measured report/evidence](docs/PHASE3A_REPORT.md).

@@ -5,8 +5,8 @@ QueueLess — Know before you go.
 ## Scope and environment
 
 - Implement only the phase explicitly authorized by the user. Current approval is
-  Phase 2: training-first scientific analysis, approved dependencies, four notebooks,
-  figures, evidence and documentation. Stop before Phase 3.
+  Phase 3A: mathematical baselines and evaluation infrastructure. Keep ID/OOD test
+  partitions protected until Phase 3D; do not implement ML or hybrid models.
 - Work in the existing Windows workspace and preserve the existing `.venv`.
 - Run Python through `& .\.venv\Scripts\python.exe`; do not use global Python.
 - Do not install Node.js, use GitHub Codespaces or paid APIs, generate unapproved datasets, train models, implement abandonment simulation, APIs, or frontend.
@@ -71,3 +71,6 @@ QueueLess — Know before you go.
 
 - Follow frozen configs/analysis/phase2_v1.json; no test-outcome EDA.
 - Preserve the research_v1 bundle and its original generation metadata.
+- Follow configs/evaluation/phase3a_v1.json. Fit learned baseline quantities on
+  training only; evaluate training and validation separately. Never inspect ID/OOD
+  outcomes before Phase 3D.

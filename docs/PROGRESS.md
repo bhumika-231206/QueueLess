@@ -469,3 +469,65 @@ No validation EDA, test-outcome EDA, model training, fitted preprocessing, API, 
 commit or push was performed. Phase 2 is complete. Phase 3 readiness is conditional
 on defining the prediction estimand, censor-aware evaluation and baseline assumptions;
 those recommendations are documented only. Phase 3 has not begun.
+
+
+## 2026-12-14 — Phase 3A mathematical baselines and evaluation
+
+### Implemented
+
+- Added versioned restricted targets at 5/15/30 minutes, exact known waits and
+  service-within-horizon labels. Eligibility uses scheduled potential follow-up and
+  excludes abandonment/unknown outcomes as completed waits.
+- Added the current-arrival feature allowlist with UTC time-of-day, queue, operational
+  and busy counters. Historical per-arrival measurements remain unsupported because
+  availability timestamps are not available.
+- Added global mean/median, time-bin and queue-state historical summaries with explicit
+  native versus fallback coverage, a clipped workload point estimate, and M/M/1 and
+  M/M/c Erlang-C utilities including restricted expectation and service probability.
+- Added scoped train/validation evaluation, regression/probability metrics, regime
+  summaries and 2,000 stratified paired whole-run bootstrap resamples. CLI summaries
+  are written only beneath ignored `artifacts/evaluation/`.
+- Added target, baseline and evaluation documentation plus versioned config, measured
+  report and evidence. No dependencies were installed. Dataset files and split
+  assignments were not modified; protected ID/OOD outcomes were not loaded.
+
+### Measured outcomes and verification
+
+- Frozen identity matched the existing manifest SHA-256
+  `39410238a5e6915ffb690691d2b6e5479d6088f2619b6d74b10bab0d68d496f3` and logical
+  digest `7dfa8cb9631e33303ddaa34c771a9b02540038e6d8d087ed7bd90977d9232e27`.
+  The scoped loader returned 55,639 training rows and 9,112 validation rows, consistent
+  with frozen partitions.
+- Primary eligible counts: 52,612 training; 8,587 validation. Validation restricted
+  wait MAE/RMSE: global mean 5.816/6.361 min; global median 5.013/7.519; time-of-day
+  5.603/6.215; queue-state with fallback 0.664/1.422; clipped workload 0.748/1.302;
+  supported M/M/c 4.419/6.416. M/M/1 was unstable for every row; M/M/c was unavailable
+  on 554 validation rows. See `PHASE3A_REPORT.md` for cohort, coverage, uncertainty,
+  calibration and limitations.
+- Final-code deterministic result digests (runtime excluded): train
+  `589dc70f27254f03b349161de6612304f1e776cb6177114705090b5e8c167dcd`; validation
+  `47bb461341a5992087aa5493f639de35017d10d3354ffbb314e34bcb3a697c00`. A validation
+  repeat matched the digest in 57.23 seconds. Final measured train/validation CLI
+  times were 38.02/44.93 seconds.
+- A 100 ms psutil process-tree sampler measured validation peak RSS at approximately
+  195.7 MiB; measured sampler wall time was 54.99 seconds. This is a sampled estimate,
+  not an exact OS peak.
+- Focused Phase 3A tests: 10 passed. Full suite: 258 passed, 2 existing empty-legend
+  warnings in 104.29 seconds. The first sandboxed full-suite attempt had 30 fixture
+  setup errors because Windows temp-directory access was denied; a focused retry passed
+  outside that restriction, then the full suite passed using a fresh ignored workspace
+  temp directory.
+- Ruff format check: 104 files already formatted. Ruff lint passed. `pip check` found
+  no broken requirements. `git diff --check` passed. No dependency changes.
+- Base revision remains `877f0f235681e45563df13b4b1b15a70929c5f3a`; changes are
+  uncommitted. The Windows test temp run and evaluation summaries remain ignored.
+
+### Limitations and next phase boundary
+
+All measured prediction performance is synthetic. Training metrics are resubstitution;
+the validation partition does not hold out scenario families/configurations. Pooled
+training arrival/service rates are documented fallback parameters, not per-arrival
+causal history. Queue-state and workload performance can reflect simulator mechanics.
+No real-world predictive accuracy, standalone ML, hybrid model, or ID/OOD test result
+is claimed. Phase 3B requires its own scope approval; test partitions stay protected
+until Phase 3D.

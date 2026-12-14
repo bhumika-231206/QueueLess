@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0",
+  "primary_target": "restricted_wait_minutes_15",
+  "primary_horizon_minutes": 15,
+  "target_version": "restricted_wait_v1",
+  "feature_version": "arrival_features_v1",
+  "baseline_version": "mathematical_baselines_v1",
+  "secondary_horizons_minutes": [5, 30],
+  "partitions": ["train", "validation"],
+  "protected_until": "Phase 3D",
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 2026121502,
+  "confidence_level": 0.95,
+  "group_bins": {"time_of_day_minutes": 60, "queue_state": "exact_count"},
+  "minimum_group_customers": 30,
+  "metric_cohort": "common_eligible_and_available",
+  "fallback_reported_separately": true
+}

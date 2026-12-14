@@ -194,3 +194,20 @@ Queueing annotations use simulator truth and are retrospective only. Stratified
 whole-run bootstrapping preserves configuration strata; no customer-level iid claim.
 Notebook calculations call package functions and use a local venv kernelspec written
 only under ignored artifacts. Both fresh executions must have equal numerical output.
+
+## Phase 3A mathematical baselines and evaluation
+
+`evaluation.targets` constructs fixed-follow-up outcomes without turning censoring
+bounds into exact waits. `evaluation.features` exposes a small current-arrival
+allowlist; history values remain unavailable until measurement-time availability is
+established. `evaluation.baselines` contains training-fitted empirical summaries,
+an explicitly approximate workload estimator, and M/M/c Erlang-C calculations.
+`evaluation.runner` uses the protected analysis loader, fits on training, and accepts
+only training or explicitly scoped validation. The CLI writes compact summaries below
+ignored `artifacts/evaluation/`.
+
+Baseline settings live in `configs/evaluation/phase3a_v1.json`. Mathematical
+steady-state outputs are unavailable for unstable utilization or zero capacity.
+Current scenarios are synthetic and nonstationary; queueing formulas are reference
+baselines, not empirical service claims. ID/OOD partitions remain inaccessible until
+Phase 3D.

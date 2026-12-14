@@ -1,0 +1,5 @@
+# Prediction targets
+
+Primary target is `Y15=min(W,15 minutes)`. The schedule-only follow-up cohort flag is `y15_followup_eligible = potential_followup >= 15 minutes` and never depends on the observed outcome. A separate evaluable-label flag requires a supported outcome and enough observation to identify `min(W,15)`. A confirmed waiting customer contributes 15 only when observed through the horizon. Shorter censoring bounds do not identify the restricted target. Completed and in-service observations have exact waiting durations, though service can remain unfinished.
+
+Secondary restricted outcomes use 5 and 30 minutes with matching schedule-only follow-up and evaluable-label flags. Exact known wait is secondary and conditional on service having started; report target coverage. Service-within-tau labels require a known start by tau or confirmed follow-up through tau with no start. Unknown outcomes remain in the scheduled denominator but have no label. Abandonment is a competing event, not a completed wait or automatic negative; this simulator dataset contains none. Restricted operating-policy outcomes make no claim about service after closing.

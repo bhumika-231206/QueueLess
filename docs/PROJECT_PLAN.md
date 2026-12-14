@@ -7,10 +7,11 @@ crowd estimates, optimal visiting-time recommendations, and operational analytic
 The research objective is to test whether a hybrid of queueing theory and ML can
 outperform analytical and standalone ML baselines. No improvement is presumed.
 
-Phases 0, 1A and 1B are complete. Phase 1C dataset engineering, PyArrow, pilot
-generation and a temporary reproducibility repeat are authorized. Full research
-dataset generation, ML, APIs, frontend, abandonment simulation, Node.js, paid APIs,
-Codespaces, commits, and pushes remain outside this approval.
+Phases 0, 1A, 1B, 1C, 2, and 3A are complete. Phase 3A implements the frozen
+current-arrival target, mathematical baselines and train/validation evaluation
+infrastructure. Standalone ML and hybrid models, test partition use before Phase 3D,
+APIs, frontend, abandonment simulation, Node.js, paid APIs, Codespaces, commits, and
+pushes remain outside this phase.
 
 ## Phases and acceptance criteria
 
@@ -215,4 +216,6 @@ requires an explicit purpose; ID/OOD tests remain protected. Requirements includ
 2,000 whole-run bootstrap replications, conditional survival analysis, 15-minute
 restricted waits with 5/30-minute sensitivities, seven hypothesis assessments, four
 fresh-kernel notebooks, figures, feature audit and measured reproducibility evidence.
-Phase 3 recommendations are documented only; no model or fitted transform is authorized.
+Phase 3A results and limitations are recorded in PHASE3A_REPORT.md and
+PHASE3A_EVIDENCE.json. Phase 3B model implementation requires separate approval;
+ID/OOD outcome partitions remain protected until Phase 3D.
