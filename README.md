@@ -233,3 +233,9 @@ and coherent service-probability artifacts. See the [Phase 3C report](docs/PHASE
 and [evidence](docs/PHASE3C_EVIDENCE.json). Standalone XGBoost remains the development
 candidate; the two hybrids are retained for Phase 3D comparison. ID/OOD outcomes
 remain protected until the frozen Phase 3D evaluation.
+
+The [Phase 3D protocol](docs/PHASE3D_PROTOCOL.md) and versioned config freeze dataset
+and candidate hashes, cohorts, comparisons and reporting rules. The dedicated
+`queueless.evaluation.final_cli verify` command checks identities without decoding
+protected outcomes. Test evaluation requires separate authorization and its explicit
+`--authorized-test-execution` flag; ordinary development loaders still reject tests.

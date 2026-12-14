@@ -694,6 +694,28 @@ dataset regeneration, model fit, commit or push during finalization.
 Phase 3C is complete. Phase 3D needs separate approval and a frozen plan before
 opening ID/OOD outcomes; do not select or alter candidates using test results.
 
+## Phase 3D protocol implementation (2026-12-14)
+
+Verified clean base commit `f30c2ab`, frozen research_v1 manifest SHA-256
+`39410238a5e6915ffb690691d2b6e5479d6088f2619b6d74b10bab0d68d496f3`
+and logical digest `7dfa8cb9631e33303ddaa34c771a9b02540038e6d8d087ed7bd90977d9232e27`.
+Read split metadata only: 70 ID and 140 OOD runs; prior dataset report lists
+9,099/23,388 observations. No ID/OOD outcomes were decoded.
+
+Added versioned Phase 3D config with exact dataset/artifact SHA-256 identities,
+preselected standalone XGBoost, primary customer-weighted Y15 MAE comparison to
+queue-state, 0.05-minute practical threshold, 2,000 whole-run bootstrap seed,
+secondary descriptive comparisons, slices, minimum support and safe relative
+degradation. Config SHA-256 is pinned in the dedicated evaluator before access.
+The final CLI has read-only hash verification and a separate explicit test-execution
+path; regular development loaders retain protected-partition rejection.
+
+Six controlled-fixture protocol/access tests passed in 4.69 seconds. Focused Ruff
+lint and format checks passed. No actual final test execution, fitting, tuning,
+recalibration, dependency change, dataset write, commit or push. The protocol and
+implementation are ready for pre-evaluation review and commit; explicit test-run
+authorization is still required.
+
 ## Phase 3C Stages 1–2 (2026-12-14)
 
 Approved residual-only scope on prerequisite commit `d99ab3c`. Added a versioned
