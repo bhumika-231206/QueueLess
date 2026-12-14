@@ -6,14 +6,14 @@ QueueLess is a predictive queue intelligence portfolio project investigating
 waiting-time forecasts, crowd levels, recommended visiting times, and operational
 analytics for businesses.
 
-**Status:** Phase 3A adds censor-aware targets, mathematical queueing baselines and
-training/validation evaluation infrastructure. ID and OOD test outcomes remain
-protected until Phase 3D. No standalone ML or hybrid model is implemented.
+**Status:** Phase 3B adds standalone ML pipelines, grouped cross-validation, bounded
+experiments and saved preprocessing/model artifacts. ID and OOD test outcomes remain
+protected until Phase 3D. No hybrid model is implemented.
 Phase 2 adds training-only scientific EDA and reproducible notebooks.
 Phase 1C provides strict CSV/Parquet datasets, versioned manifests,
 run-isolated splits, structural quality reports and privacy-preserving ingestion.
 QueueSim and all Phase 1A contracts remain available. The approved synthetic pilot and full research_v1 dataset are generated and validated.
-No trained models, API, frontend or real-world predictive results exist.
+Saved local research models are synthetic only; no API, frontend or real-world predictive results exist.
 
 ## Research question
 
@@ -199,3 +199,33 @@ Phase 3A baseline assumptions and results are in
 [prediction targets](docs/PREDICTION_TARGETS.md), [baseline design](docs/BASELINE_DESIGN.md),
 [evaluation protocol](docs/EVALUATION_PROTOCOL.md), and
 [measured report/evidence](docs/PHASE3A_REPORT.md).
+
+## Phase 3B standalone machine learning
+
+The frozen [ML protocol](docs/ML_PROTOCOL.md) compares four regressor families using
+five whole-run folds, then validation. [Measured results](docs/PHASE3B_REPORT.md),
+[evidence](docs/PHASE3B_EVIDENCE.json) and [model card](docs/MODEL_CARD.md) record the
+selected XGBoost development candidate, uncertainty, diagnostics and limitations.
+ID/OOD outcomes remain protected. These synthetic results do not establish real-world accuracy.
+
+Use the hash-verified Windows/Python 3.12 lock described in
+[dependencies](docs/DEPENDENCIES.md). The `ml` extra declares the required libraries.
+The following commands replay existing trusted local artifacts without fitting:
+
+```powershell
+& .\.venv\Scripts\python.exe -m queueless.ml evaluate --output artifacts/ml/phase3b_v1_verified --trusted-local
+& .\.venv\Scripts\python.exe -m queueless.ml benchmark --output artifacts/ml/phase3b_v1_verified --trusted-local
+& .\.venv\Scripts\python.exe -m queueless.ml inspect-artifact --artifact artifacts/ml/phase3b_v1_verified/models/xgboost.joblib
+```
+
+For an explicitly intended repeat of the frozen experiment, use a new destination:
+
+```powershell
+& .\.venv\Scripts\python.exe -m queueless.ml run --output artifacts/ml/phase3b_repeat
+```
+
+`cv` runs the training-only cross-validation stage. Existing protocol destinations
+are refused. Complete preprocessing, models, predictions, checkpoints and timing
+receipts stay under ignored `artifacts/ml/`. Never load untrusted joblib files;
+checksums verify integrity but do not make pickle safe. Independent probability
+horizons are not a coherent survival curve. Hybrid models require separate approval.

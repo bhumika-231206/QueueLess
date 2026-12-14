@@ -123,7 +123,8 @@ def generate_figures(
                 np.array(curve["ci95_upper"], dtype=float),
                 alpha=0.15,
             )
-    axs[0].legend(fontsize=8)
+    if axs[0].get_legend_handles_labels()[0]:
+        axs[0].legend(fontsize=8)
     axs[0].set(
         xlabel="Wait duration (minutes)",
         ylabel="P(wait > t)",
@@ -176,7 +177,8 @@ def generate_figures(
     for variant, g in burst.groupby("variant"):
         means = g.groupby("arrival_band").wait.mean()
         axs[1].plot(means.index * 30, means, label=variant)
-    axs[1].legend()
+    if axs[1].get_legend_handles_labels()[0]:
+        axs[1].legend()
     axs[1].set(
         xlabel="Arrival band start (minutes)",
         ylabel="Mean known wait (minutes)",

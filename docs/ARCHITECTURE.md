@@ -211,3 +211,22 @@ steady-state outputs are unavailable for unstable utilization or zero capacity.
 Current scenarios are synthetic and nonstationary; queueing formulas are reference
 baselines, not empirical service claims. ID/OOD partitions remain inaccessible until
 Phase 3D.
+
+## Phase 3B standalone ML
+
+The ml package separates Arrow partition access, metadata-only grouped folds, arrival
+feature transformations, sklearn pipelines, bounded training orchestration, diagnostic
+experiments, and trusted-local artifacts. evaluation.comparison accepts predictions
+from any model and reports common cohorts plus both customer-weighted and equal-run
+paired whole-run uncertainty. Domain observations and Phase 3A target constructors
+remain shared contracts; no estimator consumes baseline predictions or simulator truth.
+
+Partition selection precedes Python outcome conversion. Shared Parquet row groups may
+still be physically read by Arrow, but protected rows never become Python observations
+or training/evaluation frames. Every preprocessing pipeline is refitted inside its
+training fold. Configuration labels are used only for grouped splitting and reporting.
+
+Forest fit uses two threads and inference uses serial tree summation for exact replay.
+Other CPU estimators and BLAS are limited to two threads. The CLI supervisor enforces
+a two-hour experiment budget and records checkpoint summaries. Large generated models,
+prediction arrays and experiment snapshots stay beneath ignored artifacts/ml/.

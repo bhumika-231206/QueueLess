@@ -1,0 +1,193 @@
+{
+  "version": "1.0.0",
+  "target_version": "restricted_wait_v1",
+  "feature_version": "arrival_ml_v1",
+  "seed": 2026121403,
+  "folds": 5,
+  "bootstrap_seed": 2026121502,
+  "bootstrap_replicates": 2000,
+  "threads": 2,
+  "forest_inference_threads": 1,
+  "budget_seconds": 7200,
+  "tie_band_minutes": 0.05,
+  "preference": [
+    "queue_state",
+    "workload",
+    "linear",
+    "ridge",
+    "xgboost",
+    "forest"
+  ],
+  "primary": "y15",
+  "secondary": [
+    "y5",
+    "y30",
+    "known_wait_target"
+  ],
+  "probability_horizons": [
+    5,
+    15,
+    30
+  ],
+  "ablations": [
+    "queue",
+    "counters",
+    "time",
+    "ratios"
+  ],
+  "learning_fractions": [
+    0.25,
+    0.5,
+    1
+  ],
+  "permutation_repeats": 5,
+  "candidates": [
+    {
+      "id": "linear",
+      "family": "linear",
+      "params": {}
+    },
+    {
+      "id": "ridge_0.1",
+      "family": "ridge",
+      "params": {
+        "alpha": 0.1
+      }
+    },
+    {
+      "id": "ridge_1",
+      "family": "ridge",
+      "params": {
+        "alpha": 1
+      }
+    },
+    {
+      "id": "ridge_10",
+      "family": "ridge",
+      "params": {
+        "alpha": 10
+      }
+    },
+    {
+      "id": "ridge_100",
+      "family": "ridge",
+      "params": {
+        "alpha": 100
+      }
+    },
+    {
+      "id": "forest_0",
+      "family": "forest",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "min_samples_leaf": 5
+      }
+    },
+    {
+      "id": "forest_1",
+      "family": "forest",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 16,
+        "min_samples_leaf": 5
+      }
+    },
+    {
+      "id": "forest_2",
+      "family": "forest",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 16,
+        "min_samples_leaf": 20
+      }
+    },
+    {
+      "id": "forest_3",
+      "family": "forest",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 24,
+        "min_samples_leaf": 20
+      }
+    },
+    {
+      "id": "xgb_3_0.05",
+      "family": "xgboost",
+      "params": {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 300,
+        "min_child_weight": 5,
+        "subsample": 1,
+        "colsample_bytree": 1,
+        "reg_lambda": 1
+      }
+    },
+    {
+      "id": "xgb_3_0.1",
+      "family": "xgboost",
+      "params": {
+        "max_depth": 3,
+        "learning_rate": 0.1,
+        "n_estimators": 300,
+        "min_child_weight": 5,
+        "subsample": 1,
+        "colsample_bytree": 1,
+        "reg_lambda": 1
+      }
+    },
+    {
+      "id": "xgb_5_0.05",
+      "family": "xgboost",
+      "params": {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 300,
+        "min_child_weight": 5,
+        "subsample": 1,
+        "colsample_bytree": 1,
+        "reg_lambda": 1
+      }
+    },
+    {
+      "id": "xgb_5_0.1",
+      "family": "xgboost",
+      "params": {
+        "max_depth": 5,
+        "learning_rate": 0.1,
+        "n_estimators": 300,
+        "min_child_weight": 5,
+        "subsample": 1,
+        "colsample_bytree": 1,
+        "reg_lambda": 1
+      }
+    },
+    {
+      "id": "xgb_7_0.05",
+      "family": "xgboost",
+      "params": {
+        "max_depth": 7,
+        "learning_rate": 0.05,
+        "n_estimators": 300,
+        "min_child_weight": 5,
+        "subsample": 1,
+        "colsample_bytree": 1,
+        "reg_lambda": 1
+      }
+    },
+    {
+      "id": "xgb_7_0.1",
+      "family": "xgboost",
+      "params": {
+        "max_depth": 7,
+        "learning_rate": 0.1,
+        "n_estimators": 300,
+        "min_child_weight": 5,
+        "subsample": 1,
+        "colsample_bytree": 1,
+        "reg_lambda": 1
+      }
+    }
+  ]
+}

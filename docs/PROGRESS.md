@@ -531,3 +531,101 @@ causal history. Queue-state and workload performance can reflect simulator mecha
 No real-world predictive accuracy, standalone ML, hybrid model, or ID/OOD test result
 is claimed. Phase 3B requires its own scope approval; test partitions stay protected
 until Phase 3D.
+
+## 2026-12-14 — Phase 3B standalone machine learning
+
+### Implementation and frozen protocol
+
+- Verified prerequisite HEAD `cfb7f829da64d483e0bb388dde4bbb9bad45d515`; initial tree
+  was clean. Implemented only authorized standalone ML and evaluation infrastructure.
+- Added arrival-only transformations, fold-local median imputation/scaling, explicit
+  missingness/zero-capacity handling, grouped folds, reloadable baseline adapters,
+  four regressor families, three restricted/exact-known secondary tasks and three
+  independent logistic probability tasks with constant-class fallback.
+- Frozen configuration, feature identity, 420-run fold assignments, seeds, source
+  inventory, dependencies, comparison pairs and selection rules were recorded before
+  fitting. Five folds each contain 336 fitting and 84 held runs. No adaptive search.
+- Added partition-filtered Parquet access: protected outcomes never become Python
+  training/evaluation objects. Shared physical Arrow row groups may span partitions;
+  filtering happens before Python conversion/domain decoding. Unauthorized requests
+  fail before file access. The corrupted-protected-outcome regression test passes.
+- Added reusable customer/equal-run metrics, common-cohort paired 2,000-resample
+  configuration-stratified whole-run intervals, regime reports, clipping, Brier and
+  decile calibration, coefficients, grouped permutation, four ablations, learning
+  curves and residual summaries. All artifacts remain ignored under `artifacts/ml/`.
+
+### Actual results and resources
+
+- Completed 118 estimator fits and six baseline fits in the verified experiment:
+  2 representative, 75 CV, 4 primary refits, 3 secondary, 3 logistic, 20 ablation,
+  10 additional learning-curve fits and 1 deterministic selected-ML training replay.
+- Training OOF family winners: linear MAE 2.1048; Ridge alpha=0.1 MAE 2.1048;
+  forest depth=8/min-leaf=5 MAE 0.4716; XGBoost depth=3/rate=0.05 MAE 0.4772 min.
+- Validation Y15 MAE: queue-state 0.6638; workload 0.7479; supported M/M/c 4.4186;
+  linear/Ridge 2.1427; forest 0.4858; XGBoost 0.4892 min. The frozen 0.05-minute
+  tie band and preference select XGBoost. No validation-driven retuning followed.
+  Target coverage is 8,587/9,112; all primary ML predictions are available.
+- XGBoost minus queue-state customer-weighted paired MAE difference is -0.1746 min,
+  descriptive pointwise 95% CI [-0.2261,-0.1231]. Equal-run difference -0.1663,
+  CI [-0.2014,-0.1319]. Reports contain every prescribed comparison and full metrics.
+- Secondary MAE: Y5 0.2099, Y30 0.9703, exact-known wait 1.7815 min. Logistic Brier:
+  5 min 0.0237, 15 min 0.0192, 30 min 0.0188. Independent horizons violate monotonic
+  probability order on 3,256/9,112 arrivals; no repair or survival-model claim is made.
+- All 18 persisted baseline/model/secondary prediction arrays matched exactly in
+  independent replay. Selected-ML repeated training also matched exactly.
+  Numerical digest: `be5470c04f4c987996860f463f442117d6c339688da18ed5c7f44e0b536b73ac`.
+- Verified experiment wall time 317.27 s; sampled worker peak RSS 343.11 MiB at 50 ms
+  intervals (not an exact OS peak). Representative forest/XGBoost fits on 10,448 rows
+  took 1.509/0.580 s. Independent XGBoost warm single median/P95 9.70/12.00 ms;
+  1,024-row batch median/P95 12.61/13.97 ms. Reload plus first prediction 18.30 ms
+  in an already-imported process, not cold process startup.
+
+### Failed checks, corrections and dependency evidence
+
+- First experiment stopped at exact forest artifact verification after 80 estimator
+  and six baseline fits, in 273.297 s. Parallel tree summation differed by up to
+  5.33e-15. Forest now fits with two threads and predicts with one; equality was not
+  relaxed. Grid, seeds, folds and selection rules were unchanged. Failure receipts
+  are preserved. Total actual fits across attempts: 198 estimator and 12 baseline.
+  Reserving 300 s for the first attempt/diagnosis gives 617.27 s cumulative experiment
+  budget use, below the two-hour limit. No experiment stage remains incomplete.
+- Three logistic fits emitted the scikit-learn C deprecation warning, with no
+  convergence failure. C=1 is supported by the pinned release; future migration to
+  its replacement parameter is documented, not used as a reason to rerun/tune.
+- Constrained binary-wheel resolution added scikit-learn 1.10.0, XGBoost 3.4.1,
+  joblib 1.6.0, threadpoolctl 3.8.0 and cloudpickle 3.1.3. All prior pins retained.
+  The Windows/CPython 3.12 lock now has 67 distributions and hashes. Full local-wheel
+  `--ignore-installed --dry-run --require-hashes` verification passed; installation
+  used the lock. Editable package metadata refreshed with `--no-deps --no-build-isolation`.
+- Initial sandbox resolver/install attempts failed on access and temporary-directory
+  restrictions; passing hash-pinned constraints directly also triggered incomplete
+  hash-mode resolution. A version-only constraints copy was used for resolution,
+  followed by wheel hashing and full lock verification. These were not recorded as
+  successful installations. No GPU packages or interpretability dependencies added.
+
+### Final verification and boundary
+
+- Focused new tests: 25 passed in 6.20 s. Final full suite:
+  `& .\.venv\Scripts\python.exe -m pytest -q --basetemp artifacts/ml/pytest-final-3b`
+  **283 passed in 110.37 s**, no warnings, preserving all 258 previous tests.
+  Windows sandbox temp-access failures during focused development were resolved by
+  running tests with authorized access and fresh ignored local temp directories.
+- `python -m ruff check .`: passed; `python -m ruff format --check .`: 123 files
+  already formatted (all commands used the existing `.venv` interpreter).
+  `python -m pip check`: no broken requirements. `git diff --check`: passed; Git
+  emits an informational LF-to-CRLF conversion warning for FEATURE_AVAILABILITY.
+  Existing analysis empty-legend warnings were removed with conditional legend calls.
+- Dataset logical digest remains
+  `7dfa8cb9631e33303ddaa34c771a9b02540038e6d8d087ed7bd90977d9232e27`.
+  Manifest SHA-256 remains
+  `39410238a5e6915ffb690691d2b6e5479d6088f2619b6d74b10bab0d68d496f3`.
+  Manifest, CSV, Parquet and splits byte hashes match before/after. Partitions remain
+  55,639 train / 9,112 validation / 9,099 ID / 23,388 OOD; no test outcomes inspected.
+- ML_PROTOCOL, PHASE3B_REPORT, PHASE3B_EVIDENCE and MODEL_CARD contain measured
+  evidence. Prior history remains intact. HEAD is unchanged; work is uncommitted.
+  Artifact, wheel-cache and virtual-environment ignore checks pass.
+- Findings are synthetic, selection-influenced development evidence. Exact-known
+  waits are selection-biased; missingness robustness, held-configuration performance
+  and real-world accuracy remain unmeasured. Probability horizons are not a coherent
+  survival curve. No cross-platform reproducibility is claimed. Phase 3C requires
+  separate approval; ID/OOD outcomes remain protected until Phase 3D.

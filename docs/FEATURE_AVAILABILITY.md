@@ -27,3 +27,18 @@ It is labeled retrospective and is never exported as a prediction feature matrix
 Phase 3 must fit transforms only on training runs; validation is for scoped checks,
 and ID/OOD test outcomes remain reserved for final evaluation. Collection permission,
 clock accuracy and measurement latency need a real-world protocol before deployment.
+
+## Phase 3B implemented ML feature version arrival_ml_v1
+
+The ML transformer selects only queue, active, busy and UTC minute-of-day inputs.
+It derives idle=active-busy, cyclic time encodings, queue/active and busy/active ratios,
+fixed missingness indicators and zero-capacity status. Ratios are undefined at zero or
+missing capacity. No follow-up or outcome field enters the transformer. Extra raw frame
+columns are excluded; invalid counts and busy>active states fail explicitly.
+
+Imputation and (for linear/logistic models) scaling fit separately in each training
+fold. All-missing training columns are retained as zero imputed values with explicit
+missingness flags. Unknown busy measurements never become observed idle counters.
+History is excluded until actual receipt timestamps support causal availability.
+Configuration/run labels are grouping metadata only. See ML_PROTOCOL.md for the
+frozen derivative groups, ablations, and physically valid joint permutations.

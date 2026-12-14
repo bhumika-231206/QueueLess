@@ -219,3 +219,22 @@ fresh-kernel notebooks, figures, feature audit and measured reproducibility evid
 Phase 3A results and limitations are recorded in PHASE3A_REPORT.md and
 PHASE3A_EVIDENCE.json. Phase 3B model implementation requires separate approval;
 ID/OOD outcome partitions remain protected until Phase 3D.
+
+## Phase 3B approved implementation and completion
+
+The separately approved standalone-ML phase implements the frozen 15-configuration,
+five-fold search over 420 training runs, fold-local preprocessing and baseline fitting,
+validation selection, secondary restricted/exact-known tasks, logistic probabilities,
+paired whole-run intervals, diagnostics and trusted-local model persistence.
+
+All 118 planned estimator fits and six baseline fits completed in the verified run.
+XGBoost is the development candidate under the predeclared 0.05-minute tie rule.
+See ML_PROTOCOL, PHASE3B_REPORT, PHASE3B_EVIDENCE and MODEL_CARD for measured outcomes,
+the preserved failed first attempt, artifact replay, resources and limitations.
+PROGRESS records final verification. The frozen research_v1 dataset remains unchanged;
+no protected test outcomes entered ML objects. Independent probability horizons have
+ordering violations and are not a survival model. No hybrid model has been implemented.
+
+Phase 3C requires separate authorization. Preserve the frozen primary target and
+comparison rules; continue protecting ID/OOD outcomes until Phase 3D. No dataset
+regeneration or validation-driven search expansion is authorized by this completion.

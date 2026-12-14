@@ -90,3 +90,19 @@ Resolve/download wheels before installation, regenerate with tools/lock_dependen
 install with --require-hashes and verify with --ignore-installed --dry-run. Existing
 package versions were constrained during resolution; no silent upgrade was accepted.
 The lock is Windows-specific; Linux and cross-version reproducibility remain unverified.
+
+## Phase 3B ML environment
+
+The constrained binary resolver accepted scikit-learn 1.10.0 and XGBoost 3.4.1 with
+all existing version pins retained. Five packages were added: scikit-learn 1.10.0,
+XGBoost 3.4.1, joblib 1.6.0, threadpoolctl 3.8.0 and cloudpickle 3.1.3 (required by
+joblib). No GPU dependency or interpretability library was added. The Windows/Python
+3.12 lock now contains 67 distributions; the Git diff adds only those five pins.
+
+Version-only constraints were derived into ignored artifacts for the resolver because
+using a partially hashed constraints file enables pip's global hash mode before hashes
+for new packages exist. Installation itself used the completed hash lock and local
+binary wheel cache. Full --ignore-installed --dry-run hash verification passed;
+editable metadata was refreshed with --no-deps --no-build-isolation and pip check passed.
+Existing Pandas, SciPy, PyArrow, NumPy and psutil versions were preserved. Forest fits
+use two threads but inference uses one thread to stabilize floating-point summation.

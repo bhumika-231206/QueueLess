@@ -5,11 +5,11 @@ QueueLess — Know before you go.
 ## Scope and environment
 
 - Implement only the phase explicitly authorized by the user. Current approval is
-  Phase 3A: mathematical baselines and evaluation infrastructure. Keep ID/OOD test
-  partitions protected until Phase 3D; do not implement ML or hybrid models.
+  Phase 3B: standalone ML under configs/training/phase3b_v1.json. Keep ID/OOD test
+  partitions protected until Phase 3D; do not implement hybrid models.
 - Work in the existing Windows workspace and preserve the existing `.venv`.
 - Run Python through `& .\.venv\Scripts\python.exe`; do not use global Python.
-- Do not install Node.js, use GitHub Codespaces or paid APIs, generate unapproved datasets, train models, implement abandonment simulation, APIs, or frontend.
+- Do not install Node.js, use GitHub Codespaces or paid APIs, generate unapproved datasets, train unapproved models, implement abandonment simulation, APIs, or frontend.
 - Small in-memory simulation runs and replication-summary evidence are authorized
   for demonstration and scientific validation, not bulk research data collection.
 - Do not commit or push without user authorization. Never commit credentials,
