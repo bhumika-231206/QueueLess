@@ -8,8 +8,7 @@ analytics for businesses.
 
 **Status:** Phase 1C provides strict CSV/Parquet datasets, versioned manifests,
 run-isolated splits, structural quality reports and privacy-preserving ingestion.
-QueueSim and all Phase 1A contracts remain available. Only the approved synthetic
-pilot and its temporary repeat are generated; the full research dataset is blocked.
+QueueSim and all Phase 1A contracts remain available. The approved synthetic pilot and full research_v1 dataset are generated and validated.
 No trained models, API, frontend or real-world predictive results exist.
 
 ## Research question
@@ -121,7 +120,7 @@ will assess real-world performance separately from simulator benchmarks.
 
 The hash lock includes PyArrow; the portable optional extra is `datasets`. The pilot
 command refuses existing destinations. Review the fixed configuration before creating
-another version. Full research generation is disabled even if its config is supplied.
+another version. Research generation accepts only the exact approved research_v1 configuration.
 
 ```powershell
 & .\.venv\Scripts\python.exe -m queueless.data generate --config configs/datasets/pilot_v1.json --output data/synthetic/queueless-pilot-v1
@@ -141,3 +140,21 @@ it must not be rerun against an existing dataset. The header-only real template 
 - [Actual pilot report](docs/PILOT_DATASET_REPORT.md)
 - [Machine-readable pilot evidence](docs/PILOT_EVIDENCE.json)
 - [Future observation collection procedure](docs/DATA_COLLECTION_GUIDE.md)
+
+## Frozen full research dataset
+
+The first full synthetic research dataset contains 97,238 observations from 700
+independent runs. It is stored under ignored `data/synthetic/queueless-research-v1/`.
+Use structural validation without modifying the frozen bundle:
+
+```powershell
+& .\.venv\Scripts\python.exe -m queueless.data inspect data/synthetic/queueless-research-v1
+& .\.venv\Scripts\python.exe -m queueless.data validate data/synthetic/queueless-research-v1
+& .\.venv\Scripts\python.exe -m queueless.data quality data/synthetic/queueless-research-v1
+```
+
+Exact reproduction commands and the recorded source/environment digests are in
+[RESEARCH_DATASET_REPORT](docs/RESEARCH_DATASET_REPORT.md) and
+[RESEARCH_DATASET_EVIDENCE](docs/RESEARCH_DATASET_EVIDENCE.json).
+ID and OOD test outcomes are reserved for final evaluation. Structural checks are
+permitted; model, feature and threshold selection must use training/validation only.

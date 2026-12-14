@@ -192,3 +192,16 @@ Phase 1C acceptance requires fixed seeds, source/environment digests, strict ing
 all status/target distinctions, original-versus-round-trip equality, temporary repeat
 equality, actual performance measurements, preserved tests and updated hash lock.
 See DATASET_PIPELINE, DATASET_CARD and PILOT_DATASET_REPORT for implementation/evidence.
+
+## Phase 1C full research release and Phase 2 boundary
+
+The separately authorized research_v1 schedule was generated and frozen without
+changing scenario assumptions, seeds or closing policies. Actual: 97,238 observations,
+700 runs and 35 configurations. Internal and independent CLI integrity validation
+passed. RESEARCH_DATASET_REPORT contains outcome availability, performance and limits;
+RESEARCH_DATASET_EVIDENCE contains exact hashes and environment/source identity.
+
+Phase 2 may begin only after separate scope authorization. Keep ID/OOD test partitions
+sealed for final evaluation: structural checks are allowed, but test targets must not
+influence feature selection, transformations, model choice, calibration or thresholds.
+Use training for fitting and validation for tuning. No Phase 2 work has begun.

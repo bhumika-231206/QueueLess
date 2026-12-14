@@ -1,7 +1,7 @@
 # Versioned dataset pipeline
 
-Phase 1C implements pilot generation only. All generated rows are synthetic. The
-research profile is a reviewed configuration proposal, not a generated dataset.
+Phase 1C implements the approved pilot and research_v1 generation. All generated
+rows are synthetic.
 
 ## Modules and execution
 
@@ -24,7 +24,8 @@ The engine depends on `data.validation`, not generation; only data orchestration
 imports the engine. Domain validation and feature extraction remain independent of
 PyArrow, SimPy and any API or frontend.
 
-Generation refuses existing destinations and research profiles, and bounds pilots
+Generation refuses existing destinations, accepts only the exact approved research_v1
+configuration for research generation, and bounds pilots
 to 40 runs and 5,000 expected observations. A Poisson count is random, so this is
 an expected-count budget rather than an exact row cap. Failures remove the staging
 directory; successful validation precedes publication by directory rename. There is
@@ -80,7 +81,8 @@ is a held-out-configuration test, not an additional ID test. Master seed 2026121
 Proposed research: 35 configurations, 700 runs; training 420, validation 70, ID test
 70, OOD test 140 (60/10/10/20 percent of runs). A-D appear in training and independent
 validation/ID runs; H appears only in OOD. Master seed 2026121402. Expected count is
-97,105, not a guaranteed 100,000. Full generation remains disabled pending approval.
+97,105, not a guaranteed 100,000. Full research_v1 generation was authorized and completed; other research schedules
+require separate review.
 
 Each schedule has globally unique replication indices, avoiding reused streams across
 configurations. Existing SeedSequence derivation provides separate arrival/service

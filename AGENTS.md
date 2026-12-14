@@ -5,12 +5,11 @@ QueueLess — Know before you go.
 ## Scope and environment
 
 - Implement only the phase explicitly authorized by the user. Current approval is
-  Phase 1C: versioned dataset pipeline, PyArrow, one pilot dataset and a temporary
-  reproducibility repeat, validation, dependency lock and documentation.
+  Phase 1C: versioned pipeline, approved pilot and full research_v1 generation,
+  validation, freeze evidence and documentation. Stop before Phase 2.
 - Work in the existing Windows workspace and preserve the existing `.venv`.
 - Run Python through `& .\.venv\Scripts\python.exe`; do not use global Python.
-- Do not install Node.js, use GitHub Codespaces or paid APIs, generate bulk research
-  datasets beyond the approved pilot, train models, implement abandonment simulation, APIs, or frontend.
+- Do not install Node.js, use GitHub Codespaces or paid APIs, generate unapproved datasets, train models, implement abandonment simulation, APIs, or frontend.
 - Small in-memory simulation runs and replication-summary evidence are authorized
   for demonstration and scientific validation, not bulk research data collection.
 - Do not commit or push without user authorization. Never commit credentials,

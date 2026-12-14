@@ -6,7 +6,7 @@ import pytest
 
 from queueless.data.bundle import validate_bundle
 from queueless.data.configuration import GenerationConfig, RunAssignment, load_config
-from queueless.data.generation import generate
+from queueless.data.generation import authorize_config, generate
 from queueless.data.manifests import file_hash, save_manifest
 from queueless.data.serialization import read_json
 from queueless.domain import ArrivalRateSegment, ContractError, SimulationScenario
@@ -89,7 +89,7 @@ def test_manifest_path_reference_rejected(generated: Path) -> None:
         validate_bundle(generated)
 
 
-def test_refuse_overwrite_and_research_generation(
+def test_refuse_overwrite_and_unapproved_research_configuration(
     generated: Path, generation_config: GenerationConfig, tmp_path: Path
 ) -> None:
     with pytest.raises(ContractError, match="overwrite"):
@@ -97,8 +97,10 @@ def test_refuse_overwrite_and_research_generation(
     config = load_config(
         Path(__file__).resolve().parents[2] / "configs/datasets/research_v1.json"
     )
-    with pytest.raises(ContractError, match="disabled"):
-        generate(config, tmp_path / "research")
+    authorize_config(config)
+    altered = replace(config, master_seed=config.master_seed + 1)
+    with pytest.raises(ContractError, match="exact approved"):
+        generate(altered, tmp_path / "research")
     assert not (tmp_path / "research").exists()
 
 

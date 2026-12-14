@@ -57,3 +57,17 @@ collection requires permission, minimization and access/retention controls as de
 in [DATA_COLLECTION_GUIDE](DATA_COLLECTION_GUIDE.md). Dataset files are ignored by Git;
 documentation stores structural summaries only. No license for third-party real data
 or permission to collect it is implied.
+
+## Full research_v1 release
+
+The approved full synthetic dataset was generated on 2026-12-14: 97,238 actual
+observations versus 97,105 expected, across 700 independent runs and 35 configurations.
+Run partitions are 420 training, 70 validation, 70 ID test and 140 OOD test. This
+release remains synthetic and has no measured cafeteria accuracy. The frozen checksums,
+structural composition, missingness, resource measurements and reproduction procedure
+are in [RESEARCH_DATASET_REPORT](RESEARCH_DATASET_REPORT.md) and
+[RESEARCH_DATASET_EVIDENCE](RESEARCH_DATASET_EVIDENCE.json).
+
+Test partitions are reserved for final evaluation. Their target counts document
+structural availability only; do not use their outcomes for model or feature choices.
+Future changes require a new version and must preserve the v1 bundle.

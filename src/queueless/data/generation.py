@@ -1,4 +1,4 @@
-"""Generate only an approved pilot, with atomic publication and stage timings."""
+"""Generate approved fixed schedules with atomic publication and stage timings."""
 
 import hashlib
 import tempfile
@@ -11,7 +11,7 @@ from time import perf_counter
 import pyarrow as pa
 
 from queueless.data.bundle import scan_observations, validate_bundle
-from queueless.data.configuration import GenerationConfig, design_signature
+from queueless.data.configuration import GenerationConfig, design_signature, load_config
 from queueless.data.csv_io import ObservationCSVWriter
 from queueless.data.manifests import (
     ARTIFACTS,
@@ -30,15 +30,24 @@ from queueless.domain.validation import require
 from queueless.simulation import simulate
 
 
+def authorize_config(config: GenerationConfig) -> None:
+    if config.profile == "pilot":
+        require(
+            len(config.runs) <= 40 and config.expected_observations <= 5000,
+            "pilot exceeds approved run/expected-row budget",
+        )
+    else:
+        approved = load_config(
+            Path(__file__).resolve().parents[3] / "configs/datasets/research_v1.json"
+        )
+        require(
+            canonical(config) == canonical(approved),
+            "research generation requires the exact approved research_v1 schedule",
+        )
+
+
 def generate(config: GenerationConfig, destination: Path) -> dict:
-    require(
-        config.profile == "pilot",
-        "Full research generation is disabled pending explicit approval",
-    )
-    require(
-        len(config.runs) <= 40 and config.expected_observations <= 5000,
-        "pilot exceeds approved run/expected-row budget",
-    )
+    authorize_config(config)
     require(not destination.exists(), "refusing to overwrite an existing dataset")
     destination.parent.mkdir(parents=True, exist_ok=True)
     started = perf_counter()
@@ -66,7 +75,7 @@ def generate(config: GenerationConfig, destination: Path) -> dict:
             parquet = ObservationParquetWriter(bundle / "observations.parquet")
             expected_hash = hashlib.sha256()
             try:
-                for assignment in config.runs:
+                for index, assignment in enumerate(config.runs, start=1):
                     tick = perf_counter()
                     result = simulate(
                         scenarios[assignment.scenario_id],
@@ -87,6 +96,11 @@ def generate(config: GenerationConfig, destination: Path) -> dict:
                     parquet.write(result.observations)
                     timers["parquet_serialization_seconds"] += perf_counter() - tick
                     del result
+                    if config.profile == "research" and index % 25 == 0:
+                        print(
+                            f"research generation: {index}/{len(config.runs)} runs complete",
+                            flush=True,
+                        )
             finally:
                 tick = perf_counter()
                 writer.close()
@@ -98,7 +112,7 @@ def generate(config: GenerationConfig, destination: Path) -> dict:
                 dataset_id=config.dataset_id,
                 source_type=SourceType.SYNTHETIC,
                 created_at=datetime.now(UTC),
-                method="QueueSim fixed-schedule pilot generation",
+                method=f"QueueSim fixed-schedule {config.profile} generation",
                 privacy_note="Synthetic anonymous events; not measured cafeteria behavior",
                 run_ids=tuple(r.run_id for r in runs),
             )

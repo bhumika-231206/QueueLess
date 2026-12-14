@@ -341,3 +341,54 @@ configurations and 700 runs (420 train/70 validation/70 ID test/140 OOD test), e
 97,105 rows. Review the synthetic assumptions and pilot report before separate approval
 and removal of the explicit full-generation guard. Keep ID and OOD evaluation distinct.
 No full dataset, model, EDA notebook, API, frontend, commit or push was created.
+
+
+## Phase 1C full research_v1 release - 2026-12-14
+
+The user separately authorized generation of the exact research_v1 configuration.
+Previous pilot entries above remain historical records, including their then-current
+full-generation restriction. No scenario, seed, closing policy or test tolerance changed.
+The generation guard now accepts only the exact approved research_v1 configuration;
+other research schedules remain rejected. Progress prints every 25 runs.
+
+Preflight revalidated the pilot (3,937 rows and manifest checksum), environment and
+12-wheel hash lock. The research schedule had exactly 700 runs, 35 unique behavioral
+signatures and 97,105 expected Poisson arrivals. Run assignments were 420 train,
+70 validation, 70 ID test, 140 OOD test. All 1,400 derived arrival/service streams
+were distinct; OOD configurations were absent from development and ID test, and ID
+test used familiar configurations. The unchanged schedule was then executed once.
+
+Generated and internally validated 97,238 synthetic observations under ignored
+`data/synthetic/queueless-research-v1/`; no truncation or rerolling. A second independent
+CLI `validate` call passed. CSV/Parquet round trips, checksums, provenance, schema,
+fingerprints, split isolation, duplicates, timestamps, counter bounds and per-run
+customer conservation passed. Completed 86,636; in service 1,073; still waiting
+9,529; known waits 87,709; abandoned and unknown zero. All incomplete records remain.
+Per-family/configuration/partition counts and missingness are in RESEARCH_DATASET_REPORT
+and machine-readable RESEARCH_DATASET_EVIDENCE. Test outcomes were used only for
+structural quality counts, not model or feature selection.
+
+Actual generation: 532.849168 s total; simulation 45.480541 s; CSV 9.515509 s;
+Parquet 4.904329 s; import/validation 225.726030 s; final integrity validation
+228.626429 s; artifact checksum calculation 0.062228 s. CSV 23,566,819 bytes;
+Parquet 5,058,475 bytes. Python traced peak 29,618,125 bytes; Arrow process-lifetime
+pool peak 7,918,912 bytes. Neither is total RSS. Prior pilot extrapolation was
+606.214 s, 24.34 MB CSV and 5.21 MB Parquet for 100k rows. Actual has 97,238 rows.
+No new dependencies were installed.
+
+Frozen manifest SHA-256:
+`39410238a5e6915ffb690691d2b6e5479d6088f2619b6d74b10bab0d68d496f3`.
+Logical digest:
+`7dfa8cb9631e33303ddaa34c771a9b02540038e6d8d087ed7bd90977d9232e27`.
+Source revision `d1dcb8fc597cd82c2e2bc784eb54e275d3705424` (dirty), source digest
+`ac026b0d5bae88d20a7dd85861b06e016757f700f95194fbae406f13d6d85f35`.
+The evidence file is authoritative for source/lock digests, split rows, fingerprints,
+file hashes and dependency versions; this prose digest must be checked against it.
+
+Post-generation verification: full `pytest --tb=short` **223 passed in 73.88 s**;
+Ruff lint passed; Ruff format reported 69 formatted files; `pip check` found no broken
+requirements; lock dry-run checked all 12 hashes; independent dataset CLI validation
+passed; `git diff --check` passed with line-ending warnings only; Git confirmed the
+research dataset is ignored. All 223 pre-existing tests were preserved. No EDA,
+preprocessing fit, ML model, API, frontend, real observation, commit or push was added.
+Phase 2 requires its own scope; ID/OOD test sets are reserved for final evaluation.

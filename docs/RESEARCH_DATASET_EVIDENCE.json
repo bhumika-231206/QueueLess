@@ -1,0 +1,669 @@
+{
+  "dataset_id": "queueless-research-v1",
+  "dataset_version": "1.0.0",
+  "observation_schema": "1.0.0",
+  "expected_observations": 97105.0,
+  "actual_observations": 97238,
+  "runs": 700,
+  "configurations": 35,
+  "runs_by_partition": {
+    "train": 420,
+    "validation": 70,
+    "id_test": 70,
+    "ood_test": 140
+  },
+  "master_seed": 2026121402,
+  "logical_digest": "7dfa8cb9631e33303ddaa34c771a9b02540038e6d8d087ed7bd90977d9232e27",
+  "observation_digest": "7c402d0c901227769557860d0822e4941fdb3ad92e524779931a71dd9b2aed6a",
+  "manifest_sha256": "39410238a5e6915ffb690691d2b6e5479d6088f2619b6d74b10bab0d68d496f3",
+  "manifest_recorded_sha256": "39410238a5e6915ffb690691d2b6e5479d6088f2619b6d74b10bab0d68d496f3",
+  "configuration_fingerprints": {
+    "normal_weekday-A": "1be00078bb9c0804d5d0c902ebe5f3083b673d37fe4db77453b5024f2c0dac52",
+    "normal_weekday-B": "bc167f1ca8ff41fb22b170dd18caf54538f523eefd6a1947b3310aa020298089",
+    "normal_weekday-C": "051810431115e721ba4a8955db17253ae920fe95f65123e8b6d0efe8cb47b07d",
+    "normal_weekday-D": "b03cfaf83c35b783cfd5715e25f25073e4c34eb2b676055a03340e6218f65974",
+    "normal_weekday-H": "47fe86634ce0ceea0ddf445737341fd624a4304b7b44b4c68e2ee6c6bf65bdb3",
+    "lunch_rush-A": "d485d1c258d265c9111e9b9112b71aebca6fb1c6a9f7a1778cb1ec82913bcf7b",
+    "lunch_rush-B": "60d156fdce3041e4fab253db993a10089edae6ecea36e292018c061b5d911d91",
+    "lunch_rush-C": "d1a7b1224fad2b8b189ea25b060cd1c5f673d3cb2df95d6f20ca19d166e318a9",
+    "lunch_rush-D": "ab4c8ba1f5f3f4bf641adae993655432756826634f7c9619875be9fb17391c28",
+    "lunch_rush-H": "e4905163e670b59f14577de92d55ae1fcdbf13875c2499d4dfd9ce5751907a55",
+    "quiet_afternoon-A": "738ef78f71c9152164442f2bc14b5503c61b62e7c268cb59ca1013a9a0954a7b",
+    "quiet_afternoon-B": "1ac59c1e4a9a33a63cc6fae830bc718e79f34b4f2114cc38cb6ad463d74887e8",
+    "quiet_afternoon-C": "a5cce82c93df84df3119c5ffcdecdcaf6f7ef32c151ac08fdc6517eb3b9cdc47",
+    "quiet_afternoon-D": "f92d510bb9c074a58c3f2cd2e3a9d44d8f6c6ae508c0a5cde98c9c375c6a5ba9",
+    "quiet_afternoon-H": "838e8621e03e17c82ecf1056fde1dab8344bd54af2758859069e000292a4470c",
+    "arrival_burst-A": "391aa25a283e9319244c2739845a5fe528beaa82f74b81b0031c3652f832abd4",
+    "arrival_burst-B": "5efba9c78c9be16823e2442431e55479af6aba4595af8aefeb43c05540533497",
+    "arrival_burst-C": "f9e602f28abb8ec0ed03e76e523e567ef65caf53ef6c0f71a513e83fc88fcb47",
+    "arrival_burst-D": "ba42fe212102df387b6f07a18c85b910dd589b6249aefd7d58135e9df3912110",
+    "arrival_burst-H": "55da431bcd39c7db9ec446ac18e9e88846761ef334c3230dc875baf420d25fd9",
+    "counter_breakdown-A": "d1f1d7602b95677460c01e00835334a41e17e19aa987ce2aa84c1c80b26e0ed9",
+    "counter_breakdown-B": "1b228791502893c0529e5963db631096b92eec325d43c5eac91b893a0f595dc0",
+    "counter_breakdown-C": "519d3c350509c38e9164ffd75cd7e848ea6c9959140c9e614afff536b0b9dd1b",
+    "counter_breakdown-D": "c1245431b7104bcd53aa5c303ac4dc151e9726d059a6c02158a177f8616196a8",
+    "counter_breakdown-H": "752df63d8a6e6c77fabad14756f54e8a83033866730590b4b6ae97c7916321b6",
+    "understaffing-A": "f90cd5c3359a1b642f9f1cd5bb9f50e9c3fc12aa28a6d99459b8777c57fe9761",
+    "understaffing-B": "d114ddd45129fba32d35f7293aa86006e8c45a5912c3bfbd4ccc4c6e17f4e3ab",
+    "understaffing-C": "76cdb0218ec7b063b8691e98c9f97adfef14edba7c51acece996ab7d22590edc",
+    "understaffing-D": "f13c7eb818c011d07bf9bbceb6b6346270e6d122afab5ae678e0189516b7ee24",
+    "understaffing-H": "a169a65bdc9e218861088c5a381a5d6fe1b82857454db7fb2329681d6b19e8f4",
+    "weekend-A": "0af6732bfd7373f8c49e9ad74ed3cda767f2b280e8f1c16434b75c63c5346530",
+    "weekend-B": "e9bf7518b58a7242858d75232a89cda679ed85ce49f45c9e0a484cc627ecc194",
+    "weekend-C": "61f71287743f007bc9c29a7f5e7eec9fe864c98487968f6d7e89f2fb4707ffd7",
+    "weekend-D": "b884f8a5bd2625c64dca11a4563e0b7aebcf1346e47c29e2ef9b1bc4049929ea",
+    "weekend-H": "731b2f117477af5b59910c301068a7f06c48aa4a4aed73ace5316cc78468a08c"
+  },
+  "design_signatures": {
+    "normal_weekday-A": "e0d5d19b39776bd222f28574afc5ad878308d267bdd662efb9e14b94443c5a0a",
+    "normal_weekday-B": "83a70b5d00ed654b44f9398af366d384edbb8f0b4934d22205172b19406c125b",
+    "normal_weekday-C": "678e92bbaece6e8fbc19ba1bb4a659547e7df87ebd780562aa43540a4b13191a",
+    "normal_weekday-D": "850830816e1c0a397de8a425a738c521aa7ca413298b41f28d05840ac5294d0a",
+    "normal_weekday-H": "6dfbeeea49c08c42016d17cae610b504dc2a560e5ee79f1c04a8c7c5445cdaec",
+    "lunch_rush-A": "8433a402e85672ac62eea6a8bd038cae026208d65544b512fc0d8b9abf9a9dda",
+    "lunch_rush-B": "fcadc0c1f8d9cc4cd7ef8d9df32b1f0af7ec6a5ca50b0020aed3100592b142ce",
+    "lunch_rush-C": "2840a322258a2484042a81dce7d3df88a0a84ba9a85438184c8ff39001388d3c",
+    "lunch_rush-D": "5784700ab5c3865552f77718718169ce4caa31b8fa8d3eefbc7b374346dba70c",
+    "lunch_rush-H": "75a4527126641235e204cbf9b31d11e7d9d97aa39b27a314e52a7040a3fef3f5",
+    "quiet_afternoon-A": "a0f8ac539948fc727a70b0ba34b52ef33c6173d3e1459b95843a2908055642b2",
+    "quiet_afternoon-B": "12a3ad2cf4dc1144ec711abce58beae22ecd5547e9a499ad0195f4a9315e50bc",
+    "quiet_afternoon-C": "f9733296ec1b36631a15c1a00d8b348bf07b4566a407f0e1e41cd0d1280464b2",
+    "quiet_afternoon-D": "6546e5dc9ad40e5217afa189f13019aaa4116c8ee66a57228f0001060fb8301d",
+    "quiet_afternoon-H": "8ea190876079faf505067e2392aa23aceaa4759032ce1aa453c5eeeb1f795d33",
+    "arrival_burst-A": "d104655b96ecd2e6236dbd64f7b9ed45f103eb02f9a408c739f4b9f37c56ca9b",
+    "arrival_burst-B": "ced362382d3522b500632275bdb774be390ec3d1f04a8eed0d8889532e469da6",
+    "arrival_burst-C": "a4b570a844e8760dea4bd97d93b9dbb5f4bc88d47b9d70e971d7fae8fa46b58c",
+    "arrival_burst-D": "9e5e4b6392de50f970ac789d488e22229cd000a6308a2785d6ee025839de3032",
+    "arrival_burst-H": "d0ddaf51b0b67c3943fee9728c5481f58bf7b9d2673d078371459739b09f2385",
+    "counter_breakdown-A": "a48bb79cd067878b34d777a08386feef27de7cd5c52ad125773c334c71186759",
+    "counter_breakdown-B": "56b4a909cc68c76cf58289573b414976d9eb7b5b76c4015b55014792729c2644",
+    "counter_breakdown-C": "92972568f748ff2ffa819eab495940510950c25e4b182841da9b1658342bf48a",
+    "counter_breakdown-D": "e96e2c2078f9ab58b59e331d576e83dc40e11ab5cc86f4253e4fcb27bff7e68f",
+    "counter_breakdown-H": "39fcc8d88258d274f8c1e60ffc84bc5b6d8b88ebab53ebfac474eb7d6194f927",
+    "understaffing-A": "d3b498365f30975550b3a24ae894caef8eabea3770680de664830126e8ad3ab2",
+    "understaffing-B": "3a1ba577b25599357b27fd118e5c0fcf211dd2c3f4366bca74c0e14f8d3bd4b1",
+    "understaffing-C": "d99815e1c49c81313f6e6f89beb0a277c870be8bbf3a60b36af6335628b367cf",
+    "understaffing-D": "3deafaf220a6110dbcb5e50269f7b0802483ea49fa756b2e5fedb9419b805c6f",
+    "understaffing-H": "e59c1324d950f2eb06e3c41b7624792c09f5e268760cc918d098f64bacf920a3",
+    "weekend-A": "b68f326beed5fe7010f5477233ea2a6881849b8eab977ebc0a1d40e278f737fe",
+    "weekend-B": "41c469889aa673e77e0b36fbb44542e2ca328cf720616136b3102799499b93ed",
+    "weekend-C": "1cefc1b2cc11cafeda372e711eba1da1a8489a05c902379df6b60959ce1c480d",
+    "weekend-D": "378e3a3b538f5158f2f421ce5746e9c409977f8d7e26cbe1454730094f0b2c5a",
+    "weekend-H": "e141bb2f110b1be7d8a9bb06861ba19d6da0495c55cd17bb0984b1360757568a"
+  },
+  "source": {
+    "revision": "3053dce57486bf6acc108c7a1fcd3a1aca2c4f5e",
+    "dirty": true,
+    "files": {
+      "pyproject.toml": "6672db8753fa7080e3609fb0e8c5f1fc27020fe61f465b161dba699b59bbc37b",
+      "src/queueless/__init__.py": "fe91e5d1a6f01ad74589fa424e83d146fd3a3c385696513e74ee108045975c3a",
+      "src/queueless/data/__init__.py": "ad12799cb685bc93bec5a2e37c9b740f5df2791a904add31c3f4bb49411d2b52",
+      "src/queueless/data/__main__.py": "0b205fae5fbcce7516a20386ed4d5ff36080ecb12e462cdbe465ce0170d51656",
+      "src/queueless/data/bundle.py": "94fe2dfb8c7cda604283d4e4c6fa210e8e598f282270bfe836bf1dbb753ef261",
+      "src/queueless/data/configuration.py": "3e57a8739d14168164ae278ebecafa86efa5f4ddc3a4677ab48c1c028ebde1cf",
+      "src/queueless/data/csv_io.py": "0b3a3f5ce901422974fdd7aaae4b4f81717627ba501f6fb977be80ebf66c72c7",
+      "src/queueless/data/generation.py": "70a3efd9818143f20d5a64b3a3bd9868a4138ce912d554ea1408e99cbd41ab51",
+      "src/queueless/data/ingestion.py": "7f675b6b663eea11756baa610d5947848e63570950797959ab46c30e448732fd",
+      "src/queueless/data/manifests.py": "620c899fc2d1cb6e95d9501f7889258abb10f51e5fbf4577e774492765744465",
+      "src/queueless/data/parquet_io.py": "92debbe8d13396af53a7fb9eb068f4d0b95f4c2e0003983442d072243fa24f5d",
+      "src/queueless/data/quality.py": "96135870889bc75b3cbcff4349eb282b11d4374d011938da8891dec7be283889",
+      "src/queueless/data/serialization.py": "63546700b8c713f3faf1f3ab4461949617465ca02ceccc08c958afcb3afe9d2b",
+      "src/queueless/data/splits.py": "f8a784e2f8a6348b877a36cbd879baa8dde28473f0b945986bb964a0086f16c1",
+      "src/queueless/data/validation.py": "f8bfecbbdb76a4df48f41be6768c4ddcc63ba7b31a33b579d1c4df95cc36526c",
+      "src/queueless/domain/__init__.py": "c3ac65774e642319e96e64f63ff9f3046f5491fd8e88a90efee01fcd691c5601",
+      "src/queueless/domain/configuration.py": "c8aed8d82106b1893d23aac4ae74f4e961990301e351393632b68f7eaf418863",
+      "src/queueless/domain/enums.py": "23e302b547667afb2aca16a1f10730d50f27ecd83a5bee06d79d9b2fba19b783",
+      "src/queueless/domain/observations.py": "ca670f69a6d05359ee0bca4546bbd7e59b8f97d329373a89b9a551604bbb30dd",
+      "src/queueless/domain/provenance.py": "e073c0074292c434a2bebe29ea310c33925ca02d97c05afccf277b95331d38f3",
+      "src/queueless/domain/validation.py": "23b06de5288e97a3ff63c162e877c5bc58b0876c18679cdd39368ee76c64d682",
+      "src/queueless/simulation/__init__.py": "d609fe2962caa3e7694a7324ea4e6d8168241ec9245d6e062bd9fb6dd1825924",
+      "src/queueless/simulation/__main__.py": "1fba7b1ac2769a01f8d66a62d9fe6e53676d946aea97e6b8ccf19fb34857857e",
+      "src/queueless/simulation/arrivals.py": "7d6ef1f0e91b72a235a206f379e6a54168ee1a560c88b0e11a706ef6c58fe7aa",
+      "src/queueless/simulation/counters.py": "5fe4515f8b65928b966666b8df68b7683c7ed94b7c17247862cb035c20ca851a",
+      "src/queueless/simulation/engine.py": "bb644d32d2bed6fbe8fe997b035f868427ad0e42c841b33d6b228f8591349f88",
+      "src/queueless/simulation/metrics.py": "dc1fc745ef48d62d3a7f8513de8a72d9d029fea11866db39ea816a92908a4484",
+      "src/queueless/simulation/queue.py": "b7e48d00092aa45748e2fb9b69718030b36e3eee992d1c5455adf673605ecdd2",
+      "src/queueless/simulation/random_streams.py": "31cea19a160f466c465208916971e5eebffd5adbdaf7177d55dddc645cc4de47",
+      "src/queueless/simulation/recording.py": "56fef8d1cc6c1da3bd8459dfde6aae103096fb2ef38cd56763f129ca1d49cdcb",
+      "src/queueless/simulation/results.py": "60056bc34ed9b982e32ec8edc494ec51bbd873847e688c21eab0ff0869a2837a",
+      "src/queueless/simulation/scenarios.py": "f78162ca1149c3bac7718c0bdcc8e51ec38bb90043c1225d0965a1848b938587",
+      "src/queueless/simulation/service.py": "f201f4f18307114a55da835a0cc03d97f39965c94fa8abe80ccf529c19fb427c",
+      "src/queueless/simulation/validation.py": "d71ac0fd83a92f31ad42406cdf4de7d364135deadd4d1dfe5ec0915c6031ba40"
+    },
+    "digest": "ac026b0d5bae88d20a7dd85861b06e016757f700f95194fbae406f13d6d85f35"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "dependencies": {
+      "colorama": "0.4.6",
+      "iniconfig": "2.3.1",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pip": "25.0.1",
+      "pluggy": "1.7.0",
+      "pyarrow": "26.0.1",
+      "pygments": "2.21.0",
+      "pytest": "9.2.0",
+      "queueless": "0.1.0",
+      "ruff": "0.17.7",
+      "setuptools": "80.10.2",
+      "simpy": "4.1.2"
+    }
+  },
+  "lock_sha256": "d0604a8450c2b7087b4d8b7893632c6098e94ea865240e736fa9d559920d4071",
+  "files": {
+    "observations.csv": {
+      "sha256": "56345c1f776442fb12e836714f3c10aad3d1acefa7890672ff87c2420edfa6b6",
+      "bytes": 23566819
+    },
+    "observations.parquet": {
+      "sha256": "d7694f6a91571585fff1ce8e9c7692a29f787f9b4fa603df310d5c45980a1154",
+      "bytes": 5058475
+    },
+    "splits.csv": {
+      "sha256": "f9b9a322641db4281afb7cacd2131276ef1850aee55154c70dca7c7868e31d9f",
+      "bytes": 36347
+    },
+    "quality.json": {
+      "sha256": "405333a4bd51a8af0d3f16dee1cdcebdebf7d5e014355356e25db5f01311ba14",
+      "bytes": 10940
+    },
+    "quality.md": {
+      "sha256": "5eb582178914ab9bb3f70917f30e1c30f30f1994d1e7eb933169a99334ed43b6",
+      "bytes": 447
+    }
+  },
+  "quality": {
+    "version": "1.0.0",
+    "totals": {
+      "observations": 97238,
+      "known_waits": 87709,
+      "right_censored_waits": 9529,
+      "still_in_service": 1073,
+      "completed": 86636,
+      "abandoned": 0,
+      "unknown": 0
+    },
+    "by_family": {
+      "normal_weekday": {
+        "observations": 12038,
+        "known_waits": 11961,
+        "right_censored_waits": 77,
+        "still_in_service": 155,
+        "completed": 11806,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "lunch_rush": {
+        "observations": 17930,
+        "known_waits": 16347,
+        "right_censored_waits": 1583,
+        "still_in_service": 188,
+        "completed": 16159,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "quiet_afternoon": {
+        "observations": 6332,
+        "known_waits": 6330,
+        "right_censored_waits": 2,
+        "still_in_service": 90,
+        "completed": 6240,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "arrival_burst": {
+        "observations": 13995,
+        "known_waits": 13573,
+        "right_censored_waits": 422,
+        "still_in_service": 189,
+        "completed": 13384,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "counter_breakdown": {
+        "observations": 18113,
+        "known_waits": 16059,
+        "right_censored_waits": 2054,
+        "still_in_service": 211,
+        "completed": 15848,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "understaffing": {
+        "observations": 18135,
+        "known_waits": 12776,
+        "right_censored_waits": 5359,
+        "still_in_service": 163,
+        "completed": 12613,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "weekend": {
+        "observations": 10695,
+        "known_waits": 10663,
+        "right_censored_waits": 32,
+        "still_in_service": 77,
+        "completed": 10586,
+        "abandoned": 0,
+        "unknown": 0
+      }
+    },
+    "by_configuration": {
+      "normal_weekday-A": {
+        "observations": 2355,
+        "known_waits": 2355,
+        "right_censored_waits": 0,
+        "still_in_service": 30,
+        "completed": 2325,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "normal_weekday-B": {
+        "observations": 1935,
+        "known_waits": 1935,
+        "right_censored_waits": 0,
+        "still_in_service": 8,
+        "completed": 1927,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "normal_weekday-C": {
+        "observations": 2144,
+        "known_waits": 2138,
+        "right_censored_waits": 6,
+        "still_in_service": 25,
+        "completed": 2113,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "normal_weekday-D": {
+        "observations": 2745,
+        "known_waits": 2706,
+        "right_censored_waits": 39,
+        "still_in_service": 50,
+        "completed": 2656,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "normal_weekday-H": {
+        "observations": 2859,
+        "known_waits": 2827,
+        "right_censored_waits": 32,
+        "still_in_service": 42,
+        "completed": 2785,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "lunch_rush-A": {
+        "observations": 3574,
+        "known_waits": 3566,
+        "right_censored_waits": 8,
+        "still_in_service": 28,
+        "completed": 3538,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "lunch_rush-B": {
+        "observations": 2926,
+        "known_waits": 2926,
+        "right_censored_waits": 0,
+        "still_in_service": 18,
+        "completed": 2908,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "lunch_rush-C": {
+        "observations": 3232,
+        "known_waits": 3216,
+        "right_censored_waits": 16,
+        "still_in_service": 24,
+        "completed": 3192,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "lunch_rush-D": {
+        "observations": 3923,
+        "known_waits": 3287,
+        "right_censored_waits": 636,
+        "still_in_service": 58,
+        "completed": 3229,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "lunch_rush-H": {
+        "observations": 4275,
+        "known_waits": 3352,
+        "right_censored_waits": 923,
+        "still_in_service": 60,
+        "completed": 3292,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "quiet_afternoon-A": {
+        "observations": 1192,
+        "known_waits": 1192,
+        "right_censored_waits": 0,
+        "still_in_service": 18,
+        "completed": 1174,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "quiet_afternoon-B": {
+        "observations": 1196,
+        "known_waits": 1196,
+        "right_censored_waits": 0,
+        "still_in_service": 10,
+        "completed": 1186,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "quiet_afternoon-C": {
+        "observations": 1185,
+        "known_waits": 1185,
+        "right_censored_waits": 0,
+        "still_in_service": 15,
+        "completed": 1170,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "quiet_afternoon-D": {
+        "observations": 1274,
+        "known_waits": 1272,
+        "right_censored_waits": 2,
+        "still_in_service": 19,
+        "completed": 1253,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "quiet_afternoon-H": {
+        "observations": 1485,
+        "known_waits": 1485,
+        "right_censored_waits": 0,
+        "still_in_service": 28,
+        "completed": 1457,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "arrival_burst-A": {
+        "observations": 2707,
+        "known_waits": 2705,
+        "right_censored_waits": 2,
+        "still_in_service": 36,
+        "completed": 2669,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "arrival_burst-B": {
+        "observations": 2043,
+        "known_waits": 2043,
+        "right_censored_waits": 0,
+        "still_in_service": 18,
+        "completed": 2025,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "arrival_burst-C": {
+        "observations": 2629,
+        "known_waits": 2624,
+        "right_censored_waits": 5,
+        "still_in_service": 21,
+        "completed": 2603,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "arrival_burst-D": {
+        "observations": 3172,
+        "known_waits": 2967,
+        "right_censored_waits": 205,
+        "still_in_service": 56,
+        "completed": 2911,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "arrival_burst-H": {
+        "observations": 3444,
+        "known_waits": 3234,
+        "right_censored_waits": 210,
+        "still_in_service": 58,
+        "completed": 3176,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "counter_breakdown-A": {
+        "observations": 3547,
+        "known_waits": 3500,
+        "right_censored_waits": 47,
+        "still_in_service": 33,
+        "completed": 3467,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "counter_breakdown-B": {
+        "observations": 2877,
+        "known_waits": 2876,
+        "right_censored_waits": 1,
+        "still_in_service": 21,
+        "completed": 2855,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "counter_breakdown-C": {
+        "observations": 3245,
+        "known_waits": 3164,
+        "right_censored_waits": 81,
+        "still_in_service": 37,
+        "completed": 3127,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "counter_breakdown-D": {
+        "observations": 4074,
+        "known_waits": 3303,
+        "right_censored_waits": 771,
+        "still_in_service": 60,
+        "completed": 3243,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "counter_breakdown-H": {
+        "observations": 4370,
+        "known_waits": 3216,
+        "right_censored_waits": 1154,
+        "still_in_service": 60,
+        "completed": 3156,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "understaffing-A": {
+        "observations": 3671,
+        "known_waits": 3058,
+        "right_censored_waits": 613,
+        "still_in_service": 40,
+        "completed": 3018,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "understaffing-B": {
+        "observations": 2839,
+        "known_waits": 2833,
+        "right_censored_waits": 6,
+        "still_in_service": 23,
+        "completed": 2810,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "understaffing-C": {
+        "observations": 3280,
+        "known_waits": 1943,
+        "right_censored_waits": 1337,
+        "still_in_service": 20,
+        "completed": 1923,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "understaffing-D": {
+        "observations": 3913,
+        "known_waits": 2452,
+        "right_censored_waits": 1461,
+        "still_in_service": 40,
+        "completed": 2412,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "understaffing-H": {
+        "observations": 4432,
+        "known_waits": 2490,
+        "right_censored_waits": 1942,
+        "still_in_service": 40,
+        "completed": 2450,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "weekend-A": {
+        "observations": 2104,
+        "known_waits": 2104,
+        "right_censored_waits": 0,
+        "still_in_service": 9,
+        "completed": 2095,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "weekend-B": {
+        "observations": 1838,
+        "known_waits": 1838,
+        "right_censored_waits": 0,
+        "still_in_service": 12,
+        "completed": 1826,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "weekend-C": {
+        "observations": 1921,
+        "known_waits": 1920,
+        "right_censored_waits": 1,
+        "still_in_service": 20,
+        "completed": 1900,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "weekend-D": {
+        "observations": 2309,
+        "known_waits": 2308,
+        "right_censored_waits": 1,
+        "still_in_service": 17,
+        "completed": 2291,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "weekend-H": {
+        "observations": 2523,
+        "known_waits": 2493,
+        "right_censored_waits": 30,
+        "still_in_service": 19,
+        "completed": 2474,
+        "abandoned": 0,
+        "unknown": 0
+      }
+    },
+    "by_partition": {
+      "train": {
+        "observations": 55639,
+        "known_waits": 51682,
+        "right_censored_waits": 3957,
+        "still_in_service": 574,
+        "completed": 51108,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "validation": {
+        "observations": 9112,
+        "known_waits": 8435,
+        "right_censored_waits": 677,
+        "still_in_service": 98,
+        "completed": 8337,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "id_test": {
+        "observations": 9099,
+        "known_waits": 8495,
+        "right_censored_waits": 604,
+        "still_in_service": 94,
+        "completed": 8401,
+        "abandoned": 0,
+        "unknown": 0
+      },
+      "ood_test": {
+        "observations": 23388,
+        "known_waits": 19097,
+        "right_censored_waits": 4291,
+        "still_in_service": 307,
+        "completed": 18790,
+        "abandoned": 0,
+        "unknown": 0
+      }
+    },
+    "missing_values": {
+      "observation_id": 0,
+      "location_id": 0,
+      "arrival_time": 0,
+      "observation_end_time": 0,
+      "queue_length_at_arrival": 0,
+      "active_counters": 0,
+      "source_type": 0,
+      "outcome_status": 0,
+      "service_start_time": 9529,
+      "service_end_time": 10602,
+      "abandonment_time": 97238,
+      "busy_counters_at_arrival": 0,
+      "scenario_id": 0,
+      "run_id": 0,
+      "incomplete_reason": 86636,
+      "schema_version": 0
+    },
+    "checks": {
+      "schema": "passed",
+      "duplicates": 0,
+      "timestamp_order": "passed",
+      "capacity": "passed",
+      "conservation": "passed",
+      "split_isolation": "passed",
+      "csv_parquet_roundtrip": "passed"
+    }
+  },
+  "performance": {
+    "simulation_seconds": 45.48054060456343,
+    "csv_serialization_seconds": 9.515508598648012,
+    "parquet_serialization_seconds": 4.9043286964297295,
+    "import_validation_seconds": 225.72602990013547,
+    "checksum_seconds": 0.06222829991020262,
+    "total_generation_seconds": 532.8491676999256,
+    "python_peak_bytes": 29618125,
+    "arrow_pool_peak_bytes": 7918912,
+    "memory_limitations": "tracemalloc excludes many native allocations; Arrow pool peak is process-lifetime, not total RSS; timings include tracemalloc overhead",
+    "final_integrity_validation_seconds": 228.62642899993807
+  },
+  "pilot_comparison": {
+    "pilot_rows": 3937,
+    "pilot_seconds": 23.86664910009131,
+    "pilot_projected_100k_seconds": 606.2140995705183,
+    "actual_to_projected_100k_time_ratio": 0.8789785128347076,
+    "pilot_projected_100k_csv_bytes": 24342849.88569977,
+    "pilot_projected_100k_parquet_bytes": 5206477.0129540255
+  },
+  "storage_bytes_per_observation": {
+    "observations.csv": 242.36223492873157,
+    "observations.parquet": 52.02158621115202
+  },
+  "validation": {
+    "internal_full_validation": true,
+    "cli_full_validation": true
+  },
+  "warnings": [
+    "Synthetic assumptions are not real-world observations",
+    "High censoring can bias complete-case waiting-time estimates",
+    "tracemalloc and Arrow pool are not total RSS"
+  ]
+}
