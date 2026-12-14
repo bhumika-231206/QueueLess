@@ -727,3 +727,39 @@ validation MAE than either hybrid. Seven focused tests passed in 2.53 seconds;
 focused Ruff lint/format and Git whitespace checks passed. All previous 283 tests
 remain in place; the full suite is explicitly deferred. No dataset regeneration,
 protected test outcome access, uncertainty model, survival model, commit or push.
+
+## Phase 3D final evaluation (2026-12-14)
+
+Verified clean pre-evaluation commit `51cae93` and frozen protocol SHA-256
+`8486aced37f4eb2ce18497f32871e29f3b8b0b8951d4493b1a1e1c5ae1547ff9`.
+Dedicated hash verification passed before ID/OOD decoding and again afterward.
+Executed ID and OOD separately, once each, with no fitting/tuning/recalibration.
+ID had 8,623 scoreable Y15 targets of 9,099 arrivals; OOD 22,181 of 23,388.
+
+Preselected XGBoost Y15 MAE was 0.5089 ID and 0.5605 OOD (+10.13%). Its primary
+paired MAE differences versus queue-state were -0.1177 min [95% CI -0.1290,
+-0.1064] and -0.4853 [-0.6512,-0.3340]; both met the frozen upper-CI<-0.05
+practical-improvement rule. Forest had slightly lower test MAE (0.4972/0.5547),
+but the candidate was not changed. Queue-state native OOD coverage was only
+95.21%; fallback-augmented OOD MAE was 1.0457 versus native-only 0.6115 on its
+smaller cohort. All secondary comparisons remain descriptive and unadjusted.
+
+The separate nominal-90% interval covered 89.63% ID and 87.84% OOD; nonempty
+queue coverage was lower, reaching 71.24% for OOD queue lengths 1–2. Independent
+horizon ordering violations were 3,330 ID and 3,741 OOD; coherent model had zero
+in both. ID/OOD runtimes were 15.79/22.45 s; peak sampled process-tree RSS
+214.4/232.8 MiB at 100 ms intervals. Both partitions replayed to identical
+deterministic result digests from frozen artifacts.
+
+One reporting defect was found after execution: raw receipts exposed interval
+slice metrics below the protocol's 30-customer/5-run minimum. Original receipts
+are preserved; consolidated PHASE3D_EVIDENCE and PHASE3D_REPORT suppress those
+metrics using the frozen rule. No model or protocol decision changed. The report,
+evidence, CSV table and PNG/SVG figures are reproducible from saved receipts.
+
+Complete pytest suite: **302 passed, three known scikit-learn logistic C
+deprecation warnings, 114.32 s**. Ruff lint/format passed (146 formatted files),
+`pip check` passed, Windows/Python 3.12 cached-wheel hash-lock dry run passed,
+and `git diff --check` passed with an informational CRLF warning. Dataset and
+artifact hashes remained unchanged. No new dependency, dataset change, commit or
+push. Findings remain synthetic; no real-world predictive accuracy is claimed.

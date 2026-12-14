@@ -239,3 +239,9 @@ and candidate hashes, cohorts, comparisons and reporting rules. The dedicated
 `queueless.evaluation.final_cli verify` command checks identities without decoding
 protected outcomes. Test evaluation requires separate authorization and its explicit
 `--authorized-test-execution` flag; ordinary development loaders still reject tests.
+
+Phase 3D has now evaluated the frozen ID and OOD partitions. The
+[final report](docs/PHASE3D_REPORT.md), [machine-readable evidence](docs/PHASE3D_EVIDENCE.json),
+[candidate table](docs/tables/phase3d_point.csv) and [figures](docs/figures/phase3d_point_mae.png)
+record actual synthetic test results. Standalone XGBoost remains the preselected
+candidate; OOD and real-world performance should not be conflated.

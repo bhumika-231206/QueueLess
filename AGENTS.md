@@ -4,10 +4,10 @@ QueueLess — Know before you go.
 
 ## Scope and environment
 
-- Implement only the phase explicitly authorized by the user. Phase 3C is complete;
-  standalone XGBoost is the development candidate and both residual hybrids are
-  retained for Phase 3D. Keep ID/OOD test outcomes protected until separately
-  authorized Phase 3D evaluation.
+- Implement only the phase explicitly authorized by the user. Phase 3D final
+  evaluation is complete under its frozen protocol; standalone XGBoost remains the
+  preselected candidate. Do not use final ID/OOD results for further fitting,
+  tuning, recalibration or candidate replacement.
 - Work in the existing Windows workspace and preserve the existing `.venv`.
 - Run Python through `& .\.venv\Scripts\python.exe`; do not use global Python.
 - Do not install Node.js, use GitHub Codespaces or paid APIs, generate unapproved datasets, train unapproved models, implement abandonment simulation, APIs, or frontend.

@@ -30,3 +30,20 @@ Three conditional-hazard models yield coherent 5/15/30-minute service probabilit
 their small Brier improvements are descriptive. Abandonment is excluded rather than
 modeled as a competing event. No real-world or OOD performance is known. Artifacts
 are trusted-local only. See PHASE3C_REPORT and PHASE3C_EVIDENCE for frozen identities.
+
+## Phase 3D final synthetic evaluation
+
+Preselected standalone XGBoost Y15 MAE was 0.5089 minutes on ID and 0.5605 on
+held-configuration OOD, a 10.13% relative increase. Its predeclared comparison
+against queue-state met the practical-improvement CI criterion in both partitions.
+Forest had slightly lower MAE (0.4972 ID, 0.5547 OOD), but no test-driven candidate
+replacement was made. Queue-state fallback was much worse on OOD; native coverage
+was only 95.21%, so native-only errors use a different cohort.
+
+The separate nominal-90% interval covered 89.63% ID and 87.84% OOD overall, with
+substantial nonempty-queue undercoverage. Coherent probabilities had zero ordering
+violations; Brier differences versus independent models varied by horizon. All
+results are synthetic. No customer-level conformal guarantee, arbitrary unseen-
+configuration generalization, or real-world accuracy is established. See
+PHASE3D_REPORT and PHASE3D_EVIDENCE for denominators, slices, paired uncertainty,
+candidate identities and limitations.

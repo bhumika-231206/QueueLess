@@ -252,3 +252,13 @@ Phase 3D requires separate authorization and a frozen evaluation plan before ope
 ID/OOD outcomes. No test-driven model selection, threshold tuning or feature changes
 are allowed. Report ID and held-configuration OOD results separately, with common
 supported cohorts, run-level uncertainty and existing synthetic/real-world limits.
+
+## Phase 3D completion
+
+The separately authorized frozen protocol at commit `51cae93` was executed once
+per protected partition. Both primary practical-improvement checks passed for the
+preselected standalone XGBoost versus queue-state, conditional on the observed ID
+and held-out OOD configurations. Standalone XGBoost remains the candidate. Forest's
+lower test MAE and interval undercoverage are reported without tuning or selection.
+See PHASE3D_REPORT, PHASE3D_EVIDENCE, the saved execution receipts and MODEL_CARD.
+No Phase 4 scope or deployment is authorized by this evaluation.

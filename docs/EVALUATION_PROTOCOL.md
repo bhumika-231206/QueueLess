@@ -9,3 +9,15 @@ Metrics: MAE, RMSE, median absolute error, signed bias and P90 absolute error. C
 Paired intervals use 2,000 bootstrap draws of whole runs, stratified by configuration, fixed seed 2026121502. Compare per-run metric differences on identical common cohorts. If there are too few independent runs per stratum, report the limitation; never resample customers or widen intervals to force conclusions.
 
 Exact-wait metrics are conditional on service start. Restricted-target metrics use scheduled potential follow-up cohorts and observed `min(W,tau)`. These estimands differ. Do not score censor lower bounds as exact waits. No formal superiority claim is predeclared. Test sets remain closed until Phase 3D.
+
+## Phase 3D frozen final application
+
+The subsequently approved Phase 3D protocol is fixed by
+`configs/evaluation/phase3d_v1.json` (SHA-256
+`8486aced37f4eb2ce18497f32871e29f3b8b0b8951d4493b1a1e1c5ae1547ff9`).
+It opened ID and OOD separately after byte-hash verification and applied the
+predeclared 0.05-minute practical-improvement rule to customer-weighted Y15 MAE
+for preselected XGBoost versus queue-state. Equal-run results are secondary;
+other pairs are descriptive and unadjusted. PHASE3D_PROTOCOL records slices,
+exclusions, common cohorts and generalization limits. Results are in
+PHASE3D_REPORT and PHASE3D_EVIDENCE.
