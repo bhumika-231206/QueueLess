@@ -47,3 +47,16 @@ results are synthetic. No customer-level conformal guarantee, arbitrary unseen-
 configuration generalization, or real-world accuracy is established. See
 PHASE3D_REPORT and PHASE3D_EVIDENCE for denominators, slices, paired uncertainty,
 candidate identities and limitations.
+
+## Phase 4 serving boundary
+
+The backend loads the unchanged standalone XGBoost, separate interval-associated
+point model and coherent service-probability model after verifying trusted file
+hashes and metadata. SQLite aggregate snapshots and historical analytics are
+operational records, not training or validation data. The API's restricted Y15
+prediction is not an unrestricted wait. Synthetic demo locations are labeled as
+such, and no real-world accuracy follows from the synthetic research results.
+The nominal interval has nonempty-queue undercoverage; the survival model does
+not treat abandonment as a competing event. Operator tokens control ingestion
+and analytics only and do not confer per-user accountability. No model fitting,
+recalibration or artifact replacement occurred in Phase 4.

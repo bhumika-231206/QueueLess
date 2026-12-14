@@ -1,10 +1,69 @@
 # QueueLess architecture
 
+## Phase 4A transport boundary
+
+`queueless.api.app.create_app()` builds an isolated FastAPI instance with lifespan,
+`/api/v1` routing, restrictive CORS, request IDs, structured metadata-only logs,
+and consistent validation/HTTP errors. `api.contracts` contains strict Pydantic
+transport schemas; `api.settings` reads and validates environment configuration.
+The prediction contracts map directly to the four arrival inputs (queue, active,
+busy and UTC timestamp used for minute of day). Missing counters stay missing.
+There is no artifact or database initialization in 4A. Health signals process
+liveness; readiness returns 503 while either integration is unavailable.
+Prediction routes validate input and return 503 without producing a prediction.
+Services and repositories will be introduced only when their integrations exist.
+All research models and feature engineering remain independent of FastAPI.
+
+## Phase 4B verified inference
+
+`ml.serving` verifies the source-controlled Phase 3D protocol identity, frozen
+SHA-256 artifact digests, feature identity, metadata and model structure before
+joblib deserialization. It owns the three immutable model objects per process:
+standalone XGBoost for restricted Y15, the separate interval-associated point
+model with its bounds, and the coherent survival model for cumulative service
+probabilities. It has no HTTP or database dependency.
+
+`services.prediction` turns validated current-arrival states into the four frozen
+raw features in one DataFrame per request batch. It preserves unknown counts,
+uses UTC minute of day, rejects zero operational counters, and returns typed
+results in input order. `api.app` maps those results to versioned Pydantic
+responses. The API has no artifact path input. Missing/corrupt/incompatible
+artifacts produce a controlled 503; process health stays separate from model
+and database readiness. The database remains unavailable in Phase 4B.
+
+## Phase 4C operational storage
+
+`domain.operational` defines operational locations and aggregate queue snapshots
+separately from per-customer `QueueObservation`. Snapshot IDs and provenance
+references are anonymous UUID4 values. Snapshots retain UTC measurement and
+ingestion timestamps, source type, measurement method, nullable counts and
+derived measurement status. No customer-level event or personal identifier is
+stored in the operational SQLite schema.
+
+`storage.repositories.OperationalRepository` is the storage interface.
+`storage.sqlite.SQLiteOperationalRepository` uses short per-operation connections,
+parameterized SQL, enabled foreign keys, explicit versioned SQL migration 001,
+transaction rollback, constraints and a measurement-time index. The database
+is initialized by an explicit CLI command; normal app startup checks readiness
+without creating or seeding a file. A future PostgreSQL adapter can implement
+the same interface with a separate migration path.
+
+`services.queue_status` computes measurement age and freshness from the most
+recent measurement timestamp, not insertion order. Missing, stale, synthetic
+and clock-skew states remain distinct from fresh operational measurements.
+The HTTP write route accepts authenticated real aggregate measurements only;
+it is disabled when no operator token is configured. The fixed fictional demo
+seed writes synthetic snapshots only to a `synthetic_demo` location. Database
+and model readiness are checked independently; predictions remain available
+when the database is unavailable.
+
+
 ## Status and decision context
 
-This document separates implemented Phase 1A contracts, Phase 1B QueueSim and
-Phase 1C dataset engineering from the intended application architecture. The project uses Windows and the existing
-Python 3.12 environment. No bulk research dataset, ML model, API, or frontend exists.
+QueueLess now has Phase 1 simulation/data contracts, frozen Phase 2/3 research
+evidence, and a Phase 4D API with verified inference, operational SQLite and
+snapshot analytics. The project uses Windows and Python 3.12. The frontend and future
+forecasting system are not implemented.
 
 ## Decisions
 
@@ -241,3 +300,19 @@ composes them into monotone cumulative service probabilities. Each component is
 independent of API/frontend implementations and retains the shared arrival feature
 transformer and target contracts. Results and artifacts stay under ignored
 `artifacts/ml/`; tracked PHASE3C_EVIDENCE contains measured summaries and hashes.
+
+## Phase 4D operational backend
+
+`api.app` owns transport middleware, request IDs, bounded bodies, per-process
+request limits, operator authentication and controlled errors. `api.operational`
+exposes location, queue-status, ingestion and operator-only analytics routes.
+Pydantic transport contracts are separate from `domain.operational` and the
+`storage.repositories.OperationalRepository` interface. `storage.sqlite` uses
+versioned SQL migrations, bounded measured-time queries, foreign keys and short
+transactions; a PostgreSQL adapter can implement the same interface later.
+`services.analytics` computes observation-weighted statistics from measured
+aggregate snapshots. Empty buckets and missing counters remain undefined. The
+service never estimates actual waits, arrival rates or throughput from snapshot
+data. Source filtering follows the immutable location kind. `services.prediction`
+continues to use trusted frozen research artifacts independently of SQLite.
+There is no automatic demo seed, live telemetry or forecasting engine.

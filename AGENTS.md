@@ -10,7 +10,7 @@ QueueLess — Know before you go.
   tuning, recalibration or candidate replacement.
 - Work in the existing Windows workspace and preserve the existing `.venv`.
 - Run Python through `& .\.venv\Scripts\python.exe`; do not use global Python.
-- Do not install Node.js, use GitHub Codespaces or paid APIs, generate unapproved datasets, train unapproved models, implement abandonment simulation, APIs, or frontend.
+- Do not install Node.js, use GitHub Codespaces or paid APIs, generate unapproved datasets, train unapproved models, implement abandonment simulation, or frontend. Phase 4D authorizes bounded snapshot analytics and operator security. Do not seed demo data at normal startup.
 - Small in-memory simulation runs and replication-summary evidence are authorized
   for demonstration and scientific validation, not bulk research data collection.
 - Do not commit or push without user authorization. Never commit credentials,

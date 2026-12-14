@@ -262,3 +262,14 @@ and held-out OOD configurations. Standalone XGBoost remains the candidate. Fores
 lower test MAE and interval undercoverage are reported without tuning or selection.
 See PHASE3D_REPORT, PHASE3D_EVIDENCE, the saved execution receipts and MODEL_CARD.
 No Phase 4 scope or deployment is authorized by this evaluation.
+
+## Phase 4 backend completion
+
+Phases 4A–4D implement the local FastAPI foundation, trusted frozen inference,
+SQLite operational snapshots and bounded operator-only historical analytics.
+The backend is suitable for local synthetic demonstration and contract testing.
+The next phase needs separate authorization. Before any campus pilot or external
+deployment, define collection permission, retention, TLS and operator identity,
+rate limiting across workers, database backup and PostgreSQL migration, real-world
+validation, monitoring and a future-state forecast protocol. Snapshot analytics
+must not be described as measured waiting-time or throughput analytics.

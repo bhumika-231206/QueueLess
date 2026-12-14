@@ -763,3 +763,131 @@ deprecation warnings, 114.32 s**. Ruff lint/format passed (146 formatted files),
 and `git diff --check` passed with an informational CRLF warning. Dataset and
 artifact hashes remained unchanged. No new dependency, dataset change, commit or
 push. Findings remain synthetic; no real-world predictive accuracy is claimed.
+
+## Phase 4A API foundation (2026-12-14)
+
+Started from clean commit `ef9da84`. Added FastAPI application factory, lifespan,
+versioned health/readiness routes, strict arrival and response contracts, validated
+environment settings, restricted CORS, request IDs, metadata-only structured request
+logs, safe errors and batch size limits. Prediction routes validate inputs and return
+503 while model integration is unavailable. Readiness returns 503 while model or
+database integration is unavailable; no artifact is loaded and no database is opened.
+
+Installed 16 new distributions from downloaded wheels; the 17 downloaded wheels
+include the existing typing-extensions version. Direct versions: FastAPI 0.168.0,
+Uvicorn 0.56.0, Pydantic 2.14.4, Starlette 1.10.0 and HTTPX 0.29.0. Added exact
+Windows/CPython 3.12 wheel SHA-256 entries without changing prior pins. Local
+verification matched all 17 downloaded wheel hashes to lock entries. Hash-locked
+pip dry-run with installed packages passed; this does not independently rehash
+previously installed packages. `pip check`, Ruff lint/format and `git diff --check`
+passed. Focused API tests: 12 passed, one Starlette HTTPX deprecation warning.
+
+The first full suite attempt under the filesystem sandbox had 270 passed and 44
+pytest fixture setup errors from WinError 5 on the external temporary directory.
+An attempt with an in-workspace pytest base directory also hit WinError 5. The
+approved elevated full run passed: **314 tests, four warnings, 116.90 seconds**.
+Warnings were one Starlette HTTPX test-client deprecation and three existing
+scikit-learn logistic C deprecations. No dataset, model, or protected test outcome
+access occurred. Phase 4B artifact integration and Phase 4C database integration
+remain pending; readiness and prediction responses intentionally report unavailability.
+Editable package metadata refresh initially failed on sandbox temp permissions,
+then succeeded with elevated filesystem access. Final `pip check` and whitespace
+check passed; the focused API suite passed again after the last code edits.
+
+## Phase 4B verified ML inference (2026-12-14)
+
+Retained the frozen Phase 3D protocol and candidate hashes. Verified the three
+unchanged local artifact bytes before loading: standalone XGBoost
+`3b4d6cabbd25040a057f95e5bae417be784459e2220234ac6cffd9c3ddbc03b0`,
+separate interval model
+`c6fedb3193b169bb4155da1ddb0d02d3bd611ec9a4137fdaa20c47ddb88dd4b9`,
+and coherent survival model
+`db3781d1c8cba3f2336e5db9eaed0b0e4a9897294507c79dd924d55c913ed010`.
+Startup also verifies frozen protocol, feature identity, metadata and model
+structure. No protected observations, training, artifact modification, dataset
+change or dependency installation occurred.
+
+Added `ml.serving` verification/prediction adapter, `services.prediction` arrival
+feature orchestration, model startup lifespan integration, prediction and model
+metadata endpoints, nested response contracts, focused tests, API documentation
+and a repeatable controlled-input latency script. Model readiness is independent
+of database readiness. Current-arrival prediction works with verified models;
+overall readiness remains 503 until a database exists. Unknown measurements stay
+missing; zero operational counters return a controlled unsupported-state error.
+
+The generated example in `docs/API.md` was compared for parsed JSON equality
+with an in-process API response. Final warm benchmark (`TestClient`, INFO request
+logging disabled, one warm-up call): 30 singles median **42.22 ms**, P95
+**51.86 ms**; 20 batches of 32 median **46.09 ms**, P95 **50.16 ms** per batch.
+An earlier run measured 111.08/117.76 ms medians; timing is variable and
+test-harness-dependent.
+Focused tests: **24 passed, one Starlette
+HTTPX deprecation warning**. Collection: **326 tests** (314 prior plus twelve new).
+Ruff lint/format and Git whitespace checks passed. Full regression execution
+was not requested for 4B. No commit or push.
+
+## Phase 4C operational SQLite engineering (2026-12-14)
+
+Added a new aggregate snapshot contract separate from customer-level
+`QueueObservation`, operational location records, a repository protocol, SQLite
+adapter, versioned migration 001, and a queue-status freshness service. SQLite
+stores UTC measurement/ingestion timestamps, nullable counts, source/provenance,
+measurement method and derived status. Foreign keys, count/capacity checks,
+source-kind checks, duplicate rejection, measurement-time indexing, short
+connections and explicit transactions are active. The API exposes location list,
+location detail, queue status, and authenticated aggregate observation ingestion.
+Public writes are disabled when no operator token is configured. No automatic
+database creation or demo seed occurs at API startup.
+
+`python -m queueless.storage --database .venv/phase4c_demo.sqlite3 init` created
+the local test database, and the explicit `seed-demo` command inserted two fixed
+fictional synthetic snapshots. A local in-process API call returned 200 overall
+readiness with verified models and the initialized database; the demo queue
+status reported `source_type: synthetic` and `freshness_status: synthetic_demo`.
+The captured location/status examples are in `docs/API.md`. The demo file is
+inside ignored `.venv` and is not a research dataset.
+
+Focused SQLite/API tests: **40 passed, one Starlette HTTPX deprecation warning**.
+Collection: **342 tests** (all 326 prior plus 16 new). An initial Ruff format
+check found two test files needing formatting; they were formatted and final
+Ruff lint/format passed. `pip check` and Git whitespace checks passed. A local
+wheel built successfully and contained `migrations/001_initial.sql`. No new
+dependencies, research dataset changes, model artifact changes, protected test
+outcome access, commit or push. Full regression execution was not requested for
+4C. Phase 4D remains for stronger authentication, analytics and operational
+verification; real-world validation remains absent.
+
+## Phase 4D backend completion (2026-12-15 IST)
+
+Implemented operator-only historical aggregate-snapshot analytics with bounded
+UTC half-open windows, 15/30/60-minute buckets, observed queue and counter
+summaries, occupancy, missingness, provenance and synthetic/real separation.
+No actual wait, throughput or arrival-rate estimates are inferred from snapshots.
+The shared operator token is compared in constant time, fails closed, and is
+redacted from settings representation and request logs. Request bodies, batch
+size, analytics ranges and per-process request rate are bounded. OpenAPI can be
+disabled; CORS still defaults to no allowed origins. SQLite has a 5-second busy
+timeout and controlled 503 responses. Added a safe `.env.example` and a
+controlled synthetic workflow verifier.
+
+Focused new tests: 8 passed. The complete suite: **350 passed, 4 warnings in
+128.70 seconds**; warnings were one Starlette/HTTPX deprecation and three
+scikit-learn logistic parameter deprecations. The first sandboxed focused run
+had 11 pytest temp-directory setup errors; using approved elevated filesystem
+access resolved them without changing tests. Ruff lint and format passed after
+formatting the two Phase 4D repository changes. `pip check` and Git whitespace
+checks passed. Full `--ignore-installed --dry-run --require-hashes` verification
+of the Windows/Python 3.12 lock passed using cached local wheels; no package was
+installed. A local wheel built and contained the SQL migration and analytics
+module. The first sandboxed wheel build failed because pip's temp directory was
+denied; the elevated retry succeeded.
+
+The explicit local `.venv/phase4d_demo.sqlite3` init and seed commands created
+two fixed fictional synthetic snapshots. In-process API startup loaded verified
+frozen models and returned HTTP 200 for readiness, location, queue status,
+current prediction and authorized analytics. The demo queue was labeled
+`synthetic_demo`/`synthetic`. Repeated prediction JSON was identical. Frozen
+protocol and three artifact hashes matched; the dataset manifest hash matched
+its research evidence; ordinary development `Scope` rejected both ID/OOD test
+partitions. No protected outcomes, model artifacts or research data were changed.
+No commit or push. See BACKEND_REPORT and BACKEND_EVIDENCE for details.

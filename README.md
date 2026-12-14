@@ -6,14 +6,17 @@ QueueLess is a predictive queue intelligence portfolio project investigating
 waiting-time forecasts, crowd levels, recommended visiting times, and operational
 analytics for businesses.
 
-**Status:** Phase 3B adds standalone ML pipelines, grouped cross-validation, bounded
-experiments and saved preprocessing/model artifacts. ID and OOD test outcomes remain
-protected until Phase 3D. No hybrid model is implemented.
-Phase 2 adds training-only scientific EDA and reproducible notebooks.
+**Status:** Phase 4D backend verification is complete. The API serves verified
+frozen models, SQLite aggregate snapshots and operator-only historical analytics.
+Operator ingestion and analytics are disabled unless a token is configured.
+Phase 3B/3C research artifacts remain frozen.
+Phase 2 added training-only scientific EDA and reproducible notebooks.
 Phase 1C provides strict CSV/Parquet datasets, versioned manifests,
 run-isolated splits, structural quality reports and privacy-preserving ingestion.
 QueueSim and all Phase 1A contracts remain available. The approved synthetic pilot and full research_v1 dataset are generated and validated.
-Saved local research models are synthetic only; no API, frontend or real-world predictive results exist.
+Saved local research models are synthetic only. The API serves current-arrival
+research predictions from verified frozen artifacts; no frontend, live feed or
+real-world predictive evidence exists.
 
 ## Research question
 
@@ -23,6 +26,55 @@ This is a hypothesis, not a demonstrated result. Future simulated performance an
 real-world predictive performance will be reported separately.
 
 ## Local development (Windows PowerShell)
+
+### Phase 4 API and database
+
+The API has health, readiness, verified frozen-model inference, locations and
+aggregate queue status. Readiness is 200 only when both models and the explicitly
+initialized SQLite database are available. Missing or incompatible integrations
+cause controlled 503 errors. No live feed or real-world prediction accuracy is
+claimed. See [API contracts and verified synthetic examples](docs/API.md).
+
+Install from the Windows/Python 3.12 hash lock and refresh the editable package:
+
+```powershell
+& .\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements/windows-py312.lock
+& .\.venv\Scripts\python.exe -m pip install -e . --no-deps --no-build-isolation
+& .\.venv\Scripts\python.exe -m queueless.storage init
+& .\.venv\Scripts\python.exe -m uvicorn queueless.api.app:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+Swagger UI is at `http://127.0.0.1:8000/docs`; liveness is
+`/api/v1/health` and readiness is `/api/v1/ready`. Environment variables:
+`QUEUELESS_API_CORS_ORIGINS` is a comma-separated list of exact HTTP(S) origins
+(empty by default), `QUEUELESS_API_MAX_BATCH_SIZE` is 1–1000 (default 100),
+and `QUEUELESS_API_LOG_LEVEL` is DEBUG, INFO, WARNING, or ERROR. Configure
+only trusted origins. Request logs contain a validated request ID, method,
+route template, status and duration; they exclude bodies and credentials.
+The Uvicorn access log is disabled in this command because it can contain raw
+request paths and query strings.
+`QUEUELESS_API_LOAD_MODELS=false` disables loading for isolated tests; the
+default loads the three fixed artifacts once during application startup.
+`QUEUELESS_API_DB_PATH` selects the SQLite file (default
+`data/operational/queueless.sqlite3`, resolved from the current directory).
+Initialization is explicit; startup does
+not create or seed the database. `QUEUELESS_API_FRESHNESS_SECONDS` defaults to
+300. Public observation writes remain disabled unless
+`QUEUELESS_API_OPERATOR_TOKEN` is set to a private value of at least 32
+characters. Keep that secret out of files and logs; use local loopback or TLS
+when authenticating. Shared-token authentication still needs per-user identity,
+audit and deployment review before use outside controlled local settings.
+
+To add fixed, fictional synthetic demo snapshots after initialization, opt in:
+
+```powershell
+& .\.venv\Scripts\python.exe -m queueless.storage seed-demo
+```
+
+The demo location is labeled `synthetic_demo`; its fixed timestamps are old and
+must never be interpreted as live queue measurements. Both commands accept
+`--database PATH` before the command if a different local file is needed.
+
 
 Use the existing Python 3.12 `.venv` from the repository root. No environment
 activation, Node.js, Docker, paid API, or GitHub Codespaces is needed for Phase 1C.
@@ -245,3 +297,34 @@ Phase 3D has now evaluated the frozen ID and OOD partitions. The
 [candidate table](docs/tables/phase3d_point.csv) and [figures](docs/figures/phase3d_point_mae.png)
 record actual synthetic test results. Standalone XGBoost remains the preselected
 candidate; OOD and real-world performance should not be conflated.
+
+## Phase 4 backend
+
+The local FastAPI backend serves verified frozen current-arrival models, SQLite
+aggregate queue snapshots and operator-only historical analytics. It does not
+forecast future queue states or claim live-data accuracy. See [API documentation](docs/API.md),
+[backend report](docs/BACKEND_REPORT.md) and [model card](docs/MODEL_CARD.md).
+
+On Windows, use the existing Python 3.12 virtual environment. The checked
+Windows wheel lock is `requirements/windows-py312.lock`; install with
+`& .\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements/windows-py312.lock`
+when setting up an equivalent Windows environment. Initialize SQLite and opt in
+to fictional synthetic examples explicitly:
+
+```powershell
+& .\.venv\Scripts\python.exe -m queueless.storage init
+& .\.venv\Scripts\python.exe -m queueless.storage seed-demo
+& .\.venv\Scripts\python.exe -m uvicorn queueless.api.app:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+The optional `.env.example` lists settings but is not loaded automatically.
+Set a fresh `QUEUELESS_API_OPERATOR_TOKEN` of at least 32 characters in the
+server environment for ingestion and historical analytics. Do not commit it.
+Without it, those endpoints return 403. `GET /api/v1/health` is liveness;
+`GET /api/v1/ready` requires both initialized database and verified models.
+Use `QUEUELESS_API_OPENAPI_ENABLED=false` to hide local Swagger/OpenAPI endpoints.
+The controlled synthetic workflow can be replayed after explicit demo seeding:
+
+```powershell
+& .\.venv\Scripts\python.exe tools/verify_backend.py --database data/operational/queueless.sqlite3
+```

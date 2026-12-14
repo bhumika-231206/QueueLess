@@ -1,0 +1,77 @@
+{
+  "phase": "4D",
+  "base_commit": "ef9da84",
+  "verification_date_local": "2026-12-15",
+  "environment": "Windows, CPython 3.12, existing .venv",
+  "full_pytest": {
+    "passed": 350,
+    "warnings": 4,
+    "duration_seconds": 128.70,
+    "warning_categories": {
+      "starlette_httpx_deprecation": 1,
+      "sklearn_logistic_C_future_warning": 3
+    }
+  },
+  "phase4d_focused_tests_passed": 8,
+  "ruff_lint": "passed",
+  "ruff_format": "170 files already formatted",
+  "pip_check": "No broken requirements found",
+  "windows_py312_lock": {
+    "distribution_count": 83,
+    "command": "pip install --dry-run --ignore-installed --no-index --find-links .dependency_wheels --find-links .venv/phase4a-wheels --require-hashes -r requirements/windows-py312.lock",
+    "result": "passed; no packages installed"
+  },
+  "git_diff_check": "passed",
+  "wheel": {
+    "filename": "queueless-0.1.0-py3-none-any.whl",
+    "sha256": "9a1e9b75472c15d16813f0c23edea02f7c0588046a28172405dba823fe0a6306",
+    "contains": [
+      "queueless/api/operational.py",
+      "queueless/services/analytics.py",
+      "queueless/storage/migrations/001_initial.sql"
+    ]
+  },
+  "research_manifest_sha256": "39410238a5e6915ffb690691d2b6e5479d6088f2619b6d74b10bab0d68d496f3",
+  "frozen_protocol_sha256": "8486aced37f4eb2ce18497f32871e29f3b8b0b8951d4493b1a1e1c5ae1547ff9",
+  "frozen_artifacts_sha256": {
+    "xgboost": "3b4d6cabbd25040a057f95e5bae417be784459e2220234ac6cffd9c3ddbc03b0",
+    "interval_point_and_bounds": "c6fedb3193b169bb4155da1ddb0d02d3bd611ec9a4137fdaa20c47ddb88dd4b9",
+    "coherent": "db3781d1c8cba3f2336e5db9eaed0b0e4a9897294507c79dd924d55c913ed010"
+  },
+  "controlled_demo": {
+    "database": "ignored .venv/phase4d_demo.sqlite3",
+    "source_type": "synthetic",
+    "location_kind": "synthetic_demo",
+    "readiness_http": 200,
+    "location_http": 200,
+    "queue_status_http": 200,
+    "prediction_http": 200,
+    "analytics_http": 200,
+    "prediction_replay_equal": true,
+    "restricted_y15_xgboost_minutes": 6.548007488250732,
+    "interval_point_minutes": 4.867127418518066,
+    "interval_bounds_minutes": [3.2188829709299727, 6.51537186610616],
+    "analytics_window_utc": ["2026-01-15T12:00:00Z", "2026-01-15T13:00:00Z"],
+    "analytics_bucket_minutes": 15,
+    "analytics_measurement_count": 2,
+    "analytics_queue_mean": 3.0,
+    "analytics_queue_median": 3.0,
+    "analytics_queue_maximum": 4,
+    "analytics_counter_utilization": 0.8333333333333333,
+    "empty_buckets": 3
+  },
+  "protected_development_scope": {
+    "id_test": "rejected",
+    "ood_test": "rejected"
+  },
+  "known_execution_issues": [
+    "Sandboxed pytest fixture setup could not access the default or workspace-local Windows temp directory; elevated retry passed.",
+    "Sandboxed pip wheel could not access the pip build tracker; elevated retry passed."
+  ],
+  "limitations": [
+    "The shared operator token has no per-user identity or individual revocation.",
+    "Request rate limiting is process-local and not suitable as the sole public-network control.",
+    "Observed snapshot statistics are not time-weighted estimates or actual wait/throughput/arrival-rate measurements.",
+    "No real-world predictive accuracy or live queue operation has been established."
+  ]
+}
