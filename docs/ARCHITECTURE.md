@@ -230,3 +230,14 @@ Forest fit uses two threads and inference uses serial tree summation for exact r
 Other CPU estimators and BLAS are limited to two threads. The CLI supervisor enforces
 a two-hour experiment budget and records checkpoint summaries. Large generated models,
 prediction arrays and experiment snapshots stay beneath ignored artifacts/ml/.
+
+## Phase 3C research components
+
+`ml.hybrid` composes a learned baseline with a residual XGBoost estimator. Inner
+whole-run baseline fits generate leakage-safe residual targets before an outer fit.
+`ml.intervals` wraps a separately trained point model with a split-calibrated
+bounded Y15 interval. `ml.survival` trains interval-specific logistic hazards and
+composes them into monotone cumulative service probabilities. Each component is
+independent of API/frontend implementations and retains the shared arrival feature
+transformer and target contracts. Results and artifacts stay under ignored
+`artifacts/ml/`; tracked PHASE3C_EVIDENCE contains measured summaries and hashes.

@@ -1,0 +1,15 @@
+{
+  "version": "phase3c-stage12-v1",
+  "target": "y15",
+  "horizon_minutes": 15,
+  "baselines": ["workload", "queue_state"],
+  "residual_family": "xgboost",
+  "phase3b_candidate": "xgb_3_0.05",
+  "outer_folds": 5,
+  "inner_folds": 4,
+  "seed": 2026121403,
+  "bootstrap_seed": 2026121502,
+  "bootstrap_replicates": 2000,
+  "control_artifact": "artifacts/ml/phase3b_v1_verified",
+  "output": "artifacts/ml/phase3c_stage12_v1"
+}

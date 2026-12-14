@@ -629,3 +629,79 @@ until Phase 3D.
   and real-world accuracy remain unmeasured. Probability horizons are not a coherent
   survival curve. No cross-platform reproducibility is claimed. Phase 3C requires
   separate approval; ID/OOD outcomes remain protected until Phase 3D.
+
+## Phase 3C Stage 3 (2026-12-14)
+
+Corrected Stage 1–2 provenance through an append-only sidecar: original protocol
+receipt hash `fbc28805f3f97f00cfad66cd3fc66849dd7aba7bc98a7389394a786138c4f74c`,
+actual base commit `d99ab3c`, and verified source hashes. Original receipt and
+models remain unchanged; no metadata repair retraining occurred.
+
+Implemented a separate 90% Y15 interval model with deterministic whole-run,
+configuration-stratified calibration. Point fit: 336 runs/42,059 scoreable rows;
+calibration: 84 runs/10,553 scoreable rows. Validation: 89.94% marginal coverage
+over 8,587 scoreable rows, mean width 2.167 minutes. Queue-length 1–2 and 3+
+coverage was only 79.04% and 80.28%; see PHASE3C_STAGE3.md for assumptions and
+all regimes. Reload equality passed. Ten focused tests passed in 2.56 seconds;
+focused Ruff lint/format and Git whitespace checks passed. The initial sandboxed
+test attempt failed due to local temp-directory permissions and was rerun with an
+authorized local temp directory. Full suite deferred as requested. No protected
+test outcomes, dependencies, commits or pushes.
+
+## Phase 3C Stage 4 (2026-12-14)
+
+Implemented three conditional service-start hazards with explicit interval risk
+sets and cumulative probabilities constrained to monotone `[0,1]` values.
+Training-only at-risk counts were 54,621, 19,527 and 12,735. On the same
+scoreable validation cohorts as Phase 3B independent logits, Brier scores were
+0.023669/0.019099/0.018484 versus 0.023669/0.019234/0.018767.
+Ordering violations fell from 3,256 to zero. Full results, equal-run scores,
+coverage, fixed calibration bins and timings are in PHASE3C_STAGE4.md and the
+ignored Stage 4 result receipt. Artifact replay matched exactly. Three focused
+tests passed in 2.58 s with three known scikit-learn `C` deprecation warnings;
+focused Ruff lint/format and Git whitespace checks passed. Initial sandbox
+test-temp access failed and was resolved by authorized focused rerun. Full suite
+remains deferred until Phase 3C completion. No ID/OOD outcome access, dataset
+change, new dependency, commit or push.
+
+## Phase 3C final verification (2026-12-14)
+
+Consolidated existing Stage 1–4 receipts into PHASE3C_REPORT.md and
+PHASE3C_EVIDENCE.json without fitting or tuning. Standalone XGBoost remains the
+development candidate; both hybrids and the separate interval/survival artifacts
+are frozen for Phase 3D. The two hybrid validation MAEs (0.4928/0.4917) did not
+beat standalone XGBoost (0.4892). Nominal 90% intervals covered 89.94% overall,
+about 80% for nonempty queues. Independent horizon violations fell from 3,256
+to zero. All are synthetic selection-influenced development findings.
+
+Read-only verification matched the frozen research_v1 manifest/CSV/Parquet/split
+hashes and original Phase 3B artifact checksums; confirmed the original Stage 1–2
+receipt SHA-256 and append-only correction with actual base commit/source hashes;
+confirmed 84 calibration runs disjoint from 336 point-fit runs; rejected ID/OOD
+partition requests; and replayed both hybrids, interval and survival predictions
+exactly from saved artifacts. No protected outcomes were opened.
+
+Complete suite: **296 passed, 3 warnings in 89.05 s**. The warnings are the known
+scikit-learn 1.10.0 logistic `C` deprecation (no convergence failures). The
+suggested minimum 303 counted overlapping focused runs as distinct tests: the
+actual prior 283 plus 13 new collected Phase 3C tests equals 296. No tests were
+removed or weakened. Ruff lint passed; Ruff format check passed; `pip check`
+reported no broken requirements; Windows/Python 3.12 cached-wheel
+`--dry-run --ignore-installed --require-hashes --no-index` succeeded; `git diff
+--check` passed with only an informational LF/CRLF warning. No new dependencies,
+dataset regeneration, model fit, commit or push during finalization.
+
+Phase 3C is complete. Phase 3D needs separate approval and a frozen plan before
+opening ID/OOD outcomes; do not select or alter candidates using test results.
+
+## Phase 3C Stages 1–2 (2026-12-14)
+
+Approved residual-only scope on prerequisite commit `d99ab3c`. Added a versioned
+protocol, nested whole-run cross-fitting, a reusable baseline-plus-residual interface,
+two trained XGBoost residual hybrids, and reloadable local artifacts. Actual OOF,
+validation, clipping and paired results are in PHASE3C_STAGE12.md and ignored
+machine-readable experiment receipts. The standalone XGBoost control had lower
+validation MAE than either hybrid. Seven focused tests passed in 2.53 seconds;
+focused Ruff lint/format and Git whitespace checks passed. All previous 283 tests
+remain in place; the full suite is explicitly deferred. No dataset regeneration,
+protected test outcome access, uncertainty model, survival model, commit or push.

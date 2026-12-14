@@ -78,3 +78,25 @@ Forest fitting still uses two threads; prediction now sums trees with one thread
 The grid, seeds, folds, target and selection rules are unchanged. The failed attempt
 is retained. Its 273.297 seconds plus diagnostic overhead are covered by reserving
 300 seconds from the verified run's two-hour budget.
+
+## Phase 3C frozen extensions
+
+Stage 1–2 uses the Phase 3B XGBoost candidate, existing arrival features and whole-run
+folds to fit workload and queue-state residual corrections. Learned baseline residual
+targets use inner whole-run cross-fitting within each outer training fold. Validation
+selects no new model: standalone XGBoost remains the development candidate; both
+hybrids are retained as frozen Phase 3D candidates. The original Stage 1–2 receipt
+has an append-only provenance correction recording the actual base commit and source
+hashes without retraining.
+
+Stage 3 uses a separate deterministic configuration-stratified 80/20 run split for
+a nominal 90% restricted-Y15 interval. Its point model excludes calibration runs;
+calibration uses only scoreable restricted targets and absolute errors. The finite
+customer-level conformal guarantee is not established under within-run dependence.
+
+Stage 4 fits three conditional logistic hazards on training-only risk sets for
+`[0,5]`, `(5,15]` and `(15,30]` minutes. An event or confirmed wait through the
+right endpoint is required; abandonment and unknown outcomes are excluded. Hazards
+compose into monotone cumulative service probabilities. Phase 3B independent
+logistic artifacts remain unchanged controls. See PHASE3C_REPORT and its evidence
+for measured validation performance, calibration, limits and artifact identities.

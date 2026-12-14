@@ -1,0 +1,13 @@
+{
+  "version": "stage12-provenance-correction-v1",
+  "original_receipt": "artifacts/ml/phase3c_stage12_v1/protocol.json",
+  "original_receipt_sha256": "fbc28805f3f97f00cfad66cd3fc66849dd7aba7bc98a7389394a786138c4f74c",
+  "original_receipt_unchanged": true,
+  "incorrect_field": "source_revision",
+  "recorded_value": "cfb7f829da64d483e0bb388dde4bbb9bad45d515",
+  "field_meaning": "inherited Phase 3B source revision, not Stage 1-2 base commit",
+  "verified_stage12_base_commit": "d99ab3c92c565f88eabeb2e1cbd1a5970c2403b8",
+  "stage12_script_sha256": "4f2729847f1cb6da054300d6c19e1a33282a0ee9f8597fbec4772eeac2d1007d",
+  "stage12_residual_module_sha256": "6459148c03dd4deaa5d9b2a8589420fbe880c25a1695fefa3a3457ed712a745d",
+  "repair_method": "append-only correction, without editing the original receipt or retraining"
+}

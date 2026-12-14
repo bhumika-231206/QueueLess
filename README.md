@@ -228,4 +228,8 @@ For an explicitly intended repeat of the frozen experiment, use a new destinatio
 are refused. Complete preprocessing, models, predictions, checkpoints and timing
 receipts stay under ignored `artifacts/ml/`. Never load untrusted joblib files;
 checksums verify integrity but do not make pickle safe. Independent probability
-horizons are not a coherent survival curve. Hybrid models require separate approval.
+horizons are not a coherent survival curve. Phase 3C adds separate hybrid, interval
+and coherent service-probability artifacts. See the [Phase 3C report](docs/PHASE3C_REPORT.md)
+and [evidence](docs/PHASE3C_EVIDENCE.json). Standalone XGBoost remains the development
+candidate; the two hybrids are retained for Phase 3D comparison. ID/OOD outcomes
+remain protected until the frozen Phase 3D evaluation.

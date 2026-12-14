@@ -238,3 +238,17 @@ ordering violations and are not a survival model. No hybrid model has been imple
 Phase 3C requires separate authorization. Preserve the frozen primary target and
 comparison rules; continue protecting ID/OOD outcomes until Phase 3D. No dataset
 regeneration or validation-driven search expansion is authorized by this completion.
+
+## Phase 3C completion and Phase 3D boundary
+
+Phase 3C Stages 1–4 are implemented and verified. The frozen candidates for Phase 3D
+are the standalone XGBoost point model and both residual hybrids. A separate Y15
+interval model and coherent service-probability model have their own artifacts.
+PHASE3C_REPORT and PHASE3C_EVIDENCE consolidate saved measured validation results,
+artifact identities, provenance correction and limitations. The full regression
+suite passed without changing dependency pins or regenerating research_v1.
+
+Phase 3D requires separate authorization and a frozen evaluation plan before opening
+ID/OOD outcomes. No test-driven model selection, threshold tuning or feature changes
+are allowed. Report ID and held-configuration OOD results separately, with common
+supported cohorts, run-level uncertainty and existing synthetic/real-world limits.

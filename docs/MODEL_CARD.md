@@ -18,3 +18,15 @@ real-world measurement missingness remains unverified. Probability horizons are 
 See ML_PROTOCOL, PHASE3B_REPORT and PHASE3B_EVIDENCE for cohorts, errors, paired intervals,
 resources, replay checks, coefficients and limitations.
 Evidence SHA-256: 4ab1cf8309d10e314a3ac62c80558c8fca5afb6ce5b887176acc9aa30945e647.
+
+## Phase 3C extension
+
+Standalone XGBoost remains the restricted-Y15 development candidate. The workload
+and queue-state residual hybrids are frozen alternatives for Phase 3D; neither
+improved standalone validation MAE. The separate nominal-90% interval model covered
+89.94% of scoreable synthetic validation arrivals but only about 80% of arrivals
+with a nonempty queue. No customer-level conformal guarantee is established.
+Three conditional-hazard models yield coherent 5/15/30-minute service probabilities;
+their small Brier improvements are descriptive. Abandonment is excluded rather than
+modeled as a competing event. No real-world or OOD performance is known. Artifacts
+are trusted-local only. See PHASE3C_REPORT and PHASE3C_EVIDENCE for frozen identities.

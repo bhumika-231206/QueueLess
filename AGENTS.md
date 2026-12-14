@@ -4,9 +4,10 @@ QueueLess — Know before you go.
 
 ## Scope and environment
 
-- Implement only the phase explicitly authorized by the user. Current approval is
-  Phase 3B: standalone ML under configs/training/phase3b_v1.json. Keep ID/OOD test
-  partitions protected until Phase 3D; do not implement hybrid models.
+- Implement only the phase explicitly authorized by the user. Phase 3C is complete;
+  standalone XGBoost is the development candidate and both residual hybrids are
+  retained for Phase 3D. Keep ID/OOD test outcomes protected until separately
+  authorized Phase 3D evaluation.
 - Work in the existing Windows workspace and preserve the existing `.venv`.
 - Run Python through `& .\.venv\Scripts\python.exe`; do not use global Python.
 - Do not install Node.js, use GitHub Codespaces or paid APIs, generate unapproved datasets, train unapproved models, implement abandonment simulation, APIs, or frontend.

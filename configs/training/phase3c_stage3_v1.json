@@ -1,0 +1,9 @@
+{
+  "version": "phase3c-stage3-v1",
+  "target": "y15",
+  "nominal_coverage": 0.9,
+  "calibration_run_fraction": 0.2,
+  "split_seed": 2026121403,
+  "point_candidate": "xgb_3_0.05",
+  "output": "artifacts/ml/phase3c_stage3_v1"
+}

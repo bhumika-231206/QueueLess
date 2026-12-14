@@ -25,7 +25,7 @@ def save_verified(
             for k in reference[0]
         )
     else:
-        equal = bool(np.array_equal(reference, actual))
+        equal = bool(np.array_equal(reference, actual, equal_nan=True))
     if not equal:
         raise AssertionError("artifact reload prediction mismatch")
     native = None
