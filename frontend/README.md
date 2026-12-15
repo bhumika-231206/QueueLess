@@ -52,7 +52,7 @@ From the repository root, in a separate PowerShell window:
 ```powershell
 & .\.venv\Scripts\python.exe -m queueless.storage --database .venv\phase5b_demo.sqlite3 init
 & .\.venv\Scripts\python.exe -m queueless.storage --database .venv\phase5b_demo.sqlite3 seed-demo
-$env:QUEUELESS_API_DB_PATH = '.\.venv\phase5b_demo.sqlite3'
+$env:QUEUELESS_API_DB_PATH = (Resolve-Path .\.venv\phase5b_demo.sqlite3).Path
 & .\.venv\Scripts\python.exe -m uvicorn queueless.api.app:app --host 127.0.0.1 --port 8001 --no-access-log
 ```
 

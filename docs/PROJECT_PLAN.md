@@ -314,3 +314,16 @@ local regression and measured container behavior are in PHASE6C_REPORT and
 PHASE6C_EVIDENCE. Public cloud deployment, trusted artifact distribution,
 per-user identity, TLS, backup/retention and real-world validation remain
 outside this phase.
+
+## Phase 6D portfolio release preparation
+
+The portfolio README, architecture diagrams, screenshot selection, license
+review and release checklist are prepared. The local release candidate has
+been checked in an isolated artifact-free snapshot and with trusted local
+model provisioning. Phase 6D verification and limits are recorded in
+[PHASE6D_REPORT.md](PHASE6D_REPORT.md). The GitHub repository release remains
+pending hosted CI verification, separate model/dataset distribution rights,
+trusted artifact distribution, historical author-identity disclosure review,
+final commit review and explicit publication approval. The owner approved six
+screenshots for repository display and MIT for source code; neither has been
+committed.

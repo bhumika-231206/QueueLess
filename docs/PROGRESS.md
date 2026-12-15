@@ -1193,3 +1193,69 @@ original Chromium workflows passed. Cold cached-image Compose readiness was
 PHASE6C_EVIDENCE for latency, memory, image sizes, screenshots and limitations.
 No commit, push, public deployment, binary upload, protected outcome analysis,
 model fitting or dataset change occurred.
+
+## Phase 6D — portfolio release preparation (2026-12-15)
+
+Starting HEAD `0382854` and worktree were clean. Prepared a recruiter-facing
+README, four Mermaid architecture diagrams, six reviewed and losslessly
+optimized screenshot copies, a direct-dependency license inventory, changelog
+and release checklist. Images remain ignored and require approval before
+staging; no project license was chosen.
+
+Fresh no-cache local Linux Docker build passed the Python 3.12 hash-lock
+installation and builder/runtime `pip check`. An isolated release-candidate
+snapshot, without ignored models or research data, passed 365 artifact-free
+backend tests (8 deselected, 5 warnings, 121.72 s), frontend `npm ci`,
+typecheck, lint, format, 41 unit tests and production build. After verified
+trusted provisioning, the snapshot passed all 373 backend tests (5 warnings,
+116.74 s). Original local Chromium passed 6 workflows; public demo Compose
+passed 5; separate operator Compose passed 2. The public profile showed
+synthetic provenance, withheld inconsistent probabilities, and returned 403
+for analytics and ingestion. Both Compose profiles were stopped with data
+volumes preserved.
+
+The frozen Phase 3D protocol, eight serving-file hashes and research dataset
+logical digest matched; protected outcomes were not opened. Ruff lint/format,
+`pip check`, frontend dependency tree, full `npm audit` (zero vulnerabilities)
+and Git whitespace checks passed. The 292-file, 16-commit tracked history scan
+found no high-confidence secret-pattern or generated sensitive filename match;
+one older nonsecret user-specific path and non-no-reply author identity need
+owner review. GitHub-hosted CI has not run. See PHASE6D_REPORT and
+PHASE6D_EVIDENCE for exact scope, results and release blockers. No commit,
+push, public deployment, license selection or binary upload occurred.
+
+## Final release preparation follow-up (2026-12-15)
+
+The owner confirmed rights to license QueueLess source and supplied the exact
+`Copyright (c) 2026 Bhumika Gupta` notice. Added the standard MIT `LICENSE`,
+Python and frontend package declarations, and documented attribution and the
+separate model/dataset rights boundary. The six approved documentation PNGs
+were visually reviewed again and had no PNG text metadata or visible private
+information. `.gitignore` now exposes only those six images; none is staged.
+All local README links and image references resolve.
+
+The ignored eight-file serving archive, each pinned file, Phase 3D protocol
+and frozen research dataset logical identity matched again. A tracked release
+receipt records archive and file sizes/hashes for a possible future GitHub
+Release asset, conditional on distribution-rights review and upload approval.
+No model or dataset bytes changed or left the workspace. Reviewed the public
+and manual trusted workflows: read-only permissions, pinned actions, main-only
+trusted execution, offline preflight and no binary upload. Git history has one
+author/committer identity across 16 commits; its personal email and an older
+nonsecret local path require an owner disclosure decision before public push.
+No history rewrite, commit, push, upload or deployment occurred.
+
+After the release metadata edits, an initial sandboxed full pytest attempt
+reported 299 passed and 74 setup errors because temporary-file creation was
+denied; the authorized rerun passed all **373** tests with five warnings in
+2023.92 s. A sandboxed Vitest attempt failed before collecting tests because
+worker spawning was denied; the authorized rerun passed all **41** tests in
+18.55 s. The first local wheel build was similarly blocked by pip temporary
+directory permissions; the authorized rerun built a wheel carrying the MIT
+metadata and LICENSE. The six local Chromium workflows passed again in 22.4 s. The seven
+container workflows passed in Phase 6D before these documentation and package
+metadata edits; no application source changed. Frontend typecheck, lint,
+format and build, backend Ruff lint/format, `pip check`, dependency tree,
+`npm audit` (zero vulnerabilities), README links, image metadata/hashes,
+release receipt equality and local MIT wheel packaging passed. The wheel was
+kept under ignored local artifacts. No frozen model or dataset bytes changed.

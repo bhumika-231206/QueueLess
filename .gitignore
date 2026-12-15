@@ -27,6 +27,13 @@ credentials.json
 /data/synthetic/
 /data/real/
 /artifacts/
+/docs/images/*
+!/docs/images/landing.png
+!/docs/images/dashboard.png
+!/docs/images/guarded-prediction.png
+!/docs/images/operator-analytics.png
+!/docs/images/research.png
+!/docs/images/mobile-dashboard.png
 /mlruns/
 /mlartifacts/
 *.db

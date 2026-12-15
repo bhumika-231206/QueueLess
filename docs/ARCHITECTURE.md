@@ -1,5 +1,10 @@
 # QueueLess architecture
 
+The [portfolio architecture diagrams](ARCHITECTURE_DIAGRAMS.md) show the
+implemented application, research pipeline, inference guard and local
+container profile. They describe the local synthetic demonstration, not a
+public production deployment.
+
 ## Phase 4A transport boundary
 
 `queueless.api.app.create_app()` builds an isolated FastAPI instance with lifespan,
