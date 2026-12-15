@@ -1,0 +1,58 @@
+{
+  "phase": "5D",
+  "base_commit": "aa028b6",
+  "verification_date_local": "2026-12-15",
+  "environment": {"node": "26.15.0", "npm": "11.21.3", "browser": "Playwright Chromium headless shell 160.0.8195.19"},
+  "tests": {
+    "frontend_vitest_passed": 39,
+    "frontend_test_files": 6,
+    "playwright_chromium_passed": 6,
+    "backend_pytest_passed": 350,
+    "backend_warnings": 4,
+    "backend_warning_categories": {"starlette_httpx_deprecation": 1, "sklearn_logistic_C_future_warning": 3}
+  },
+  "checks": {
+    "typescript_typecheck": "passed",
+    "biome_lint": "passed; 34 files checked",
+    "biome_format": "passed; 34 files checked",
+    "vite_production_build": "passed",
+    "ruff_lint": "passed",
+    "ruff_format": "passed; 172 files formatted",
+    "pip_check": "No broken requirements found",
+    "windows_py312_hash_lock": "offline hashed-wheel dry run completed; no packages installed",
+    "npm_dependency_tree": "npm ls --all --omit=optional exited 0",
+    "npm_audit_vulnerabilities": 0,
+    "git_diff_check": "passed",
+    "frozen_research_dataset_files_verified": 4,
+    "frozen_candidate_artifacts_verified": 10,
+    "frozen_phase3d_protocol_verified": true
+  },
+  "bundle_kb": {
+    "initial_js": {"raw": 437.79, "gzip": 132.88},
+    "css": {"raw": 28.38, "gzip": 6.30},
+    "research_route_js": {"raw": 17.54, "gzip": 5.67},
+    "research_charts_js": {"raw": 9.31, "gzip": 3.40},
+    "operator_route_js": {"raw": 12.37, "gzip": 4.00},
+    "analytics_view_js": {"raw": 27.30, "gzip": 8.37},
+    "shared_deferred_recharts_js": {"raw": 436.04, "gzip": 123.25}
+  },
+  "frozen_identities": {
+    "dataset_logical_digest": "7dfa8cb9631e33303ddaa34c771a9b02540038e6d8d087ed7bd90977d9232e27",
+    "phase3d_protocol_sha256": "8486aced37f4eb2ce18497f32871e29f3b8b0b8951d4493b1a1e1c5ae1547ff9"
+  },
+  "screenshots": [
+    "artifacts/frontend/screenshots/landing-desktop.png",
+    "artifacts/frontend/screenshots/landing-mobile.png",
+    "artifacts/frontend/screenshots/dashboard-mobile.png",
+    "artifacts/frontend/screenshots/location-prediction-desktop.png",
+    "artifacts/frontend/screenshots/operator-synthetic-analytics.png",
+    "artifacts/frontend/screenshots/research-desktop.png",
+    "artifacts/frontend/screenshots/research-mobile.png"
+  ],
+  "known_issues": [
+    "Chromium only; no complete assistive-technology or WCAG audit",
+    "synthetic evidence only; no live measurements or real-world model validation",
+    "shared-token operator access is not production per-user authentication",
+    "future arrival forecasting and visit recommendations are not implemented"
+  ]
+}

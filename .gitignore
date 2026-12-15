@@ -39,6 +39,11 @@ credentials.json
 
 # Future frontend outputs and operating-system files
 node_modules/
+/frontend/dist/
+/frontend/coverage/
+/frontend/.vite/
+/frontend/test-results/
+/frontend/playwright-report/
 .DS_Store
 Thumbs.db
 

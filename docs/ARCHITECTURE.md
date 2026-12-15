@@ -316,3 +316,82 @@ service never estimates actual waits, arrival rates or throughput from snapshot
 data. Source filtering follows the immutable location kind. `services.prediction`
 continues to use trusted frozen research artifacts independently of SQLite.
 There is no automatic demo seed, live telemetry or forecasting engine.
+
+## Phase 5A frontend foundation
+
+`frontend/` is a separate React 19/strict TypeScript SPA built with Vite 8 and
+Tailwind 4. React Router owns the five client routes. TanStack Query is present
+for later freshness-aware server state; Phase 5A shells make no data queries.
+`src/components/ui.tsx` provides the shared accessible primitives and
+`src/styles.css` defines brand tokens, focus treatment, a responsive layout
+and reduced-motion behavior using system fonts. `src/api/contracts.ts` mirrors
+the versioned FastAPI transport schemas with runtime Zod validation.
+`src/api/client.ts` centralizes typed errors, cancellation, timeouts and bounded
+GET-only retries. Its default `/api/v1` base uses a Vite development proxy.
+`QUEUELESS_DEV_API_TARGET` configures the server-side proxy for backend ports
+8000 or 8001; operator secrets are never injected into the client bundle.
+At the Phase 5A milestone, route shells did not claim to provide measured queue
+status, model predictions or operational analytics.
+
+## Phase 5B customer experience
+
+`frontend/src/features/customer/` owns the landing, dashboard, location and
+prediction views. `queries.ts` uses TanStack Query with five-minute location and
+30-second status cache freshness; status requests use a four-worker bound and
+support cancellation. The shared typed client and Zod runtime contracts remain
+the only API boundary. No automatic polling or synthetic fallback is used.
+
+The dashboard renders only locations returned by the API, preserves null counts,
+and keeps the snapshot source and freshness visible. Location details retain UTC
+measurement and ingestion times, source, provenance and missingness. A prediction
+uses the snapshot's recorded measurement timestamp and requires a measured queue
+count and positive operational capacity. Stale and synthetic observations are
+explicitly scenario-labeled. The prediction component is keyed to the snapshot
+identity and values, so a changed measurement discards the prior result and aborts
+an obsolete request. POST requests are user-triggered and never auto-retried.
+
+The standalone XGBoost restricted Y15 output is separate from the interval
+artifact's point and bounds. Coherent cumulative service-start probabilities use
+simple accessible CSS bars. No operational analytics, forecasting, visit-time
+recommendations or operator access are implemented in the customer feature.
+
+## Phase 5C operator dashboard
+
+The `/operator` route is lazily loaded. The analytics chart module is a second
+lazy chunk, so Recharts is absent from the initial customer bundle. The shared
+typed API client sends the server-configured operator token only in an
+`Authorization: Bearer` header. It is held in the operator component's memory;
+neither browser storage nor frontend environment variables contain it. The
+operator route cancels private requests and removes private TanStack Query
+entries on exit or unmount. Authentication errors return to the masked access
+screen. This is a shared-token boundary, not per-user production identity.
+
+`frontend/src/features/operator/` owns bounded UTC range validation, analytics
+charts, exact bucket tables and real-only ingestion. Analytics use the existing
+backend `GET /locations/{id}/analytics` contract: 31-day maximum, 1,000 bucket
+maximum, 15/30/60-minute widths, and source-isolated aggregate observations.
+Queue charts show observed bucket summaries with null gaps and no smoothing.
+Counter utilization is shown as one overall observation-weighted statistic,
+because the API does not expose per-bucket utilization. Completeness charts
+show measured and missing field counts, with text alternatives. No wait,
+throughput, arrival-rate or time-weighted values are inferred from snapshots.
+
+Ingestion uses the existing `POST /observations` contract with a client-generated
+anonymous UUID4, required provenance UUID, UTC measurement time and nullable
+counts. Only active operational locations are offered; the backend still checks
+authorization, source and integrity. Submission requires explicit confirmation,
+does not retry automatically, and cannot create synthetic demo records.
+
+## Phase 5D research presentation and browser verification
+
+`frontend/src/features/research/` contains a curated display of frozen Phase
+3A-3D and dataset evidence. Focused tests compare values with tracked evidence
+files. The research page and Recharts views are separate lazy routes. Validation
+and protected ID/OOD outcomes remain visibly separate; charts have exact text
+alternatives, explicit units, and no animation. The browser does not access raw
+research datasets or perform model fitting.
+
+Playwright Chromium tests start a disposable SQLite backend seeded only with
+the fictional demo and use a generated test-only operator token. Real ingestion
+is tested against an intercepted browser fixture and never writes to the demo
+database. Screenshots and test outputs stay under ignored `artifacts/`.

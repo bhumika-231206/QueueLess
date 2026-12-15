@@ -273,3 +273,13 @@ deployment, define collection permission, retention, TLS and operator identity,
 rate limiting across workers, database backup and PostgreSQL migration, real-world
 validation, monitoring and a future-state forecast protocol. Snapshot analytics
 must not be described as measured waiting-time or throughput analytics.
+
+## Phase 5 frontend completion
+
+Phases 5A-5D implement the React/TypeScript foundation, API-backed customer
+experience, token-gated operator analytics and aggregate ingestion, and a
+research transparency page grounded in frozen evidence. The five routes,
+Chromium workflows, dependency audit and measured bundle sizes are documented
+in FRONTEND_REPORT and FRONTEND_EVIDENCE. No deployment or production identity
+system is included. Future work requires separate approval for deployment,
+real-world validation, operator identity, and future-state forecasting.

@@ -6,7 +6,7 @@ QueueLess is a predictive queue intelligence portfolio project investigating
 waiting-time forecasts, crowd levels, recommended visiting times, and operational
 analytics for businesses.
 
-**Status:** Phase 4D backend verification is complete. The API serves verified
+**Status:** Phase 5D frontend is implemented, including customer, operator, and research transparency routes. The API serves verified
 frozen models, SQLite aggregate snapshots and operator-only historical analytics.
 Operator ingestion and analytics are disabled unless a token is configured.
 Phase 3B/3C research artifacts remain frozen.
@@ -14,9 +14,48 @@ Phase 2 added training-only scientific EDA and reproducible notebooks.
 Phase 1C provides strict CSV/Parquet datasets, versioned manifests,
 run-isolated splits, structural quality reports and privacy-preserving ingestion.
 QueueSim and all Phase 1A contracts remain available. The approved synthetic pilot and full research_v1 dataset are generated and validated.
-Saved local research models are synthetic only. The API serves current-arrival
-research predictions from verified frozen artifacts; no frontend, live feed or
-real-world predictive evidence exists.
+Saved local research models are synthetic only. The customer frontend displays API
+locations and timestamped queue snapshots, and requests current-arrival research
+predictions only after an explicit action. There is no live feed, future queue
+forecast, or real-world predictive evidence.
+
+## Customer frontend (Phase 5B)
+
+Run the backend and frontend separately. The frontend uses the relative `/api/v1`
+base and a configurable Vite development proxy. Exact Windows `npm.cmd` commands,
+including port 8001 configuration, are in [frontend/README.md](frontend/README.md).
+The dashboard never inserts demo locations; the optional fictional canteen appears
+only after the explicit `seed-demo` command below. Its fixed January 2026 snapshot
+is labeled synthetic and historical. The location page can request a model estimate
+for that recorded state, using its original timestamp. Restricted Y15, the separate
+interval point and bounds, and service-start probabilities are presented distinctly.
+Synthetic evaluation cannot establish live or real-world accuracy.
+
+## Operator workspace (Phase 5C)
+
+The `/operator` route requires the existing backend shared token. It is entered
+into a masked field, held only in page memory, and sent in authorization headers.
+Exit or navigation away clears it and cancels private requests. A server-side
+token must be configured for analytics and ingestion; without it, access fails
+closed. See [frontend setup](frontend/README.md) and [backend operator security](docs/API.md).
+Shared-token access has no per-user identity or durable audit and is not
+production authentication.
+
+Authorized operators can inspect bounded, observation-weighted aggregate
+analytics with explicit synthetic/real provenance and missing buckets. The
+real-only ingestion form requires a confirmed anonymous aggregate measurement;
+it cannot submit to fictional demo locations. No personal identifiers,
+forecasting or inferred waiting-time statistics are collected or shown.
+
+## Research transparency (Phase 5D)
+
+The `/research` route presents frozen synthetic Phase 3A-3D findings, including
+validation and protected ID/OOD results in separate charts, hybrid negative
+findings, interval undercoverage, probability ordering, and source references.
+It does not load research datasets in the browser. See
+[frontend setup](frontend/README.md) and the measured
+[frontend verification report](docs/FRONTEND_REPORT.md). Chromium browser tests
+use a disposable, explicitly seeded synthetic database and test-only secret.
 
 ## Research question
 
@@ -145,10 +184,10 @@ assumptions, and measured synthetic results are documented in the Phase 3A docs.
 
 ## Architecture and planned stack
 
-A modular Python package will contain simulation, data validation, feature
-engineering, analytical/ML/hybrid models, and evaluation. FastAPI and a future
-React/Tailwind frontend will consume these capabilities without defining them.
-SQLite is planned initially, with a deliberate PostgreSQL migration later.
+A modular Python package contains simulation, data validation, feature
+engineering, analytical/ML/hybrid models, and evaluation. FastAPI and the
+React/Tailwind frontend consume these capabilities without defining them.
+SQLite is the operational store, with a deliberate PostgreSQL migration later.
 
 Future phase-specific tools include Pandas, NumPy, SciPy, SimPy, scikit-learn,
 XGBoost, FastAPI, MLflow, Docker, and GitHub Actions. Phase 0 installs only the
@@ -328,3 +367,29 @@ The controlled synthetic workflow can be replayed after explicit demo seeding:
 ```powershell
 & .\.venv\Scripts\python.exe tools/verify_backend.py --database data/operational/queueless.sqlite3
 ```
+
+## Phase 5A frontend foundation
+
+The React/TypeScript frontend lives in [frontend](frontend/). It has the
+QueueLess design system, accessible navigation, page shells and a runtime-
+validated API client. Dashboard, location, operator and research pages are
+explicitly marked incomplete; they show no invented queue data. Node.js 26
+LTS and npm are already installed on this Windows machine. Use `npm.cmd`
+because PowerShell blocks the `npm.ps1` wrapper; do not change execution
+policy. From `frontend/`:
+
+```powershell
+npm.cmd ci --offline=false --cache ..\.venv\npm-cache
+npm.cmd run dev -- --host 127.0.0.1 --port 5173
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd test
+npm.cmd run build
+```
+
+The default browser API base is `/api/v1`. Vite proxies `/api` to a local
+backend on port 8000 by default. To use port 8001, put
+`QUEUELESS_DEV_API_TARGET=http://127.0.0.1:8001` in ignored
+`frontend/.env.local` and restart Vite. A safe [example](frontend/.env.example)
+and full [frontend setup notes](frontend/README.md) document configuration.
+No operator token belongs in frontend environment variables.

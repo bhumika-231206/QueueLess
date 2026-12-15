@@ -891,3 +891,161 @@ protocol and three artifact hashes matched; the dataset manifest hash matched
 its research evidence; ordinary development `Scope` rejected both ID/OOD test
 partitions. No protected outcomes, model artifacts or research data were changed.
 No commit or push. See BACKEND_REPORT and BACKEND_EVIDENCE for details.
+
+## Phase 5A frontend foundation (2026-12-15 IST)
+
+Started from clean commit `aa028b6`; no backend, model or research dataset files
+were changed. The installed Node.js `v26.15.0` is on the Node 26 LTS line and
+`npm.cmd` is `11.21.3`. PowerShell blocks `npm.ps1`; no execution-policy change
+or Node installation was made. npm's local configuration was offline and the
+sandbox refused registry access, so the approved dependency install and audit
+used an explicit online npm invocation with elevated network access. The final
+package lock records the resolved versions. `npm ls --all --omit=optional`
+returned exit 0; registry `npm audit --json` reported zero vulnerabilities.
+
+Created a React 19/strict TypeScript/Vite 8/Tailwind 4 foundation with React
+Router 7, TanStack Query 5, Lucide React, Zod 4 runtime API validation, Vitest,
+Testing Library and Biome. Recharts and Playwright were deferred. Added the
+QueueLess emerald/teal/slate design tokens, responsive shell, skip link,
+visible keyboard focus, reduced-motion behavior, shared loading/empty/error
+states and five visibly incomplete routes. No fake queue measurements,
+predictions or analytics are rendered. The typed client defaults to `/api/v1`,
+parses responses and controlled errors, supports cancellation/timeouts and
+retries transient GET requests at most once; POST requests are never retried.
+The Vite proxy reads server-side `QUEUELESS_DEV_API_TARGET` from the ignored
+local environment and supports backend ports 8000 and 8001.
+
+Final frontend checks: `npm.cmd run typecheck` passed; `npm.cmd run lint`
+passed (13 files); `npm.cmd test` passed **14 tests in 3 files**; production
+build passed. Output: HTML 0.58 kB (gzip 0.34), CSS 17.78 kB (gzip 4.62),
+JavaScript 293.70 kB (gzip 93.00). A live backend on port 8001 returned
+`{"status":"alive"}` directly and through the Vite proxy on port 5173.
+Backend pytest collection remained **350 tests**; the full backend suite was
+not rerun because backend code was unchanged. `frontend/node_modules`, `dist`
+and `.env.local` are ignored. No operator secret entered the bundle or source.
+
+The first frontend check found two syntax errors and a Tailwind parser setting;
+these were fixed before the passing run. The first sandboxed Vitest run could
+not spawn workers (`EPERM`); the elevated run passed without test changes.
+No commit or push. Phase 5B customer experience remains unimplemented.
+
+## Phase 5B customer experience (2026-12-15 IST)
+
+Implemented the landing page, API-backed customer dashboard and location detail
+page using the existing React shell, design tokens, typed client and Zod contracts.
+The landing page cites frozen Phase 3D synthetic XGBoost Y15 MAE values (0.5089
+minutes ID and 0.5605 minutes held-configuration OOD, on scoreable simulated
+arrivals) with their scope and limitations. It displays no invented live metrics.
+The dashboard lists only API locations, fetches statuses with at most four
+concurrent requests, and offers search, source/state filters and manual refresh.
+Null measurements, stale states, synthetic provenance and API failures remain
+explicit. Location details show both UTC timestamps and provenance.
+
+The explicit prediction action submits the exact recorded measurement timestamp
+with arrival-time queue and counter measurements. Synthetic and stale input is
+labeled as a demo or historical scenario. A changed snapshot discards its old
+prediction and aborts obsolete work. Restricted Y15 from standalone XGBoost is
+separate from the interval artifact's point and bounds; ordered service-start
+probabilities use accessible CSS bars. No forecasting, wait guarantees, operator
+dashboard, model changes, backend contract changes or new dependencies were added.
+
+Final frontend checks: `npm.cmd run typecheck` passed; `npm.cmd run lint` passed
+(23 files); `npm.cmd test` passed **22 tests in 4 files** (the original 14 plus
+8 new tests); `npm.cmd run build` passed. Output: HTML 0.58 kB (gzip 0.34), CSS
+26.18 kB (gzip 5.96), JavaScript 434.12 kB (gzip 131.41). Initial checks found
+one outdated Phase 5A assertion, two fixture typing errors and a semantic lint
+error; all were corrected before the passing run.
+
+Live local integration through the Vite proxy on port 5174 reached the existing
+seeded `.venv/phase4d_demo.sqlite3` backend on port 8001: health 200, readiness
+200 with model/database ready, one fictional `demo_canteen` location, and a
+`synthetic`/`synthetic_demo` snapshot measured `2026-01-15T12:03:00Z` with queue
+4 and three operational/busy counters. An explicit POST using that recorded time
+returned restricted Y15 6.5480 minutes, separate interval point 4.8671 and
+bounds 3.2189–6.5154 minutes, plus service-start probabilities 0.01618,
+0.01770 and 0.01770 at 5/15/30 minutes. These are synthetic demonstration
+outputs, not measured waiting times or real-world validation. Port 5173 was
+already occupied by an earlier Vite process; a second instance used Vite's
+documented `--bypass-lock` flag on 5174 for verification and was stopped. The
+existing backend process was not modified. No commit or push.
+
+## Phase 5C operator dashboard (2026-12-15 IST)
+
+Added a lazily loaded operator route, with a further lazy chart chunk for
+Recharts. Access uses the existing backend shared-token boundary: masked input,
+component-memory token, authorization-header-only transmission, canceled private
+requests and removed private query cache on exit/unmount. Unauthorized or
+disabled responses return to the access screen. No token is placed in
+`VITE_*`, URLs, browser storage, source, demo data or logs. This is not per-user
+production authentication.
+
+The operator workspace selects locations and validates UTC windows of at most
+31 days and 1,000 buckets at supported 15/30/60-minute widths. It shows the
+existing API's observation-weighted queue summaries, peak measured buckets,
+overall counter utilization where defined, measurement counts, missingness,
+provenance and source scope. Charts preserve null gaps, use straight observed
+segments, and include text alternatives and exact bucket values. The API does
+not provide per-bucket counter utilization, so the utilization chart shows only
+the overall observed mean. No wait, throughput or arrival-rate values are
+inferred from aggregate snapshots. Source mismatches are rejected.
+
+The real-only ingestion form uses the existing aggregate observation contract,
+requires an anonymous UUID4 provenance reference and explicit confirmation,
+validates nullable counts and counter consistency, and never retries POSTs.
+Synthetic demo locations are excluded. A 401/403 ingestion response ends the
+operator session. No real operational record was written during verification.
+
+Recharts **3.11.3** was the only new direct dependency. npm registry metadata
+listed React 19 and Node 26 as compatible. `npm install` added 37 transitive
+packages and updated `frontend/package-lock.json`; `npm ls --all --omit=optional`
+exited 0. The registry audit reported **zero vulnerabilities**. Final frontend
+checks: typecheck passed, Biome lint passed, **34 tests in 5 files passed**,
+production build passed, and Git whitespace check passed. Final build output:
+HTML 0.58 kB (gzip 0.34), CSS 27.52 kB (gzip 6.17), initial JavaScript
+436.80 kB (gzip 132.63), operator route chunk 12.33 kB (gzip 3.98), and lazy
+analytics/Recharts chunk 461.77 kB (gzip 129.72). The chart dependency does
+not load on customer routes.
+
+A read-only authorized analytics call to the explicitly seeded fictional
+`.venv/phase4d_demo.sqlite3` backend returned readiness `ready`, synthetic
+source, two measurements in one of four 15-minute buckets, mean queue 3,
+maximum queue 4, mean observed utilization 0.8333, and null mean for an empty
+bucket. A local verification attempt initially failed because the installed
+PowerShell lacked a static random-byte helper; an instance-based secure random
+generator succeeded on retry. The ephemeral token was not printed or stored,
+the temporary test server was stopped, and no demo or research data changed.
+No backend contract, model, dataset, commit or push was made.
+
+## Phase 5D research transparency and final frontend verification (2026-12-15 IST)
+
+Completed `/research` with frozen synthetic dataset, baseline, standalone ML,
+hybrid, ID/OOD, interval and probability evidence. Curated displayed values are
+checked against tracked evidence JSON. Charts and the research route are lazy;
+all charts have exact text alternatives and no animation. The page keeps
+validation and protected evaluation separate and explicitly reports the
+negative hybrid result, interval undercoverage and lack of real-world proof.
+
+Polished route metadata, favicon and responsive navigation. Playwright 1.66.0
+and its Chromium headless shell were added for browser verification. Six browser
+workflows passed against a disposable, explicitly seeded synthetic SQLite
+backend with a generated test-only operator token. Real ingestion used an
+intercepted controlled fixture. Seven desktop/mobile screenshots were saved in
+ignored `artifacts/frontend/screenshots/`; no credentials were captured.
+
+Final checks: frontend typecheck, Biome lint and format passed; **39 Vitest
+tests in six files passed**; **six Chromium tests passed**; Vite production
+build passed; dependency tree resolved; npm audit reported zero vulnerabilities.
+Initial JS was 437.79 kB (gzip 132.88); research route 17.54 kB (5.67),
+research charts 9.31 kB (3.40), shared deferred Recharts bar chart 436.04 kB
+(123.25). Full backend pytest passed **350 tests with four existing warnings**;
+Ruff lint and format, pip check, Git whitespace and the Windows Python 3.12
+hash-lock dry run passed. All four frozen dataset files, ten candidate artifacts
+and the Phase 3D protocol matched their recorded SHA-256 values.
+
+The first sandboxed Vitest full-suite attempt failed to spawn workers (`EPERM`);
+the elevated rerun passed. An initial read-only hash command had PowerShell
+quoting error; the corrected rerun passed. These were tooling issues, and no
+test or frozen scientific decision was weakened. No model, research dataset,
+backend contract, real observation, deployment, commit or push was made. See
+FRONTEND_REPORT.md and FRONTEND_EVIDENCE.json for browser coverage, bundle
+measurements, accessibility findings and remaining production blockers.
