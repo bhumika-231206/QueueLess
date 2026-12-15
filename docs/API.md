@@ -62,13 +62,17 @@ research-model outputs, not live observations or empirical accuracy evidence.
     "service_within_15": 0.9576970680172303,
     "service_within_30": 0.9576970683267442
   },
+  "probability_availability": {"status": "available", "reason": null},
+  "standalone_probability_consistency": {"status": "compatible", "reason": null},
+  "interval_probability_consistency": {"status": "compatible", "reason": null},
   "feature_version": "arrival_ml_v1",
   "missing_measurements": [],
   "limitations": [
     "Validated only on synthetic research data; no live or real-world accuracy claim.",
     "The restricted 15-minute wait is not an unrestricted waiting-time estimate.",
     "Nominal 90% intervals have conditional undercoverage for nonempty queues; no customer-level or OOD guarantee.",
-    "Abandonment is not modeled as a competing event."
+    "Abandonment is not modeled as a competing event.",
+    "Independently trained point and probability models can disagree; a feasibility guard withholds incompatible probabilities but does not establish accuracy."
   ],
   "source_scope": "synthetic_research"
 }
@@ -83,6 +87,15 @@ conditional undercoverage in nonempty queues, including the frozen synthetic
 OOD evaluation; no customer-level or real-world coverage guarantee follows.
 `source_scope` describes model evidence, not the provenance of a caller's
 observation; operational observation provenance is stored separately.
+
+Phase 6A consistency guard checks finite, ordered probabilities and the
+necessary Y15 feasibility bounds `lower=5*(1-F5)+10*(1-F15)` and
+`upper=5+10*(1-F5)`, with 1e-9 minute slack. If the standalone point is
+incompatible, `service_probabilities` is `null`, availability is `withheld`
+with reason `standalone_point_incompatible`, and the point estimates remain
+unchanged. Missing, invalid and nonmonotonic probability outputs also yield
+explicit withheld reasons. The separate interval-point status is assessed
+independently. A passing guard does not establish accuracy or calibration.
 
 The probabilities concern **service start**, not service completion. The
 generated example was checked for parsed JSON equality against a live call to the
@@ -262,4 +275,7 @@ The same workflow returned restricted Y15 prediction `6.548007488250732`
 minutes for a synthetic state with queue 4, three active and three busy counters.
 The separate interval-associated point was `4.867127418518066` minutes with
 bounds `[3.2188829709299727, 6.51537186610616]`. It is a model output, not
-an observed wait.
+an observed wait. Under the Phase 6A serving guard the same response has
+`service_probabilities: null` and `probability_availability` set to
+`{"status":"withheld","reason":"standalone_point_incompatible"}`;
+both point models are flagged incompatible with those raw probabilities.

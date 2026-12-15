@@ -1,0 +1,52 @@
+name: queueless-local
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: deploy/backend.Dockerfile
+    init: true
+    environment:
+      QUEUELESS_API_DB_PATH: /var/lib/queueless/queueless.sqlite3
+      QUEUELESS_API_OPENAPI_ENABLED: "false"
+      QUEUELESS_API_CORS_ORIGINS: ""
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+    volumes:
+      - operational_data:/var/lib/queueless
+      - type: bind
+        source: ./artifacts/deployment/phase6a_v1
+        target: /opt/queueless/artifacts/ml
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 20s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: deploy/frontend.Dockerfile
+    init: true
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 20s
+
+volumes:
+  operational_data:

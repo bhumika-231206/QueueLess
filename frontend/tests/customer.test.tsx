@@ -154,10 +154,47 @@ describe("location and prediction", () => {
 		expect(bars).toHaveLength(3);
 		expect(
 			bars.map((bar) => Number(bar.getAttribute("aria-valuenow"))),
-		).toEqual([10, 40, 70]);
+		).toEqual([50, 80, 90]);
 		expect(
 			screen.getByText(/No individual interval guarantee/),
 		).toBeInTheDocument();
+	});
+	it("shows withheld probabilities as unavailable without hiding separate point models", async () => {
+		const user = userEvent.setup();
+		vi.spyOn(api, "getLocation").mockResolvedValue(demoLocation);
+		vi.spyOn(api, "getQueueStatus").mockResolvedValue(demoStatus);
+		vi.spyOn(api, "predictCurrent").mockResolvedValue({
+			...predictionFixture,
+			service_probabilities: null,
+			probability_availability: {
+				status: "withheld",
+				reason: "standalone_point_incompatible",
+			},
+			standalone_probability_consistency: {
+				status: "incompatible",
+				reason: "point_probability_disagreement",
+			},
+			interval_probability_consistency: {
+				status: "incompatible",
+				reason: "point_probability_disagreement",
+			},
+		});
+		route("/locations/demo_canteen");
+		await user.click(
+			await screen.findByRole("button", {
+				name: /Estimate for measured state/,
+			}),
+		);
+		expect(
+			await screen.findByText(
+				/Unavailable: the independently trained service probability model/,
+			),
+		).toBeInTheDocument();
+		expect(screen.queryAllByRole("progressbar")).toHaveLength(0);
+		expect(
+			screen.getByText(/The separate interval point also disagrees/),
+		).toBeInTheDocument();
+		expect(screen.getByText(/6\.5/)).toBeInTheDocument();
 	});
 
 	it("drops a displayed prediction when its source snapshot changes", async () => {

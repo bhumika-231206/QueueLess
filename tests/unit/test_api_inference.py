@@ -156,7 +156,8 @@ def test_api_matches_direct_frozen_predictions_and_interval_association(frozen_m
         assert direct.interval_point_minutes == artifact_interval_point
         assert direct.lower_minutes == artifact_bounds[0]
         assert direct.upper_minutes == artifact_bounds[1]
-        assert direct.probability_5 == artifact_probabilities[0]
+        assert direct.probabilities is not None
+        assert direct.probabilities[0] == artifact_probabilities[0]
         assert (
             row["interval"]["point_restricted_wait_minutes_15"]
             == direct.interval_point_minutes
@@ -178,14 +179,14 @@ def test_api_matches_direct_frozen_predictions_and_interval_association(frozen_m
             <= 15
         )
         probabilities = row["service_probabilities"]
-        assert probabilities["service_within_5"] == direct.probability_5
-        assert probabilities["service_within_15"] == direct.probability_15
-        assert probabilities["service_within_30"] == direct.probability_30
+        assert probabilities["service_within_5"] == direct.probabilities[0]
+        assert probabilities["service_within_15"] == direct.probabilities[1]
+        assert probabilities["service_within_30"] == direct.probabilities[2]
         assert (
             0
-            <= direct.probability_5
-            <= direct.probability_15
-            <= direct.probability_30
+            <= direct.probabilities[0]
+            <= direct.probabilities[1]
+            <= direct.probabilities[2]
             <= 1
         )
         assert row["source_scope"] == "synthetic_research"
@@ -215,10 +216,18 @@ def test_batch_order_missingness_bounds_and_validation(frozen_models):
             ] == pytest.approx(
                 single["standalone_xgboost"]["restricted_wait_minutes_15"], abs=1e-12
             )
-            for key in ("service_within_5", "service_within_15", "service_within_30"):
-                assert row["service_probabilities"][key] == pytest.approx(
-                    single["service_probabilities"][key], abs=1e-12
-                )
+            assert row["probability_availability"] == single["probability_availability"]
+            if row["service_probabilities"] is not None:
+                for key in (
+                    "service_within_5",
+                    "service_within_15",
+                    "service_within_30",
+                ):
+                    assert row["service_probabilities"][key] == pytest.approx(
+                        single["service_probabilities"][key], abs=1e-12
+                    )
+            else:
+                assert single["service_probabilities"] is None
             assert 0 <= row["standalone_xgboost"]["restricted_wait_minutes_15"] <= 15
         assert rows[1]["missing_measurements"] == [
             "queue_length_at_arrival",

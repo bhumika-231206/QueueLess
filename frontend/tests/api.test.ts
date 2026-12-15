@@ -170,4 +170,61 @@ describe("versioned response contracts", () => {
 			}).success,
 		).toBe(false);
 	});
+	it("requires explicit unavailable probability values and rejects inconsistent available values", () => {
+		const valid = {
+			prediction_available: true,
+			target: "restricted_wait_minutes_15",
+			unrestricted_wait_minutes: null,
+			standalone_xgboost: {
+				model_id: "xgb",
+				artifact_sha256: "a".repeat(64),
+				restricted_wait_minutes_15: 6.5,
+			},
+			interval: {
+				point_model_id: "interval",
+				artifact_sha256: "b".repeat(64),
+				point_restricted_wait_minutes_15: 4.8,
+				lower_minutes: 3.2,
+				upper_minutes: 6.4,
+				nominal_coverage: 0.9,
+			},
+			service_probabilities: null,
+			probability_availability: {
+				status: "withheld",
+				reason: "standalone_point_incompatible",
+			},
+			standalone_probability_consistency: {
+				status: "incompatible",
+				reason: "point_probability_disagreement",
+			},
+			interval_probability_consistency: {
+				status: "incompatible",
+				reason: "point_probability_disagreement",
+			},
+			feature_version: "arrival_ml_v1",
+			missing_measurements: [],
+			limitations: [],
+			source_scope: "synthetic_research",
+		};
+		expect(predictionSchema.safeParse(valid).success).toBe(true);
+		expect(
+			predictionSchema.safeParse({
+				...valid,
+				probability_availability: { status: "available", reason: null },
+			}).success,
+		).toBe(false);
+		expect(
+			predictionSchema.safeParse({
+				...valid,
+				service_probabilities: {
+					model_id: "survival",
+					artifact_sha256: "c".repeat(64),
+					service_within_5: 0.01,
+					service_within_15: 0.02,
+					service_within_30: 0.03,
+				},
+				probability_availability: { status: "available", reason: null },
+			}).success,
+		).toBe(false);
+	});
 });

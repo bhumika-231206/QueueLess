@@ -35,7 +35,13 @@ test("landing, discovery, demo detail and explicit synthetic prediction", async 
 	await expect(
 		page.getByText(/bounds do not apply to standalone XGBoost/),
 	).toBeVisible();
-	await expect(page.getByRole("progressbar")).toHaveCount(3);
+	await expect(page.getByRole("progressbar")).toHaveCount(0);
+	await expect(
+		page.getByRole("status").filter({
+			hasText:
+				/Unavailable: the independently trained service probability model/,
+		}),
+	).toBeVisible();
 	await page.screenshot({
 		path: path.join(screenshots, "location-prediction-desktop.png"),
 		fullPage: true,

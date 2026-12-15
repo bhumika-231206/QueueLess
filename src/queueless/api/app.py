@@ -18,6 +18,7 @@ from queueless.api.contracts import (
     ApiError,
     BatchPredictionRequest,
     BatchPredictionResponse,
+    ConsistencyStatus,
     HealthResponse,
     IntervalEstimate,
     ModelIdentity,
@@ -25,6 +26,7 @@ from queueless.api.contracts import (
     PointEstimate,
     PredictionRequest,
     PredictionResponse,
+    ProbabilityAvailability,
     ReadinessResponse,
     ServiceProbabilities,
 )
@@ -54,6 +56,7 @@ LIMITATIONS = [
     "The restricted 15-minute wait is not an unrestricted waiting-time estimate.",
     "Nominal 90% intervals have conditional undercoverage for nonempty queues; no customer-level or OOD guarantee.",
     "Abandonment is not modeled as a competing event.",
+    "Independently trained point and probability models can disagree; a feasibility guard withholds incompatible probabilities but does not establish accuracy.",
 ]
 
 
@@ -96,9 +99,22 @@ def _response(
         service_probabilities=ServiceProbabilities(
             model_id=SURVIVAL_ID,
             artifact_sha256=hashes["coherent"],
-            service_within_5=result.probability_5,
-            service_within_15=result.probability_15,
-            service_within_30=result.probability_30,
+            service_within_5=result.probabilities[0],
+            service_within_15=result.probabilities[1],
+            service_within_30=result.probabilities[2],
+        )
+        if result.probabilities is not None
+        else None,
+        probability_availability=ProbabilityAvailability(
+            status=result.probability_status, reason=result.probability_reason
+        ),
+        standalone_probability_consistency=ConsistencyStatus(
+            status=result.standalone_consistency.status,
+            reason=result.standalone_consistency.reason,
+        ),
+        interval_probability_consistency=ConsistencyStatus(
+            status=result.interval_consistency.status,
+            reason=result.interval_consistency.reason,
         ),
         feature_version=service.feature_version,
         missing_measurements=list(result.missing_measurements),

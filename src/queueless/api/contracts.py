@@ -72,7 +72,10 @@ class PredictionResponse(StrictModel):
     unrestricted_wait_minutes: None = None
     standalone_xgboost: "PointEstimate"
     interval: "IntervalEstimate"
-    service_probabilities: "ServiceProbabilities"
+    service_probabilities: "ServiceProbabilities | None"
+    probability_availability: "ProbabilityAvailability"
+    standalone_probability_consistency: "ConsistencyStatus"
+    interval_probability_consistency: "ConsistencyStatus"
     feature_version: str
     missing_measurements: list[str]
     limitations: list[str]
@@ -122,6 +125,24 @@ class ServiceProbabilities(StrictModel):
     service_within_5: float = Field(ge=0, le=1)
     service_within_15: float = Field(ge=0, le=1)
     service_within_30: float = Field(ge=0, le=1)
+
+
+class ProbabilityAvailability(StrictModel):
+    status: Literal["available", "withheld"]
+    reason: (
+        Literal[
+            "probability_output_unavailable",
+            "invalid_probability_output",
+            "nonmonotonic_probability_output",
+            "standalone_point_incompatible",
+        ]
+        | None
+    )
+
+
+class ConsistencyStatus(StrictModel):
+    status: Literal["compatible", "incompatible", "unavailable"]
+    reason: str | None
 
 
 class LocationResponse(StrictModel):

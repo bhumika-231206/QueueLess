@@ -10,7 +10,7 @@ QueueLess — Know before you go.
   tuning, recalibration or candidate replacement.
 - Work in the existing Windows workspace and preserve the existing `.venv`.
 - Run Python through `& .\.venv\Scripts\python.exe`; do not use global Python.
-- Do not use GitHub Codespaces or paid APIs, generate unapproved datasets, train unapproved models, or implement abandonment simulation. Phase 5D completes the frontend using the installed Node.js; do not seed demo data at normal startup. Keep research data and artifacts frozen.
+- Do not use GitHub Codespaces or paid APIs, generate unapproved datasets, train unapproved models, or implement abandonment simulation. Phase 6A authorizes local containers, trusted artifact staging and the approved consistency guard; do not seed demo data at normal startup. Keep research data and artifacts frozen. The Prompt #033B serving guard withholds probabilities that conflict with standalone Y15; production security and trusted artifact distribution still block public release.
 - Small in-memory simulation runs and replication-summary evidence are authorized
   for demonstration and scientific validation, not bulk research data collection.
 - Do not commit or push without user authorization. Never commit credentials,
@@ -33,6 +33,12 @@ QueueLess — Know before you go.
   separately. Use canonical serialization and SHA-256, never persistent hash().
 
 ## Scientific integrity and privacy
+
+- The Phase 6A serving guard applies necessary Y15/probability feasibility
+  bounds with 1e-9 minute tolerance. Withhold service probabilities when they
+  conflict with the standalone point or are invalid; preserve raw frozen
+  predictions only in trusted offline diagnostics. Assess interval-point
+  consistency independently. A passing guard is not accuracy or calibration.
 
 - Never fabricate data, experiment results, benchmark improvements, or test passes.
 - Clearly distinguish synthetic performance from real-world predictive performance.

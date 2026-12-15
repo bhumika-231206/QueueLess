@@ -1,0 +1,43 @@
+{
+  "demo": {
+    "api_direct_parity": true,
+    "arrival_feature_transform_parity": true,
+    "conditional_hazards": [
+      0.016176782152892134,
+      0.0015517199650260884,
+      2.656263570370185e-09
+    ],
+    "interval_associated_point_minutes": 4.867127418518066,
+    "positive_class_and_hazard_reconstruction": true,
+    "probability_implied_y15_lower_minutes": 14.742082086414722,
+    "service_probabilities": [
+      0.01617678215289209,
+      0.017703400282081727,
+      0.01770340289132033
+    ],
+    "standalone_y15_minutes": 6.548007488250732,
+    "timestamp_utc": "2026-01-15T12:03:00+00:00",
+    "validation_same_counter_queue_state": 103,
+    "validation_same_state_within_15_minute_of_day": 0
+  },
+  "excluded_zero_capacity": 0,
+  "guarded_probability_available": 6166,
+  "guarded_probability_withheld": 2946,
+  "interval_associated_point": {
+    "above_probability_implied_upper_bound": 270,
+    "any_violation": 2905,
+    "below_probability_implied_lower_bound": 2635,
+    "maximum_violation_minutes": 0.19808846521689105
+  },
+  "joint_violation": 2315,
+  "partition": "validation_only",
+  "protocol": "phase6a-cross-model-diagnostic-v1",
+  "serving_supported_arrivals": 9112,
+  "standalone_xgboost": {
+    "above_probability_implied_upper_bound": 272,
+    "any_violation": 2946,
+    "below_probability_implied_lower_bound": 2674,
+    "maximum_violation_minutes": 0.1529154493053575
+  },
+  "validation_arrivals": 9112
+}

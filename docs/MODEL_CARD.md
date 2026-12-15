@@ -1,5 +1,13 @@
 # QueueLess Phase 3B model card
 
+> Phase 6A serving update: independently trained service probabilities can
+> disagree with the restricted Y15 point. On 9,112 synthetic development
+> validation inputs, 2,946 standalone point/probability pairs violated
+> necessary feasibility bounds. The API now withholds probabilities in those
+> states while retaining the unchanged standalone and separate interval
+> models. The interval belongs only to its own point model. A guard pass is
+> not a calibration or accuracy guarantee. See CROSS_MODEL_CONSISTENCY.md.
+
 Selected development candidate: **xgboost**.
 Best preferred standalone ML candidate: **xgboost**.
 Task: expected restricted current-arrival wait Y15 in minutes, bounded to [0,15].

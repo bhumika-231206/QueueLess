@@ -283,3 +283,18 @@ Chromium workflows, dependency audit and measured bundle sizes are documented
 in FRONTEND_REPORT and FRONTEND_EVIDENCE. No deployment or production identity
 system is included. Future work requires separate approval for deployment,
 real-world validation, operator identity, and future-state forecasting.
+
+## Phase 6A local containerization
+
+The approved local-only implementation adds digest-pinned non-root Python and
+React/Nginx images, same-origin routing, an explicit SQLite volume, Linux
+x86-64/Python 3.12 hash locking and trusted eight-file model staging. Local
+Compose build, readiness, synthetic provenance, inference replay, operator
+fail-closed responses, restart persistence and sampled resources were verified.
+The full measurements and failed-attempt history are in PHASE6A_REPORT and
+PHASE6A_EVIDENCE. The approved consistency guard now withholds incompatible
+service probabilities, retains unchanged frozen point models, and reports
+separate interval-point consistency. Validation-only findings are in
+CROSS_MODEL_CONSISTENCY and CROSS_MODEL_GUARD_EVIDENCE. Stage 6B CI, a trusted
+clean-checkout artifact distribution channel, and external deployment remain
+future work requiring separate authorization.

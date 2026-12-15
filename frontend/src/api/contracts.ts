@@ -86,18 +86,76 @@ const probabilities = z
 			value.service_within_15 <= value.service_within_30,
 		"Service probabilities must be ordered",
 	);
-export const predictionSchema = z.strictObject({
-	prediction_available: z.literal(true),
-	target: z.literal("restricted_wait_minutes_15"),
-	unrestricted_wait_minutes: z.null(),
-	standalone_xgboost: pointEstimate,
-	interval: intervalEstimate,
-	service_probabilities: probabilities,
-	feature_version: z.string(),
-	missing_measurements: z.array(z.string()),
-	limitations: z.array(z.string()),
-	source_scope: z.literal("synthetic_research"),
-});
+export const predictionSchema = z
+	.strictObject({
+		prediction_available: z.literal(true),
+		target: z.literal("restricted_wait_minutes_15"),
+		unrestricted_wait_minutes: z.null(),
+		standalone_xgboost: pointEstimate,
+		interval: intervalEstimate,
+		service_probabilities: probabilities.nullable(),
+		probability_availability: z.strictObject({
+			status: z.enum(["available", "withheld"]),
+			reason: z
+				.enum([
+					"probability_output_unavailable",
+					"invalid_probability_output",
+					"nonmonotonic_probability_output",
+					"standalone_point_incompatible",
+				])
+				.nullable(),
+		}),
+		standalone_probability_consistency: z.strictObject({
+			status: z.enum(["compatible", "incompatible", "unavailable"]),
+			reason: z.string().nullable(),
+		}),
+		interval_probability_consistency: z.strictObject({
+			status: z.enum(["compatible", "incompatible", "unavailable"]),
+			reason: z.string().nullable(),
+		}),
+		feature_version: z.string(),
+		missing_measurements: z.array(z.string()),
+		limitations: z.array(z.string()),
+		source_scope: z.literal("synthetic_research"),
+	})
+	.superRefine((value, context) => {
+		if (
+			(value.probability_availability.status === "available") !==
+			(value.service_probabilities !== null)
+		) {
+			context.addIssue({
+				code: "custom",
+				message: "Probability availability and values disagree",
+				path: ["service_probabilities"],
+			});
+		}
+		if (
+			(value.probability_availability.status === "available") !==
+			(value.probability_availability.reason === null)
+		) {
+			context.addIssue({
+				code: "custom",
+				message: "Probability availability reason is inconsistent",
+				path: ["probability_availability"],
+			});
+		}
+		if (value.service_probabilities) {
+			const f5 = value.service_probabilities.service_within_5;
+			const f15 = value.service_probabilities.service_within_15;
+			const point = value.standalone_xgboost.restricted_wait_minutes_15;
+			if (
+				point < 5 * (1 - f5) + 10 * (1 - f15) - 1e-9 ||
+				point > 5 + 10 * (1 - f5) + 1e-9 ||
+				value.standalone_probability_consistency.status !== "compatible"
+			) {
+				context.addIssue({
+					code: "custom",
+					message: "Available probabilities disagree with the standalone point",
+					path: ["service_probabilities"],
+				});
+			}
+		}
+	});
 export const batchPredictionSchema = z.strictObject({
 	items: z.array(predictionSchema),
 });

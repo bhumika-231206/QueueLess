@@ -1,0 +1,14 @@
+{
+  "version": "serving-artifacts-v1",
+  "phase3d_protocol_sha256": "8486aced37f4eb2ce18497f32871e29f3b8b0b8951d4493b1a1e1c5ae1547ff9",
+  "files_sha256": {
+    "phase3b_v1_verified/models/xgboost.joblib": "3b4d6cabbd25040a057f95e5bae417be784459e2220234ac6cffd9c3ddbc03b0",
+    "phase3b_v1_verified/models/xgboost.json": "bfbe4d2c46202e3b198bb9d7ef24abdab6cc0503aaae33bac78e5a57dc87b4bb",
+    "phase3c_stage3_v1/interval.joblib": "c6fedb3193b169bb4155da1ddb0d02d3bd611ec9a4137fdaa20c47ddb88dd4b9",
+    "phase3c_stage3_v1/protocol.json": "7e433ee4d34e4b09517e43f9e7567922d2d8314b1ab6a092a3b08a661df57858",
+    "phase3c_stage3_v1/results.json": "f24d5b05c4fd8eb79505a9932333d3a5a0e81cffe3b5dde40ada48d7fdd43839",
+    "phase3c_stage4_v1/survival.joblib": "db3781d1c8cba3f2336e5db9eaed0b0e4a9897294507c79dd924d55c913ed010",
+    "phase3c_stage4_v1/protocol.json": "25ce1eb96caa1ecff42d438002abc67d73475cf216946a7899afcb9053eef209",
+    "phase3c_stage4_v1/results.json": "5bd655b440672ea5192a17262253e3b2ddae65b652728a8289aad68a95566595"
+  }
+}

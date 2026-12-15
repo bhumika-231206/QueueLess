@@ -395,3 +395,26 @@ Playwright Chromium tests start a disposable SQLite backend seeded only with
 the fictional demo and use a generated test-only operator token. Real ingestion
 is tested against an intercepted browser fixture and never writes to the demo
 database. Screenshots and test outputs stay under ignored `artifacts/`.
+
+## Phase 6A local container boundary
+
+The multi-stage backend image installs a Linux x86-64/Python 3.12 hash-locked
+serving environment and copies source to `/opt/queueless/src/queueless`, the
+layout expected by the existing trusted loader. The eight-file model bundle is
+staged from verified local frozen artifacts and mounted read-only, never copied
+into the image. An explicit SQLite volume holds only operational/demo data.
+The container is non-root with a read-only root filesystem; backend readiness
+requires both verified models and initialized storage.
+
+The multi-stage frontend image uses the exact npm lock, serves static files as
+non-root Nginx, and proxies `/api/v1/` to the internal backend. Compose publishes
+only the frontend on loopback. No operator token is configured in this local
+profile, so protected writes and analytics fail closed. Schema creation and
+fictional seeding are separate, explicit commands. Source code and research
+datasets remain outside the runtime model bundle. See DEPLOYMENT.md for paths.
+
+Cross-model monotonic horizon probabilities do not constrain separately fitted
+Y15 point models. A pure service-layer feasibility check assesses both points
+against necessary bounds; the API withholds probabilities when the standalone
+point conflicts and reports each point's status. Frozen inference artifacts
+and Phase 3D scientific evidence remain separate from this serving policy.

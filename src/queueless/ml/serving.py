@@ -113,7 +113,7 @@ class FrozenModels:
 
     def predict(
         self, frame: pd.DataFrame
-    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray | None]:
         raw = frame.loc[:, RAW]
         point = bounded(self.point.predict(raw), 15)[0]
         interval_point = bounded(self.interval.point_model.predict(raw), 15)[0]
@@ -123,22 +123,28 @@ class FrozenModels:
                 np.minimum(15, interval_point + self.interval.radius),
             )
         )
-        probabilities = np.asarray(self.survival.predict(raw), dtype=float)
+        try:
+            probability_output = self.survival.predict(raw)
+            probabilities = (
+                None
+                if probability_output is None
+                else np.asarray(probability_output, dtype=float)
+            )
+        except (ValueError, TypeError, ArithmeticError):
+            probabilities = None
         n = len(frame)
         if (
             point.shape != (n,)
             or interval_point.shape != (n,)
             or bounds.shape != (n, 2)
-            or probabilities.shape != (n, 3)
             or not np.isfinite(bounds).all()
-            or not np.isfinite(probabilities).all()
             or ((bounds < 0) | (bounds > 15)).any()
             or (bounds[:, 0] > interval_point).any()
             or (interval_point > bounds[:, 1]).any()
-            or ((probabilities < 0) | (probabilities > 1)).any()
-            or (np.diff(probabilities, axis=1) < -1e-12).any()
         ):
             raise ValueError("invalid frozen model output")
+        if probabilities is not None and probabilities.shape != (n, 3):
+            probabilities = None
         return point, interval_point, bounds, probabilities
 
 

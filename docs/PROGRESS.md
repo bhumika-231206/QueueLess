@@ -1049,3 +1049,79 @@ test or frozen scientific decision was weakened. No model, research dataset,
 backend contract, real observation, deployment, commit or push was made. See
 FRONTEND_REPORT.md and FRONTEND_EVIDENCE.json for browser coverage, bundle
 measurements, accessibility findings and remaining production blockers.
+
+## Phase 6A local containerization and Prompt #033B audit (2026-12-15 IST)
+
+Base commit `3c74ab2` was clean before work. Docker Engine 29.10.1 and Compose
+5.8.1 ran Linux x86-64 containers with 16 logical CPUs and 7.461 GiB daemon
+memory. Docker images were digest-pinned; no Docker resource settings changed.
+
+Added a 27-wheel Linux/Python 3.12 serving hash lock, validated by a fresh
+Linux container install with `--require-hashes` and passing `pip check`.
+CPU-only XGBoost 3.4.1 avoided its GPU communication dependency. The non-root
+backend and frontend multi-stage images built successfully. Eight frozen
+serving files were staged under ignored `artifacts/deployment/phase6a_v1/`
+and verified against a tracked SHA-256 manifest. A backend image without the
+artifact mount rejected loading before deserialization. Container replay of
+the controlled synthetic prediction exactly matched Windows output.
+
+SQLite schema initialization and fictional seeding were explicit commands.
+The first init attempt used the CLI's default relative path and failed on the
+read-only root filesystem; passing the mounted volume path succeeded. The
+Compose stack became healthy. Loopback `/`, `/research` and readiness returned
+HTTP 200; protected analytics and ingestion without a token returned HTTP 403.
+The backend had no published host port. The synthetic observation and readiness
+survived a backend restart. Thirty serial synthetic requests replayed within
+1e-9 of the expected point in 1.69 s including PowerShell client overhead.
+Sampled backend memory ranged from about 131.5 MiB idle to 148 MiB during
+the run; frontend ranged from about 4.4 to 5.156 MiB. Samples are not peaks.
+The local stack was stopped with `docker compose down`; its named volume remains.
+
+Prompt #033B's controlled demo was reproduced. Direct artifacts, API response,
+positive-class selection, hazard reconstruction, arrival feature transforms
+and frontend percent formatting agreed. The independent survival probabilities
+imply restricted Y15 at least 14.742082 min while standalone XGBoost returns
+6.548007 min. Among 9,112 permitted validation arrivals, 2,946 standalone
+predictions lay outside probability-implied feasible bounds. This is a genuine
+cross-model disagreement and a **public-release blocker**; no model was changed
+or protected ID/OOD outcome accessed. See CROSS_MODEL_CONSISTENCY.md.
+
+Focused artifact and inference tests: **14 passed, one existing Starlette/httpx
+deprecation warning**; the existing smoke test passed separately. Ruff lint
+and format passed (180 Python files), `pip
+check` passed, Compose config passed and Git whitespace check passed. The first
+sandboxed pytest attempt could not access its temporary directory; the
+authorized rerun passed. Initial PowerShell static-route checks failed due to
+this host's `Invoke-WebRequest` behavior, then `curl.exe` confirmed the routes.
+An exact floating-point comparison in a load script was replaced with a
+1e-9 replay tolerance; the corrected 30-request run passed. No full regression
+suite was rerun in this stage. No real data, dataset regeneration, model
+training, external deployment, commit or push occurred. Stage 6B CI and a
+trusted clean-checkout artifact distribution channel remain unimplemented.
+
+### Phase 6A follow-up: approved cross-model consistency guard (2026-12-15 IST)
+
+Implemented a pure necessary feasibility test with 1e-9 minute slack after
+probability bound and monotonicity checks. The serving layer leaves both frozen
+point estimates intact, withholds incompatible standalone-associated
+probabilities, and reports the interval-point status independently. The
+frontend renders unavailable, not zero. A validation-only audit found 2,946
+standalone violations, 2,905 interval-point violations and 2,315 joint
+violations in 9,112 inputs; 6,166 guarded probability outputs remain available.
+See CROSS_MODEL_CONSISTENCY and CROSS_MODEL_GUARD_EVIDENCE. No protected ID/OOD
+outcomes were opened; the original Phase 3D evidence was not changed.
+
+Commands/results: `.venv/Scripts/python.exe -m pytest -q` passed **361 tests**
+with four existing dependency warnings; `npm.cmd test` passed **41 tests**;
+`npm.cmd run test:e2e` passed **six Chromium workflows**. Frontend typecheck,
+Biome lint and production build passed. Focused guard/API tests passed 21.
+`docker compose build` and `docker compose up -d` succeeded; local readiness
+was HTTP 200 and synthetic demo probabilities were withheld with explicit
+reason. `tools/check_container_guard_parity.py` reported exact Windows/Linux
+parity for one withheld and one available input. Docker samples were 146.3–
+151.7 MiB backend and 4.949–5.977 MiB frontend, not peaks. `docker compose
+down` stopped the local stack and preserved its named volume. Trusted model
+bundle/protocol and frozen dataset hashes verified. No dependency, model,
+research data, CI/CD, commit, push or public deployment change occurred.
+Remaining: trusted clean-checkout artifact distribution, production security
+controls and real-world validation.

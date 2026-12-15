@@ -251,23 +251,45 @@ function PredictionForSnapshot({
 							Cumulative model probabilities for this scenario, not guaranteed
 							service times.
 						</p>
-						<div className="mt-5 grid gap-5 sm:grid-cols-3">
-							<ProbabilityBar
-								label="Within 5 minutes"
-								value={prediction.service_probabilities.service_within_5}
-							/>
-							<ProbabilityBar
-								label="Within 15 minutes"
-								value={prediction.service_probabilities.service_within_15}
-							/>
-							<ProbabilityBar
-								label="Within 30 minutes"
-								value={prediction.service_probabilities.service_within_30}
-							/>
-						</div>
-						<p className="mt-5 break-all text-xs text-slate-500">
-							Model: {prediction.service_probabilities.model_id}
-						</p>
+						{prediction.service_probabilities ? (
+							<div className="mt-5 grid gap-5 sm:grid-cols-3">
+								<ProbabilityBar
+									label="Within 5 minutes"
+									value={prediction.service_probabilities.service_within_5}
+								/>
+								<ProbabilityBar
+									label="Within 15 minutes"
+									value={prediction.service_probabilities.service_within_15}
+								/>
+								<ProbabilityBar
+									label="Within 30 minutes"
+									value={prediction.service_probabilities.service_within_30}
+								/>
+							</div>
+						) : (
+							<p
+								role="status"
+								className="mt-5 rounded-xl bg-amber-50 p-4 text-sm text-amber-950"
+							>
+								Unavailable: the independently trained service probability model
+								disagrees with the standalone wait estimate, or its output is
+								invalid. The wait estimate and separate interval are still shown
+								as distinct research results. Withholding probabilities does not
+								establish accuracy for predictions that remain available.
+							</p>
+						)}
+						{prediction.interval_probability_consistency.status ===
+							"incompatible" && (
+							<p className="mt-3 text-sm text-amber-900">
+								The separate interval point also disagrees with the probability
+								model. Its bounds belong only to that interval point.
+							</p>
+						)}
+						{prediction.service_probabilities && (
+							<p className="mt-5 break-all text-xs text-slate-500">
+								Model: {prediction.service_probabilities.model_id}
+							</p>
+						)}
 					</div>
 					<div className="rounded-xl bg-amber-50 p-5 text-sm text-amber-950">
 						<div className="flex items-center gap-2 font-bold">

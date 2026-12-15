@@ -57,6 +57,23 @@ It does not load research datasets in the browser. See
 [frontend verification report](docs/FRONTEND_REPORT.md). Chromium browser tests
 use a disposable, explicitly seeded synthetic database and test-only secret.
 
+## Local container profile (Phase 6A)
+
+Digest-pinned Linux images provide a same-origin React frontend and internal
+FastAPI backend for **local synthetic demonstration**. Trusted frozen serving
+artifacts are staged and SHA-256 verified outside Git; SQLite persists in a
+named volume. The backend has no published host port, and operator analytics
+and ingestion remain disabled without a server token. Exact commands and
+fresh-checkout artifact prerequisites are in [DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+The [Prompt #033B audit](docs/CROSS_MODEL_CONSISTENCY.md) found a genuine
+disagreement between independently trained restricted-wait points and
+service-start probabilities, including the fictional demo state. Container
+verification does not resolve it. An approved serving guard now withholds
+incompatible service probabilities and keeps the frozen point models distinct.
+See [the measured consistency audit](docs/CROSS_MODEL_CONSISTENCY.md) and
+[Phase 6A report](docs/PHASE6A_REPORT.md); no public deployment was made.
+
 ## Research question
 
 Can a hybrid model combining queueing theory and machine learning outperform

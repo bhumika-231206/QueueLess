@@ -222,6 +222,17 @@ export function ResearchPage() {
 						<p className="mt-3 text-xs text-slate-500">
 							Source: docs/PHASE3C_REPORT.md; validation only.
 						</p>
+						<p className="mt-4 text-sm leading-7 text-slate-600">
+							A later consistency audit found that standalone wait and
+							service-start probability predictions disagreed on 2,946 of 9,112
+							synthetic validation inputs. The serving guard withholds those
+							probabilities; it does not establish accuracy for the remaining
+							predictions.
+						</p>
+						<p className="mt-2 text-xs text-slate-500">
+							Source: docs/CROSS_MODEL_CONSISTENCY.md; development validation
+							only.
+						</p>
 					</Card>
 				</div>
 			</section>

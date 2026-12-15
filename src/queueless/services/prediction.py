@@ -7,6 +7,7 @@ import pandas as pd
 
 from queueless.ml.features import FEATURE_VERSION
 from queueless.ml.serving import EXPECTED_HASHES, FrozenModels
+from queueless.services.consistency import Feasibility, assess, probability_issue
 
 POINT_ID = "phase3b_v1_standalone_xgboost"
 INTERVAL_ID = "phase3c_stage3_v1_interval_point"
@@ -47,9 +48,11 @@ class PredictionResult:
     interval_point_minutes: float
     lower_minutes: float
     upper_minutes: float
-    probability_5: float
-    probability_15: float
-    probability_30: float
+    probabilities: tuple[float, float, float] | None
+    probability_status: str
+    probability_reason: str | None
+    standalone_consistency: Feasibility
+    interval_consistency: Feasibility
     missing_measurements: tuple[str, ...]
 
 
@@ -85,24 +88,39 @@ class PredictionService:
         ]
         frame = pd.DataFrame.from_records(rows)
         point, interval_point, bounds, probabilities = self.models.predict(frame)
-        return [
-            PredictionResult(
-                point_minutes=float(point[i]),
-                interval_point_minutes=float(interval_point[i]),
-                lower_minutes=float(bounds[i, 0]),
-                upper_minutes=float(bounds[i, 1]),
-                probability_5=float(probabilities[i, 0]),
-                probability_15=float(probabilities[i, 1]),
-                probability_30=float(probabilities[i, 2]),
-                missing_measurements=tuple(
-                    label
-                    for label, value in (
-                        ("queue_length_at_arrival", state.queue),
-                        ("active_counters", state.active),
-                        ("busy_counters_at_arrival", state.busy),
-                    )
-                    if value is None
-                ),
+        results = []
+        for i, state in enumerate(states):
+            values = (
+                tuple(float(value) for value in probabilities[i])
+                if probabilities is not None
+                else None
             )
-            for i, state in enumerate(states)
-        ]
+            standalone = assess(float(point[i]), values)
+            interval_assessment = assess(float(interval_point[i]), values)
+            issue = probability_issue(values)
+            available = issue is None and standalone.status == "compatible"
+            results.append(
+                PredictionResult(
+                    point_minutes=float(point[i]),
+                    interval_point_minutes=float(interval_point[i]),
+                    lower_minutes=float(bounds[i, 0]),
+                    upper_minutes=float(bounds[i, 1]),
+                    probabilities=values if available else None,
+                    probability_status="available" if available else "withheld",
+                    probability_reason=(
+                        None if available else issue or "standalone_point_incompatible"
+                    ),
+                    standalone_consistency=standalone,
+                    interval_consistency=interval_assessment,
+                    missing_measurements=tuple(
+                        label
+                        for label, value in (
+                            ("queue_length_at_arrival", state.queue),
+                            ("active_counters", state.active),
+                            ("busy_counters_at_arrival", state.busy),
+                        )
+                        if value is None
+                    ),
+                )
+            )
+        return results
