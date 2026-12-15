@@ -179,3 +179,7 @@ Original source code and written project documentation are under the
 are approved for display in this repository; model binaries and the synthetic
 dataset require separate distribution decisions. See the
 [attribution review](docs/LICENSE_REVIEW.md).
+
+## Publication research provenance
+
+The publication clone has privacy-sanitized Git history. Frozen scientific receipts retain their original revision IDs; see the [research provenance bridge](docs/RESEARCH_PROVENANCE.md) and [17-commit revision map](docs/RESEARCH_REVISION_MAP.json). Trusted model binaries and research datasets are provisioned separately.

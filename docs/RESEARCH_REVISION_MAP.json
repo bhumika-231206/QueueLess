@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Map original scientific revision references to privacy-sanitized publication history without editing frozen evidence.",
+  "original_head": "7f2de9c47de587aba73a666d309065e8dfc0808c",
+  "sanitized_head": "590d17685d183a0dab9fa1834df25a868432f45c",
+  "original_head_tree": "0f5fde4c85254579a2e1d175e28b7518eb3681c0",
+  "sanitized_head_tree_before_additive_docs": "0f5fde4c85254579a2e1d175e28b7518eb3681c0",
+  "mapping": [
+    {
+      "original": "c7f3c2d3d1f18877521b878613c477dbe8d8a3fb",
+      "sanitized": "fe9b2b313ba7e03bb45a3c958449c8c1e99b695d"
+    },
+    {
+      "original": "771afa1e5ba74a3d0438339380dc8ab5ac123ab1",
+      "sanitized": "5ec563252fa982d0cec60a2f6722e0de2488e9bc"
+    },
+    {
+      "original": "d1dcb8fc597cd82c2e2bc784eb54e275d3705424",
+      "sanitized": "99fd81c172bb06bb3a1a5deee29579785f2424cb"
+    },
+    {
+      "original": "3053dce57486bf6acc108c7a1fcd3a1aca2c4f5e",
+      "sanitized": "12208c07f9c66ac48cbf2bc98626ddf52bda37c6"
+    },
+    {
+      "original": "ff4c6653a209b9e9c6fccd548274dabbf7bf023b",
+      "sanitized": "1a320f994b42f590ad91414e8a22f030f911de88"
+    },
+    {
+      "original": "877f0f235681e45563df13b4b1b15a70929c5f3a",
+      "sanitized": "d2945c790507b3c1939fbee89869acdf5fa6b1c3"
+    },
+    {
+      "original": "cfb7f829da64d483e0bb388dde4bbb9bad45d515",
+      "sanitized": "5ba702cde6e58a2d99f35fb26d1aca2361f93f6e"
+    },
+    {
+      "original": "d99ab3c92c565f88eabeb2e1cbd1a5970c2403b8",
+      "sanitized": "415e0a8115c12c9d1411fb162ef80c5223ed15cd"
+    },
+    {
+      "original": "f30c2abac5881c59249d25bef2577ce35ae3dd96",
+      "sanitized": "44dfa3fea853ceb41f9d157845b3e1c46246cda0"
+    },
+    {
+      "original": "51cae9338f9195325fbc619ab7f05f8fbf274895",
+      "sanitized": "c9271d7aaf29e3b21638725d6e1958037231f163"
+    },
+    {
+      "original": "ef9da8456219429c2ee17f0021c24c07d1359bd8",
+      "sanitized": "0051d3d217ce3a09d96b1e6e9d50e4796f8e8e9e"
+    },
+    {
+      "original": "aa028b6e83547b6f950a1799f7bc42de7ddc9ce9",
+      "sanitized": "e077496baa024cfd18bb07ae32cf57eaf9183c9d"
+    },
+    {
+      "original": "3c74ab2c03aab64758a35fd2bfddb333cd03a249",
+      "sanitized": "23b671ee73c88889cccad9129f1bcfa1e2e61503"
+    },
+    {
+      "original": "31e48eacd1964e3479e59398594960bff7a34445",
+      "sanitized": "dbc5d5cd4b8f680340e0bf88200789acbdd28d2d"
+    },
+    {
+      "original": "b2366dc53fe8d7b7e9613a2c427419e707b2ccb3",
+      "sanitized": "981502c8001ba2442868f32180d82bd3c979a744"
+    },
+    {
+      "original": "038285416fcaaf23e1ce31aced8f5dd5eeba5549",
+      "sanitized": "fcafb874ac826c33e77cea55dcc45342b5637358"
+    },
+    {
+      "original": "7f2de9c47de587aba73a666d309065e8dfc0808c",
+      "sanitized": "590d17685d183a0dab9fa1834df25a868432f45c"
+    }
+  ],
+  "historical_content_changes": [
+    {
+      "original_revision": "038285416fcaaf23e1ce31aced8f5dd5eeba5549",
+      "sanitized_revision": "fcafb874ac826c33e77cea55dcc45342b5637358",
+      "path": "frontend/README.md",
+      "change": "One private local Windows path replaced with a relative demo database path."
+    },
+    {
+      "original_revision": "31e48eacd1964e3479e59398594960bff7a34445",
+      "sanitized_revision": "dbc5d5cd4b8f680340e0bf88200789acbdd28d2d",
+      "path": "frontend/README.md",
+      "change": "One private local Windows path replaced with a relative demo database path."
+    },
+    {
+      "original_revision": "3c74ab2c03aab64758a35fd2bfddb333cd03a249",
+      "sanitized_revision": "23b671ee73c88889cccad9129f1bcfa1e2e61503",
+      "path": "frontend/README.md",
+      "change": "One private local Windows path replaced with a relative demo database path."
+    },
+    {
+      "original_revision": "b2366dc53fe8d7b7e9613a2c427419e707b2ccb3",
+      "sanitized_revision": "981502c8001ba2442868f32180d82bd3c979a744",
+      "path": "frontend/README.md",
+      "change": "One private local Windows path replaced with a relative demo database path."
+    }
+  ],
+  "frozen_sha256": {
+    "pilot_manifest": "fdb74539d70c453f7362c5042296f8191840991bd02f3f11e8526bc9aa2bc359",
+    "research_manifest": "39410238a5e6915ffb690691d2b6e5479d6088f2619b6d74b10bab0d68d496f3",
+    "phase3d_protocol": "8486aced37f4eb2ce18497f32871e29f3b8b0b8951d4493b1a1e1c5ae1547ff9"
+  },
+  "serving_file_count": 8,
+  "revision_reference_audit": {
+    "json_revision_fields_examined": 765,
+    "unique_original_revisions": 13,
+    "unmapped_or_ambiguous": 0
+  },
+  "note": "Raw git-filter-repo commit-map and private sanitization inputs remain outside the tracked worktree."
+}

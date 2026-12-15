@@ -1,0 +1,17 @@
+# Research provenance after publication history sanitization
+
+The public publication clone rewrites historical Git author and committer email addresses to the owner's approved GitHub noreply address and replaces one private local filesystem path in four historical `frontend/README.md` snapshots. The original repository and private backup remain unchanged. This is a privacy operation, not a scientific revision. The complete 17-commit original-to-public mapping is in [RESEARCH_REVISION_MAP.json](RESEARCH_REVISION_MAP.json). The raw filter-repo commit-map and replacement inputs are private and are not release files.
+
+## Integrity and meaning
+
+Before this documentation was added, the sanitized release HEAD tree was exactly `0f5fde4c85254579a2e1d175e28b7518eb3681c0`, identical to the original release HEAD tree. Across all mapped historical trees, only four `frontend/README.md` snapshots changed. Commit order, messages, author names and timestamps were preserved. Git commit IDs changed because author/committer metadata and some historical README content changed.
+
+Frozen dataset manifests, model metadata, experiment receipts, evaluation protocols and research evidence retain their **original** revision strings and bytes. Those strings describe the code identity at experiment time; replacing them would invalidate scientific receipts and file hashes. Resolve them through the mapping file rather than interpreting them as commits that must exist in the public clone. For example, pilot and research dataset manifest `source.revision` and per-run `metadata.code_revision` map through the same table. Phase 3D's `base_commit` remains the original revision; its SHA-256 stays `8486aced37f4eb2ce18497f32871e29f3b8b0b8951d4493b1a1e1c5ae1547ff9`.
+
+The audit examined 765 JSON revision/commit fields across tracked evidence and configuration and ignored local model/dataset metadata: 13 distinct original revisions, all uniquely mapped. The pilot and research manifest SHA-256 values remain `fdb74539d70c453f7362c5042296f8191840991bd02f3f11e8526bc9aa2bc359` and `39410238a5e6915ffb690691d2b6e5479d6088f2619b6d74b10bab0d68d496f3`. All five files listed in each manifest matched their stored SHA-256 values. All eight serving files matched [the trusted manifest](../configs/deployment/serving_artifacts_v1.json). Tracked Phase 3A through 3D evidence files matched the original repository byte-for-byte.
+
+This mapping preserves attribution of historical scientific source, but a public checkout alone cannot reproduce inference or the full research evaluation: trusted model binaries and frozen research datasets are ignored and require separate, authorized, hash-verified provisioning. Some experiments recorded a dirty source state, so a mapped commit alone does not capture every uncommitted byte; their original receipts and file hashes remain the evidence. No protected ID/OOD outcomes were inspected for this privacy operation. No result, model, dataset or serving policy changed.
+
+## Verification boundary
+
+The publication history scan covered 17 reachable commits and 445 unique reachable blobs. It found no historical personal email, private Windows path, other user-specific Windows path pattern or high-confidence credential pattern. The filtered clone has only `main`, no remote, no alternate object store and no unreachable objects. These checks reduce accidental disclosure risk; they do not guarantee absence of every possible sensitive string. Review the final staged files and history again before publication.

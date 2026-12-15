@@ -1,8 +1,8 @@
 # QueueLess portfolio release checklist
 
-Status is based on local verification as of 2026-12-15. Six screenshots are
-approved for a future commit. No commit, binary upload or public repository
-change is authorized yet.
+Status is based on local verification as of 2026-12-15. Six reviewed screenshots are present in the sanitized HEAD. The five provenance
+documentation changes remain uncommitted. No new commit, binary upload or public
+repository change is authorized yet.
 
 ## Evidence prepared
 
@@ -19,11 +19,11 @@ change is authorized yet.
 - [x] Local no-cache Linux hash-lock build, isolated artifact-free and trusted
   backend checks, 41 frontend unit tests and 13 Chromium workflow executions
   passed; measured details are in PHASE6D_REPORT and PHASE6D_EVIDENCE.
-- [x] Tracked current files and 16 available commits scanned for high-confidence
+- [x] Earlier tracked files and 16 then-available commits scanned for high-confidence
   credential patterns and sensitive generated filenames; no matches found.
 - [x] Screenshot copies approved after visual and PNG-metadata privacy review;
   `.gitignore` exposes only the six selected files.
-- [ ] Screenshots reviewed in the final diff and committed after authorization.
+- [x] Six reviewed screenshots are present in the sanitized HEAD and linked from README.
 - [x] Owner confirmed source licensing rights and exact copyright line; MIT
   `LICENSE`, Python metadata and frontend metadata added. Direct package
   attribution inventory is documented. A local wheel contains the MIT license
@@ -37,15 +37,17 @@ change is authorized yet.
   in `SERVING_BUNDLE_RELEASE_RECEIPT.json`. No binary was uploaded.
 - [ ] Trusted artifact distribution channel and independent publisher receipt
   established. Hashes verify bytes but do not authenticate an unknown source.
-- [x] Available Git history reviewed: 16 commits, one author and committer
-  identity, with a personal email address; one earlier nonsecret Windows user
-  path in `frontend/README.md`. The current README path is generic, and no
-  history was rewritten.
-- [ ] Owner accepts disclosure of historical Git identity/path before public
-  push, or chooses to keep the repository private. Future commits can use a
-  GitHub no-reply address without changing old commits.
-- [ ] Final release candidate committed after reviewing `git status`, ignored
-  files, Git diff and screenshot inventory.
+- [x] Original history and the isolated 17-commit publication clone reviewed.
+  Publication history replaces the prior personal email and four historical
+  README path snapshots. See [research provenance](RESEARCH_PROVENANCE.md).
+- [x] Publication clone author and committer emails use the approved GitHub
+  noreply identity; the clone has no configured remote. The original repository
+  and private backup retain their unchanged private history.
+- [x] Fresh lockfile-based `npm ci` succeeded with bounded retries; subsequent
+  typecheck, lint, format, 41 unit tests and production build passed locally.
+  No GitHub-hosted CI pass is claimed.
+- [ ] Five pending provenance files committed after reviewing `git status`, ignored
+  files, Git diff and screenshot inventory, with separate authorization.
 - [ ] User authorizes any GitHub push or release publication.
 
 ## Public demo blockers
@@ -76,28 +78,26 @@ attach the research dataset or any operator credential.
 ## Final commit and publication sequence — instructions only
 
 1. Review `git status --short --untracked-files=all`, `git diff --check`,
-   `git diff --stat`, the six approved images and the pending `LICENSE`.
+   `git diff --stat`, the six tracked images and the existing `LICENSE`.
    Ensure no ignored model, dataset, database, archive or credential is staged.
 2. After explicit commit approval, stage only the reviewed source and release
-   files. Include exactly the six `docs/images/*.png` named in the README;
+   files. The six approved `docs/images/*.png` are already tracked;
    review `git diff --cached --stat`, `git diff --cached --check` and
    `git diff --cached --name-only` before making the commit. Suggested message:
-   `docs(release): license QueueLess and prepare portfolio release`.
+   `docs(provenance): map sanitized publication history`.
 
    ```powershell
-   git add -- .gitignore README.md CHANGELOG.md LICENSE pyproject.toml frontend/README.md frontend/package.json frontend/package-lock.json
-   git add -- docs/ARCHITECTURE.md docs/PROJECT_PLAN.md docs/PROGRESS.md docs/ARCHITECTURE_DIAGRAMS.md docs/LICENSE_REVIEW.md docs/PHASE6D_REPORT.md docs/PHASE6D_EVIDENCE.json docs/RELEASE_CHECKLIST.md docs/SERVING_BUNDLE_RELEASE_RECEIPT.json
-   git add -- docs/images/landing.png docs/images/dashboard.png docs/images/guarded-prediction.png docs/images/operator-analytics.png docs/images/research.png docs/images/mobile-dashboard.png
+   git add -- README.md docs/RELEASE_CHECKLIST.md docs/PROGRESS.md docs/RESEARCH_PROVENANCE.md docs/RESEARCH_REVISION_MAP.json
    git diff --cached --name-only
    git diff --cached --stat
    git diff --cached --check
    # Only after reviewing the staged changes and receiving commit approval:
-   git commit -m "docs(release): license QueueLess and prepare portfolio release"
+   git commit -m "docs(provenance): map sanitized publication history"
    ```
-3. Before any public push, decide whether the existing Git author email and
-   historical local path may remain public. Configure a GitHub no-reply email
-   for *future* commits if desired; this does not rewrite the 16 existing
-   commits. Protect `main`, restrict the trusted runner and confirm that the
+3. Before any public push, inspect the publication clone's sanitized history,
+   [revision map](RESEARCH_REVISION_MAP.json), local Git identity and fresh
+   privacy scan. Do not publish the original repository or private backup. Protect `main`,
+   restrict the trusted runner and confirm that the
    offline store is unavailable to pull-request jobs.
 4. After separate push approval, create or select a GitHub repository and push
    the reviewed commit. Observe the public clean-checkout workflow results;
@@ -141,3 +141,7 @@ No real-world accuracy or hosted CI pass is claimed.
   model loading, a consistency guard, synthetic provenance and protected
   aggregate analytics; verified 373 backend tests, 41 frontend unit tests and
   13 local Chromium workflow executions at the Phase 6C baseline.
+
+## Publication clone provenance review (pending commit)
+
+The isolated publication clone has 17 privacy-sanitized commits and no remote. The original repository, prior clone and backup retain their original history. The [provenance bridge](RESEARCH_PROVENANCE.md) and [revision map](RESEARCH_REVISION_MAP.json) are additive and uncommitted. Frozen evidence retains original revision strings. Recheck final diff, Git identity, privacy scan, trusted artifacts and all release blockers before authorizing any commit or publication.
