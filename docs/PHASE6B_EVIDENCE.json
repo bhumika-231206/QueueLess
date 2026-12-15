@@ -1,0 +1,18 @@
+{
+  "phase": "6B",
+  "date_local": "2026-12-15",
+  "base_commit": "31e48ea",
+  "initial_worktree_clean": true,
+  "backend_tests": {"phase6a_baseline": 361, "new": 5, "collected": 366, "artifact_free_passed": 358, "frozen_artifact_deselected": 8, "trusted_full_passed": 366, "artifact_free_warnings": 4, "trusted_full_warnings": 4},
+  "frontend": {"unit_passed": 41, "chromium_workflows_passed": 6, "clean_snapshot_npm_ci_added": 160, "npm_audit_packages": 167, "npm_audit_vulnerabilities": 0, "typecheck": "passed", "lint": "passed", "format": "passed", "build": "passed"},
+  "clean_checkout": {"head": "31e48ea", "initial_status": "clean", "initial_models_present": false, "initial_dataset_present": false, "final_source_overlay_files": 13, "python_dependency_source": "existing local Windows virtual environment; not a fresh hash-lock install", "frontend_dependency_source": "fresh npm ci from package lock using local npm cache"},
+  "trusted_preflight": {"model_files_verified_and_staged": 8, "dataset_logical_digest": "7dfa8cb9631e33303ddaa34c771a9b02540038e6d8d087ed7bd90977d9232e27", "phase3d_protocol_sha256": "8486aced37f4eb2ce18497f32871e29f3b8b0b8951d4493b1a1e1c5ae1547ff9", "dataset_copied": false, "protected_outcomes_inspected": false},
+  "docker": {"backend_build": "passed", "frontend_build": "passed", "backend_image_bytes": 727142423, "frontend_image_bytes": 102517776, "linux_runtime_pip_check": "passed", "linux_runtime_protocol_hash": "passed", "compose_ready": true, "guarded_demo_probabilities": "withheld", "compose_stopped": true},
+  "workflow_static_validation": {"tool": "actionlint", "version": "1.7.12", "result": "passed", "execution": "local Docker image; repository mounted read-only"},
+  "final_focused_security_tests": {"passed": 5, "sandbox_temp_directory_permission_errors_on_first_attempt": 3, "unsandboxed_rerun": "passed"},
+  "final_quality": {"ruff_lint": "passed", "ruff_format_files": 188, "pip_check": "passed", "git_diff_check": "passed", "protocol_sha256": "8486aced37f4eb2ce18497f32871e29f3b8b0b8951d4493b1a1e1c5ae1547ff9", "pinned_serving_model_files_matching": 8},
+  "github_hosted_workflows_executed": false,
+  "trusted_runner_provisioned": false,
+  "model_or_dataset_binaries_uploaded": false,
+  "commit_or_push": false
+}

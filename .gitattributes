@@ -1,0 +1,6 @@
+# Keep source, docs and frontend format stable on Windows and Linux checkouts.
+* text=auto eol=lf
+
+# These tracked bytes have frozen SHA-256 identities; do not rewrite line endings.
+configs/evaluation/phase3d_v1.json -text
+configs/deployment/serving_artifacts_v1.json -text

@@ -27,7 +27,7 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--import-mode=importlib --strict-config --strict-markers -ra"
-markers = ["statistical: replicated scientific validation (slower)"]
+markers = ["statistical: replicated scientific validation (slower)", "frozen_artifacts: requires the verified, ignored serving model bundle"]
 
 [tool.ruff]
 target-version = "py312"

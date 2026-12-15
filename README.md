@@ -74,6 +74,20 @@ incompatible service probabilities and keeps the frozen point models distinct.
 See [the measured consistency audit](docs/CROSS_MODEL_CONSISTENCY.md) and
 [Phase 6A report](docs/PHASE6A_REPORT.md); no public deployment was made.
 
+## Clean-checkout CI (Phase 6B)
+
+The [CI protocol](docs/CI_CD.md) separates public, artifact-free verification
+from manual trusted verification. Public GitHub Actions jobs are configured for
+Windows/Python 3.12 Ruff, dependency checks and **358 artifact-free backend
+tests**; frontend typecheck, lint, format, **41 unit tests** and build; and
+artifact-free Linux Docker builds. Eight backend tests and six Chromium
+workflows require the ignored, frozen model bundle. The trusted workflow
+verifies eight model files and the research dataset identity before staging
+models from a protected offline store; it never uploads binaries. Local
+temporary-checkout verification passed **366 full backend tests** and all six
+Chromium workflows. GitHub-hosted workflows have **not** run, and the required
+trusted runner/store are not provisioned. See the [Phase 6B report](docs/PHASE6B_REPORT.md).
+
 ## Research question
 
 Can a hybrid model combining queueing theory and machine learning outperform

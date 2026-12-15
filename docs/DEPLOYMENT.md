@@ -1,9 +1,9 @@
 # Phase 6A local container profile
 
 This profile is for **local synthetic demonstration only**. It is not a public
-release or a real-world queue service. The unresolved cross-model disagreement
-in [CROSS_MODEL_CONSISTENCY.md](CROSS_MODEL_CONSISTENCY.md) blocks public display
-of the current combined prediction panel until a safe behavior is approved.
+release or a real-world queue service. The approved guard in
+[CROSS_MODEL_CONSISTENCY.md](CROSS_MODEL_CONSISTENCY.md) withholds conflicting
+service probabilities. It does not establish real-world predictive accuracy.
 
 ## Prerequisites and trusted models
 
@@ -32,6 +32,15 @@ is a clean-checkout and CI prerequisite. Joblib is a Python pickle format:
 verify against the tracked pinned hashes before deserialization, and do not
 accept user-supplied artifact paths. The deployment bundle and full research
 dataset remain outside Git and outside Docker build contexts.
+
+Phase 6B adds a separate manual trusted CI profile: a protected offline store
+at `C:\QueueLessTrusted` must contain the eight model files under
+`artifacts/ml/` and the original frozen dataset under
+`data/synthetic/queueless-research-v1/`. `tools/prepare_trusted_ci.py` checks
+all pinned hashes and the dataset identity before copying **only** the model
+files into a fresh checkout. The public CI workflow never receives either
+input. No trusted runner or artifact distribution channel is currently
+provisioned; see [CI_CD.md](CI_CD.md).
 
 ## Explicit local startup
 

@@ -17,6 +17,11 @@ QueueLess — Know before you go.
   personal observations, generated datasets, or large model artifacts.
 - Add dependencies only when an approved phase requires them. Record actual
   installed versions and explain architectural changes.
+- Phase 6B public CI runs only artifact-free tests. Keep every frozen-model
+  test marked `frozen_artifacts` and run all tests in the separate trusted
+  profile after pinned file verification. Never expose offline model or dataset
+  stores to pull-request jobs, upload their binaries, or claim hosted CI passed
+  without an actual run.
 
 ## Code and architecture
 

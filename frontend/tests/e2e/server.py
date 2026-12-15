@@ -13,9 +13,7 @@ def main() -> None:
     workspace = Path(__file__).resolve().parents[3]
     if not os.environ.get("QUEUELESS_API_OPERATOR_TOKEN"):
         raise RuntimeError("Playwright backend requires a test-only operator token")
-    with tempfile.TemporaryDirectory(
-        prefix="queueless-e2e-", dir=workspace / ".venv"
-    ) as temporary:
+    with tempfile.TemporaryDirectory(prefix="queueless-e2e-") as temporary:
         database = Path(temporary) / "demo.sqlite3"
         for action in ("init", "seed-demo"):
             subprocess.run(

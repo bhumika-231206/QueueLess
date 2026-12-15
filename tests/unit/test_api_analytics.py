@@ -3,6 +3,7 @@
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
+import pytest
 from fastapi.testclient import TestClient
 
 from queueless.api.app import create_app
@@ -240,6 +241,7 @@ def test_real_location_analytics_cannot_include_demo_measurements(tmp_path):
         assert result.json()["measurement_count"] == 1
 
 
+@pytest.mark.frozen_artifacts
 def test_complete_synthetic_demo_workflow(tmp_path):
     repo = SQLiteOperationalRepository(tmp_path / "workflow.sqlite3")
     repo.initialize()

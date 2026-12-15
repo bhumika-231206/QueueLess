@@ -418,3 +418,17 @@ Y15 point models. A pure service-layer feasibility check assesses both points
 against necessary bounds; the API withholds probabilities when the standalone
 point conflicts and reports each point's status. Frozen inference artifacts
 and Phase 3D scientific evidence remain separate from this serving policy.
+
+## Phase 6B verification boundary
+
+The public CI workflow installs exact Windows/Python 3.12 hashed wheels for
+artifact-free backend checks, npm dependencies from the lock for frontend
+checks, and builds the digest-pinned Linux runtime images. Its pytest marker
+excludes only eight tests that require ignored frozen model files. The separate
+manual, main-only trusted workflow verifies the eight-file manifest and frozen
+research dataset identity from an access-controlled offline store before any
+joblib deserialization, then runs all backend and Chromium tests. No research
+dataset is copied into the checkout. The Playwright server uses a disposable
+OS-temp SQLite file and an in-memory test token on either Windows or Linux.
+`.gitattributes` keeps text LF and preserves the raw Phase 3D protocol bytes
+across Windows checkouts. See CI_CD.md for workflow triggers and limits.

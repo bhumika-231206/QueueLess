@@ -49,6 +49,7 @@ def test_service_state_validation(arrival, queue, active, busy):
         ArrivalState(arrival, queue, active, busy)
 
 
+@pytest.mark.frozen_artifacts
 def test_verified_startup_once_and_readiness_is_independent(frozen_models, tmp_path):
     calls = []
 
@@ -84,6 +85,7 @@ def test_verified_startup_once_and_readiness_is_independent(frozen_models, tmp_p
     assert client.app.state.model_available is False
 
 
+@pytest.mark.frozen_artifacts
 def test_missing_tampered_and_incompatible_artifacts_are_rejected(monkeypatch):
     artifact_root = ROOT / "artifacts/ml"
     with pytest.raises(ArtifactUnavailableError):
@@ -131,6 +133,7 @@ def test_missing_model_returns_controlled_error():
         assert "checksum" not in tampered.text
 
 
+@pytest.mark.frozen_artifacts
 def test_api_matches_direct_frozen_predictions_and_interval_association(frozen_models):
     state = ArrivalState(datetime(2026, 12, 14, 12, tzinfo=UTC), 2, 3, 2)
     direct = PredictionService(frozen_models).predict([state])[0]
@@ -193,6 +196,7 @@ def test_api_matches_direct_frozen_predictions_and_interval_association(frozen_m
         assert row["missing_measurements"] == []
 
 
+@pytest.mark.frozen_artifacts
 def test_batch_order_missingness_bounds_and_validation(frozen_models):
     payloads = [
         _payload(queue=2),
@@ -249,6 +253,7 @@ def test_batch_order_missingness_bounds_and_validation(frozen_models):
         assert invalid.status_code == 422
 
 
+@pytest.mark.frozen_artifacts
 def test_model_metadata_lists_frozen_identities_without_paths(frozen_models):
     with TestClient(create_app(model_loader=lambda: frozen_models)) as client:
         response = client.get("/api/v1/models/metadata")

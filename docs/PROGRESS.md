@@ -1125,3 +1125,36 @@ bundle/protocol and frozen dataset hashes verified. No dependency, model,
 research data, CI/CD, commit, push or public deployment change occurred.
 Remaining: trusted clean-checkout artifact distribution, production security
 controls and real-world validation.
+
+### Phase 6B: CI/CD and clean-checkout verification (2026-12-15 IST)
+
+Starting commit `31e48ea` had a clean working tree. Added public, SHA-pinned,
+read-only GitHub Actions checks for Windows artifact-free Python, Linux
+frontend and Docker builds; added a separate main-only trusted workflow that
+requires an offline protected store. Eight frozen-model tests are explicitly
+marked, leaving 358 artifact-free out of 366 collected backend tests. Added
+hash-first trusted model staging, portable Playwright executable selection,
+OS-temp fictional browser database and LF checkout attributes. No existing
+test or scientific decision was removed or weakened.
+
+Actual local checks: clean tracked clone at `31e48ea` had no ignored models
+or dataset. The uncommitted Phase 6B code overlay passed **358 artifact-free
+tests** with eight deselected and four dependency warnings. After eight
+model files and the frozen research identity were hash-verified, the full
+temporary-checkout run passed **366 backend tests** with four warnings. A
+fresh local-cache `npm ci` in that checkout, frontend typecheck/lint/format,
+**41 unit tests**, production build and registry audit passed with zero
+reported vulnerabilities. All **six Chromium workflows** passed on Windows.
+Both clean-source Docker images built; Linux image `pip check` and protocol
+hash passed. Local Compose readiness and the synthetic guarded demo passed;
+the stack was stopped. The dataset was hashed, not copied or opened for test
+outcome analysis. See PHASE6B_REPORT and PHASE6B_EVIDENCE for actual details.
+
+The first default Windows clone changed frozen protocol bytes to CRLF and
+Biome rejected CRLF frontend files. `.gitattributes` addresses this. A missed
+artifact prerequisite in an analytics test was marked; one temporary Windows
+rename failed once, then passed unchanged in a focused rerun and both final
+suites. GitHub-hosted Actions and a trusted self-hosted runner were not run.
+No model/data change, new dependency, commit, push or deployment occurred.
+The two workflows passed local actionlint 1.7.12 after declaring the custom
+`queueless-trusted` label in `.github/actionlint.yaml`.

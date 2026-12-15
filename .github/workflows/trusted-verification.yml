@@ -1,0 +1,70 @@
+name: QueueLess trusted full verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trusted-verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  full-verification:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, windows, x64, queueless-trusted]
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: '3.12.10'
+          architecture: x64
+          cache: pip
+          cache-dependency-path: requirements/windows-py312.lock
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '26.15.0'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install locked Python environment
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          & .\.venv\Scripts\python.exe -m pip install --only-binary=:all: --require-hashes -r requirements/windows-py312.lock
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & .\.venv\Scripts\python.exe -m pip install --no-deps --no-build-isolation -e .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify protected offline inputs before staging models
+        shell: pwsh
+        run: |
+          $trustedRoot = 'C:\QueueLessTrusted'
+          if (-not (Test-Path -LiteralPath $trustedRoot -PathType Container)) {
+            throw 'Trusted offline model bundle and research dataset are missing at C:\QueueLessTrusted'
+          }
+          & .\.venv\Scripts\python.exe tools/prepare_trusted_ci.py --trusted-root $trustedRoot
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Full backend tests
+        shell: pwsh
+        run: |
+          & .\.venv\Scripts\python.exe -m pip check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & .\.venv\Scripts\python.exe -m pytest -q
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Install locked frontend and Chromium
+        shell: pwsh
+        working-directory: frontend
+        run: |
+          npm.cmd ci --offline=false --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\node_modules\.bin\playwright.cmd install chromium
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Guarded browser workflows with disposable database and token
+        shell: pwsh
+        working-directory: frontend
+        run: |
+          npm.cmd run test:e2e
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

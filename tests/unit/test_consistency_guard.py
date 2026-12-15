@@ -37,6 +37,7 @@ def test_invalid_probabilities_are_unavailable(values, reason):
     assert result.reason == reason
 
 
+@pytest.mark.frozen_artifacts
 def test_synthetic_demo_single_batch_and_separate_model():
     models = load_frozen_models()
     payload = {
@@ -72,6 +73,7 @@ def test_synthetic_demo_single_batch_and_separate_model():
     )
 
 
+@pytest.mark.frozen_artifacts
 def test_missing_and_bad_probability_outputs_do_not_replace_points():
     models = load_frozen_models()
 
