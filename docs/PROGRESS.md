@@ -1158,3 +1158,38 @@ suites. GitHub-hosted Actions and a trusted self-hosted runner were not run.
 No model/data change, new dependency, commit, push or deployment occurred.
 The two workflows passed local actionlint 1.7.12 after declaring the custom
 `queueless-trusted` label in `.github/actionlint.yaml`.
+
+## Phase 6C — local synthetic demonstration (2026-12-15)
+
+Starting commit `b2366dc` had a clean working tree. A separate clean Git
+checkout of tracked files contained neither ignored models nor the research
+dataset. Using the existing Windows virtual environment with `PYTHONPATH`
+pointing at that checkout, artifact-free pytest passed **358**, deselected
+eight frozen-model tests, and reported four dependency warnings in 91.89 s.
+Fresh local-cache `npm ci`, typecheck, lint, format, 41 unit tests and build
+passed there. This was not a fresh Windows hash-lock installation and no
+GitHub-hosted workflow ran.
+
+Added the explicit `compose.demo.yaml` public-local profile and separate
+`compose.operator.yaml` test profile, an opt-in 20-snapshot fictional history,
+and an eight-file deterministic trusted release archive. The archive is
+130,658 bytes (SHA-256 `9bf6f07cf0ab74c4a1c48d5cc6ebaeec043d6744dc7197f8e2083d8fdec7313b`).
+Its pinned contents were provisioned into the isolated checkout and verified.
+The fixed two-snapshot demo and all frozen research/model files remain intact.
+
+Container Chromium first exposed JavaScript served as `text/plain`; adding
+Nginx MIME types fixed it. A second run found one test ambiguous after the
+second demo location; that test now selects the original fixed demo. The final
+public container run passed five workflows, and the separate local operator
+container passed two workflows including rich fictional analytics. Both
+profiles were stopped without deleting their named SQLite volumes. Missing
+and corrupted temporary model mounts and absent SQLite each returned controlled
+503 readiness. The public profile returned 403 for analytics and ingestion.
+
+Full local backend pytest passed **373** with five warnings in 99.89 s;
+frontend typecheck/lint/format, 41 unit tests and build passed; all six
+original Chromium workflows passed. Cold cached-image Compose readiness was
+6.408 s and warm restart readiness 3.891 s. See PHASE6C_REPORT and
+PHASE6C_EVIDENCE for latency, memory, image sizes, screenshots and limitations.
+No commit, push, public deployment, binary upload, protected outcome analysis,
+model fitting or dataset change occurred.

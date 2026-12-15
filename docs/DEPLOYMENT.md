@@ -1,9 +1,18 @@
-# Phase 6A local container profile
+# QueueLess local container profiles (Phases 6A–6C)
 
 This profile is for **local synthetic demonstration only**. It is not a public
 release or a real-world queue service. The approved guard in
 [CROSS_MODEL_CONSISTENCY.md](CROSS_MODEL_CONSISTENCY.md) withholds conflicting
 service probabilities. It does not establish real-world predictive accuracy.
+
+Phase 6C adds explicit `compose.demo.yaml` and `compose.operator.yaml`
+overrides. The first uses a private backend network, loopback frontend and an
+empty operator token. The second is for authorized local testing only, with a
+separate Compose project and volume. Nginx now includes the MIME type table;
+container browser testing exposed that JavaScript was previously served as
+`text/plain`. Use [DEMO_GUIDE.md](DEMO_GUIDE.md) for the verified archive,
+seeding, startup, restart and shutdown commands. The bare `compose.yaml`
+commands below document the earlier Phase 6A baseline.
 
 ## Prerequisites and trusted models
 

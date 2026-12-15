@@ -6,7 +6,7 @@ QueueLess is a predictive queue intelligence portfolio project investigating
 waiting-time forecasts, crowd levels, recommended visiting times, and operational
 analytics for businesses.
 
-**Status:** Phase 5D frontend is implemented, including customer, operator, and research transparency routes. The API serves verified
+**Status:** Phase 6C local synthetic demonstration is implemented. The frontend includes customer, operator, and research transparency routes. The API serves verified
 frozen models, SQLite aggregate snapshots and operator-only historical analytics.
 Operator ingestion and analytics are disabled unless a token is configured.
 Phase 3B/3C research artifacts remain frozen.
@@ -18,6 +18,12 @@ Saved local research models are synthetic only. The customer frontend displays A
 locations and timestamped queue snapshots, and requests current-arrival research
 predictions only after an explicit action. There is no live feed, future queue
 forecast, or real-world predictive evidence.
+
+For loopback-only Docker startup, trusted model archive provisioning, explicit
+fictional seeding and the separate authorized local operator profile, see
+[DEMO_GUIDE.md](docs/DEMO_GUIDE.md). This is a local portfolio demonstration,
+not a public deployment. Actual checks and limitations are in
+[PHASE6C_REPORT.md](docs/PHASE6C_REPORT.md).
 
 ## Customer frontend (Phase 5B)
 

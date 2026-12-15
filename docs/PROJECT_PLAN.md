@@ -295,6 +295,22 @@ The full measurements and failed-attempt history are in PHASE6A_REPORT and
 PHASE6A_EVIDENCE. The approved consistency guard now withholds incompatible
 service probabilities, retains unchanged frozen point models, and reports
 separate interval-point consistency. Validation-only findings are in
-CROSS_MODEL_CONSISTENCY and CROSS_MODEL_GUARD_EVIDENCE. Stage 6B CI, a trusted
-clean-checkout artifact distribution channel, and external deployment remain
-future work requiring separate authorization.
+CROSS_MODEL_CONSISTENCY and CROSS_MODEL_GUARD_EVIDENCE. External deployment
+remains separate work requiring authorization.
+
+## Phase 6B and 6C local release engineering
+
+Phase 6B added artifact-free GitHub Actions jobs, a separate manual trusted
+verification workflow and an explicit eight-test frozen-model boundary. The
+committed `b2366dc` checkout passed 358 artifact-free backend tests without
+ignored model binaries or research data. GitHub-hosted execution remains
+unverified; a protected trusted runner and offline store are not provisioned.
+
+Phase 6C adds a local synthetic-only Compose override, a separate local
+operator profile, fixed optional fictional aggregate history and a verified
+eight-file serving archive. Container browser testing found and fixed Nginx
+JavaScript MIME handling. The original fixed demo remains unchanged. Full
+local regression and measured container behavior are in PHASE6C_REPORT and
+PHASE6C_EVIDENCE. Public cloud deployment, trusted artifact distribution,
+per-user identity, TLS, backup/retention and real-world validation remain
+outside this phase.

@@ -1,0 +1,17 @@
+name: queueless-demo
+
+services:
+  backend:
+    environment:
+      QUEUELESS_API_OPERATOR_TOKEN: ""
+    networks:
+      - demo_private
+  frontend:
+    networks:
+      - demo_private
+      - demo_edge
+
+networks:
+  demo_private:
+    internal: true
+  demo_edge: {}

@@ -432,3 +432,21 @@ dataset is copied into the checkout. The Playwright server uses a disposable
 OS-temp SQLite file and an in-memory test token on either Windows or Linux.
 `.gitattributes` keeps text LF and preserves the raw Phase 3D protocol bytes
 across Windows checkouts. See CI_CD.md for workflow triggers and limits.
+
+## Phase 6C local demonstration boundary
+
+`compose.demo.yaml` places the backend only on an internal Docker network and
+publishes Nginx only on loopback. It forces operator access off; no ingestion or
+analytics token is present. `compose.operator.yaml` is a separate local project
+and volume for test-only authorized analytics. Both reuse the non-root,
+read-only runtime images and read-only, SHA-verified model mount. SQLite schema
+and fictional snapshots are opt-in commands, never startup side effects.
+
+The original `demo_canteen` two-snapshot state remains the application
+regression fixture. The separate `demo_history_canteen` contains 20 fixed
+fictional aggregate snapshots with explicit missingness. Neither location is a
+real operational feed or the research_v1 dataset. `tools/release_bundle.py`
+creates a local deterministic ZIP of exactly eight tracked-manifest-pinned
+serving files; it validates every byte before provisioning and never
+deserializes the archive. Nginx serves Vite JavaScript with the correct MIME
+type, confirmed by Chromium against the containerized UI.

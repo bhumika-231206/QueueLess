@@ -1,0 +1,17 @@
+name: queueless-operator-local
+
+services:
+  backend:
+    environment:
+      QUEUELESS_API_OPERATOR_TOKEN: ${QUEUELESS_LOCAL_OPERATOR_TOKEN:?Set a test-only local operator token of at least 32 characters}
+    networks:
+      - operator_private
+  frontend:
+    networks:
+      - operator_private
+      - operator_edge
+
+networks:
+  operator_private:
+    internal: true
+  operator_edge: {}

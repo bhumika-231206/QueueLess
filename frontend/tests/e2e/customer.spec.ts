@@ -20,8 +20,12 @@ test("landing, discovery, demo detail and explicit synthetic prediction", async 
 	await expect(
 		page.getByText("Fictional Campus Canteen (Synthetic Demo)"),
 	).toBeVisible();
-	await expect(page.getByText("Synthetic demonstration")).toBeVisible();
-	await page.getByRole("link", { name: /View location/ }).click();
+	await expect(page.getByText("Synthetic demonstration").first()).toBeVisible();
+	await page.screenshot({
+		path: path.join(screenshots, "dashboard-desktop.png"),
+		fullPage: true,
+	});
+	await page.locator('a[href="/locations/demo_canteen"]').click();
 	await expect(page.getByText(/2026-01-15 12:03 UTC/).first()).toBeVisible();
 	await expect(
 		page.getByText(/Synthetic demo at its recorded time/),

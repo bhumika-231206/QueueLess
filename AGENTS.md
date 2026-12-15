@@ -22,6 +22,11 @@ QueueLess — Know before you go.
   profile after pinned file verification. Never expose offline model or dataset
   stores to pull-request jobs, upload their binaries, or claim hosted CI passed
   without an actual run.
+- Phase 6C local demonstration uses the explicit synthetic-only Compose
+  override. Keep its operator token empty, backend network internal, model
+  mount read-only and SQLite initialization/seeding opt-in. The separate local
+  operator override is for test-only credentials and fictional analytics.
+  Never confuse the optional demo history with research data or real records.
 
 ## Code and architecture
 
