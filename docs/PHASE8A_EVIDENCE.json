@@ -1,0 +1,16 @@
+{
+  "phase": "8A",
+  "status": "audit_only",
+  "publication_head": "d0d45fe",
+  "application_changes": false,
+  "protected_outcomes_accessed": false,
+  "inspected": ["README.md", "docs/PROGRESS.md", "docs/ARCHITECTURE.md", "docs/API.md", "docs/PHASE7C_CHECKPOINT.md", "docs/PHASE7C_EVIDENCE.json", "docs/LICENSE_REVIEW.md", "docs/CLOUD_MODEL_AUTHORIZATION_REVIEW.md", "docs/MODEL_CARD.md", "docs/CROSS_MODEL_CONSISTENCY.md", "frontend/src/app/App.tsx", "frontend/src/api/client.ts", "frontend/src/api/contracts.ts", "frontend/src/features/customer", "frontend/src/features/operator/OperatorPage.tsx", "frontend/src/features/research", "frontend/vite.config.ts", "src/queueless/simulation/scenarios.py"],
+  "routes": ["/", "/dashboard", "/locations/:id", "/operator", "/research"],
+  "scenario_families": ["quiet_afternoon", "normal_weekday", "lunch_rush", "understaffing", "counter_breakdown", "arrival_burst", "weekend"],
+  "static_incompatibilities": ["BrowserRouter deep links", "API-dependent customer pages", "operator code", "root-relative API base", "repository-relative research links", "missing Vite project-site base"],
+  "full_stack_decision": "NO-GO at strict zero budget; failed evidence preserved",
+  "phase8b_decision": "GO for implementation with publication gates",
+  "publication_decision": "NO-GO pending owner output rights, notices and static build verification",
+  "predictions_generated": 0,
+  "tests_run": 0
+}

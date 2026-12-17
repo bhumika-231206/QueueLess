@@ -69,6 +69,10 @@ test("research page shows frozen results and limitations", async ({ page }) => {
 		path: path.join(screenshots, "research-desktop.png"),
 		fullPage: true,
 	});
+	await page.getByRole("button", { name: "Explore measured results" }).click();
+	await expect(page.locator("#results")).toBeFocused();
+	await expect(page.locator("#results")).toBeInViewport();
+	await expect(page).toHaveURL("http://127.0.0.1:5175/research");
 });
 
 test("operator accesses authorized synthetic analytics then exits", async ({

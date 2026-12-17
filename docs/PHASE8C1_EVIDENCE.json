@@ -1,0 +1,54 @@
+{
+  "phase": "8C1",
+  "publication_head": "d0d45fe77e497b964f1c8de91513b8569c90ff91",
+  "fixture": {
+    "path": "publication/portfolio_predictions_v1.json",
+    "bytes": 13269,
+    "sha256": "054a9a89366ebdedeb24ef5f9869e2884baf1d2205ea3648054fa6d90c120135",
+    "scenario_count": 7,
+    "available_probability_examples": 1,
+    "withheld_probability_examples": 6,
+    "method": "byte-for-byte copy from ignored verified staging; no regeneration"
+  },
+  "licensing": {
+    "notice_path": "docs/PORTFOLIO_THIRD_PARTY_NOTICES.md",
+    "notice_sha256": "0f5283ea420986f07b38b369c48065ec06881cf05feb9e3d6d0e637e11ec53fe",
+    "bundled_javascript_packages": 29,
+    "build_tools_with_license_texts": 5,
+    "es_toolkit_notice_included": true,
+    "owner_notice_review_pending": true
+  },
+  "isolated_build": {
+    "source": "ignored frontend source snapshot plus approved fixture only",
+    "npm_ci_exit_code": 0,
+    "installed_packages": 160,
+    "npm_reported_vulnerabilities": 0,
+    "build_exit_code": 0,
+    "private_models_or_datasets_copied": false
+  },
+  "checks": {
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed, 47 files",
+    "frontend_format": "passed, 47 files",
+    "frontend_unit": "49 passed, 0 failed",
+    "portfolio_chromium": "5 passed, 0 failed",
+    "normal_portfolio_build": "passed",
+    "root_readme_local_links": "39 checked, 0 missing",
+    "static_candidate_files": 9,
+    "static_asset_scan": "no source maps, operational API paths, token marker, private path, model binary, database or archive",
+    "git_diff_check": "passed; line-ending conversion warnings",
+    "initial_vitest_attempt": "sandbox EPERM before collection; permitted rerun passed",
+    "initial_browser_attempt": "port 5189 occupied before tests; rerun against existing preview passed"
+  },
+  "screenshots_reviewed": [
+    { "name": "landing", "bytes": 90242 },
+    { "name": "scenario-explorer", "bytes": 276040 },
+    { "name": "probabilities-available", "bytes": 16204 },
+    { "name": "probabilities-withheld", "bytes": 21531 },
+    { "name": "research", "bytes": 730012 },
+    { "name": "mobile", "bytes": 84672 }
+  ],
+  "unexecuted": ["backend full regression", "GitHub-hosted workflow", "public Pages deployment", "fresh committed-checkout build"],
+  "publication_authorized": false,
+  "phase_8c2_readiness": "GO for review; public publication remains blocked"
+}

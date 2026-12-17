@@ -76,7 +76,7 @@ jobs:
         run: |
           npm run typecheck
           npm run lint
-          ./node_modules/.bin/biome format src tests vite.config.ts vitest.config.ts playwright.config.ts
+          ./node_modules/.bin/biome format src tests vite.config.ts vitest.config.ts playwright.config.ts playwright.portfolio.config.ts portfolio-fixture-identity.ts
       - name: Unit tests
         run: npm test -- --reporter=dot
       - name: Dependency tree and audit

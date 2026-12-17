@@ -9,7 +9,59 @@ reproducible discrete-event simulator and frozen synthetic research to a
 FastAPI service, SQLite operational snapshots, and a responsive React UI.
 It has **no live queue feed or demonstrated real-world accuracy**.
 
-![QueueLess landing page, clearly labeled research prototype](docs/images/landing.png)
+## Choose an edition
+
+| Edition | What it does | Requirements |
+| --- | --- | --- |
+| Interactive static portfolio | Explore seven **precomputed, fictional** arrival states and the frozen research; no live inference, operator access, or API calls | Node.js 26 and npm to build locally; a static web server to preview |
+| Full-stack local demo | Run the React UI, FastAPI, SQLite and verified frozen inference with explicitly seeded synthetic data | Docker Compose and a separately provisioned trusted serving bundle |
+
+The intended GitHub Pages address is
+`https://bhumika-231206.github.io/QueueLess/` **after a separately authorized
+deployment**. It is not deployed or verified yet. The public static edition
+does not distribute model binaries or research datasets. Full-stack cloud
+hosting is deferred: constrained 0.1-vCPU sustained tests failed the declared
+responsiveness criteria ([resource evidence](docs/PHASE7C_CHECKPOINT.md)).
+
+To preview the static edition from this working tree on Windows, use the
+approved [seven-example fixture](publication/portfolio_predictions_v1.json).
+The build checks its exact SHA-256. From the repository root:
+
+```powershell
+New-Item -ItemType Directory -Force artifacts\portfolio\phase8b1 | Out-Null
+Copy-Item publication\portfolio_predictions_v1.json artifacts\portfolio\phase8b1\portfolio_predictions_v1.json
+cd frontend
+npm.cmd ci --offline=false
+npm.cmd run build:portfolio
+npm.cmd exec -- vite preview --mode portfolio --host 127.0.0.1 --port 5189 --strictPort
+```
+
+Open `http://127.0.0.1:5189/QueueLess/`. The source fixture remains byte-for-byte
+unchanged by this copy. The local build needs no private models, dataset or
+serving archive. The [frontend guide](frontend/README.md) describes the
+separate full-stack development mode.
+
+### Static portfolio captures
+
+These six captures show **precomputed fictional examples**, with no live
+inference or operational API. The probability images are cropped views of one
+component, not complete pages or claims of calibration.
+
+![Static QueueLess landing page labeled as a synthetic portfolio](docs/images/portfolio-landing.png)
+
+| Seven-scenario explorer | Research transparency | Mobile layout |
+| --- | --- | --- |
+| ![Precomputed fictional scenarios with separate model identities](docs/images/portfolio-scenarios.png) | ![Synthetic research results and limitations](docs/images/portfolio-research.png) | ![Responsive static portfolio landing page](docs/images/portfolio-mobile.png) |
+
+| Available probability example, cropped detail | Withheld probability example, cropped detail |
+| --- | --- |
+| ![One fictional state with available 5, 15 and 30 minute probabilities](docs/images/portfolio-probabilities-available.png) | ![Incompatible probabilities shown as unavailable, with reason](docs/images/portfolio-probabilities-withheld.png) |
+
+The following six screenshots show the **full-stack local synthetic demo**.
+They document a separate local application with FastAPI and an explicitly
+seeded fictional database.
+
+![QueueLess full-stack local landing page, synthetic research prototype](docs/images/landing.png)
 
 ## What works today
 
@@ -110,7 +162,7 @@ withholds those probabilities with a reason and leaves both frozen point
 predictions unchanged. Guarded availability does **not** prove calibration or
 accuracy. Source: [consistency audit](docs/CROSS_MODEL_CONSISTENCY.md).
 
-## Run the local synthetic demo
+## Run the full-stack local synthetic demo
 
 Requires Linux x86-64 Docker/Compose and a **trusted offline copy of the eight
 frozen serving files**. A fresh Git checkout cannot serve inference without
@@ -153,10 +205,11 @@ runs). An isolated checkout also passed **365 artifact-free backend tests**
 before trusted model provisioning. The
 [Phase 6D report](docs/PHASE6D_REPORT.md) records exact results and release
 limits; [Phase 6C evidence](docs/PHASE6C_REPORT.md) covers container behavior.
-Public and trusted
-[CI workflows](docs/CI_CD.md) are configured, but **have not run on GitHub**.
-The trusted workflow requires a protected runner and offline model/dataset
-store. Windows and Linux dependency locks are platform-specific; the
+Public artifact-free [CI](docs/CI_CD.md) is configured, but **has not run on
+GitHub**. The historical self-hosted trusted workflow is archived and cannot
+execute from `.github/workflows/`; full frozen-artifact verification remains a
+separate local task with private, hash-verified inputs. Windows and Linux
+dependency locks are platform-specific; the
 [reproducibility notes](docs/DEPLOYMENT.md) describe their verified scope.
 
 - [API contract](docs/API.md) · [architecture](docs/ARCHITECTURE.md) ·
@@ -170,15 +223,20 @@ All reported predictive scores are **synthetic**. There is no real-world
 validation, live data feed, future-state forecast, visit-time recommendation,
 or individual wait guarantee. Abandonment is not simulated as a competing
 event. The interval has conditional undercoverage, and the probability guard
-is only a necessary consistency check. Public deployment additionally needs
+is only a necessary consistency check. A public full-stack deployment additionally needs
 trusted artifact distribution, TLS, per-user identity and audit, distributed
 rate limiting, database backup/retention and a permissioned campus pilot.
 
 Original source code and written project documentation are under the
 [MIT License](LICENSE), copyright 2026 Bhumika Gupta. The six screenshots
 are approved for display in this repository; model binaries and the synthetic
-dataset require separate distribution decisions. See the
-[attribution review](docs/LICENSE_REVIEW.md).
+dataset require separate distribution decisions. The seven precomputed
+fictional prediction outputs have a separate conditional owner authorization
+for public distribution after final release checks; the source MIT license
+alone does not grant rights to distribute trained models or datasets. See the
+[attribution review](docs/LICENSE_REVIEW.md), the
+[static third-party notices](docs/PORTFOLIO_THIRD_PARTY_NOTICES.md) and the
+[portfolio release checklist](docs/PORTFOLIO_RELEASE_CHECKLIST.md).
 
 ## Publication research provenance
 

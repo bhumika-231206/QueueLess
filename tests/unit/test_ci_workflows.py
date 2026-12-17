@@ -25,8 +25,11 @@ def test_public_workflow_requires_locked_artifact_free_checks():
     assert len(PIN.findall(workflow)) == len(uses)
 
 
-def test_trusted_workflow_is_manual_main_only_and_never_uploads_inputs():
-    workflow = (WORKFLOWS / "trusted-verification.yml").read_text(encoding="utf-8")
+def test_trusted_workflow_is_archived_and_cannot_execute():
+    assert not (WORKFLOWS / "trusted-verification.yml").exists()
+    workflow = (ROOT / "docs/workflows/trusted-verification.yml.txt").read_text(
+        encoding="utf-8"
+    )
     assert "workflow_dispatch:" in workflow
     assert "pull_request:" not in workflow
     assert "pull_request_target" not in workflow
@@ -42,3 +45,5 @@ def test_trusted_workflow_is_manual_main_only_and_never_uploads_inputs():
     uses = re.findall(r"^\s*- uses: (.+)$", workflow, re.MULTILINE)
     assert len(uses) == 3
     assert len(PIN.findall(workflow)) == len(uses)
+    for active_workflow in WORKFLOWS.glob("*.yml"):
+        assert "self-hosted" not in active_workflow.read_text(encoding="utf-8")

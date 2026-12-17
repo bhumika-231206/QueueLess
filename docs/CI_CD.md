@@ -1,5 +1,28 @@
 # Phase 6B CI and clean-checkout protocol
 
+## Phase 8C3 publication safety update
+
+The historical trusted self-hosted workflow is archived byte-for-byte at
+[`docs/workflows/trusted-verification.yml.txt`](workflows/trusted-verification.yml.txt).
+It is no longer executable from `.github/workflows/`. This prevents a public
+repository from dispatching unreviewed main-branch code on a runner that can
+access private model artifacts or research datasets. The Phase 6B description
+below records how that workflow operated when it was active; it is not a
+current hosted verification option. Public CI remains artifact-free and runs
+on GitHub-hosted runners. Full frozen-artifact tests require a separate trusted
+local environment with SHA-256-verified private inputs. Do not upload those
+inputs to public CI or re-enable a self-hosted workflow without a new security
+review and owner authorization.
+
+The Phase 8C3 staged-index snapshot collected **380 backend tests**: **369
+artifact-free passed with 11 frozen-artifact tests deselected**, and **380
+passed** after hash-verified local serving files and the ignored fixture receipt
+were provisioned. The counts in the historical Phase 6B inventory below refer
+to that earlier stage. The archived workflow is not an executable or hosted
+verification path. Five portfolio Chromium workflows passed in the staged
+snapshot; six full-stack Chromium workflows passed in the ordinary local
+worktree. No GitHub-hosted job has been run for this candidate.
+
 ## Test inventory and scopes
 
 The 361-test Phase 6A backend baseline is preserved. Phase 6B adds three

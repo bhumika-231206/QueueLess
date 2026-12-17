@@ -1,0 +1,2200 @@
+{
+  "phase": "7C-A",
+  "date_local": "2026-12-16",
+  "head": "d0d45fe77e497b964f1c8de91513b8569c90ff91",
+  "initial_worktree_clean": false,
+  "initial_changed_files": [
+    "deploy/render-entrypoint.sh",
+    "deploy/render.Dockerfile",
+    "docs/DEPLOYMENT.md",
+    "docs/PHASE7B_EVIDENCE.json",
+    "docs/PHASE7B_REPORT.md",
+    "docs/PROGRESS.md",
+    "docs/RENDER_DEMO.md",
+    "frontend/package.json",
+    "frontend/playwright.cloud.config.ts",
+    "frontend/playwright.config.ts",
+    "frontend/src/features/customer/format.ts",
+    "frontend/src/features/operator/OperatorPage.tsx",
+    "frontend/tests/cloud.test.tsx",
+    "frontend/tests/e2e/cloud.container.ts",
+    "frontend/tsconfig.json",
+    "render.yaml",
+    "src/queueless/api/app.py",
+    "src/queueless/cloud/__init__.py",
+    "src/queueless/cloud/app.py",
+    "src/queueless/cloud/bootstrap.py",
+    "src/queueless/cloud/limits.py",
+    "tests/unit/test_cloud.py"
+  ],
+  "image": {
+    "tag": "queueless-cloud:phase7b",
+    "id": "sha256:1faab0b354f979bfb7cff13da2af4d8d98f8276dd7244af6da21b06f8cc33ec6",
+    "size_bytes": 728537677,
+    "build": "reused cached layers; passed"
+  },
+  "container": {
+    "name": "queueless-phase7c-a",
+    "status": "stopped after smoke checks",
+    "memory_limit_bytes": 512000000,
+    "memory_swap_limit_bytes": 512000000,
+    "effective_memory_swap_limit_bytes": 0,
+    "cpu_quota_microseconds": 10000,
+    "cpu_period_microseconds": 100000,
+    "effective_cpu_vcpus": 0.1,
+    "workers": 1,
+    "user": "10001:10001",
+    "read_only_root": true,
+    "port": "PORT=10038 bound to 127.0.0.1:8109",
+    "native_thread_limits": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    }
+  },
+  "secret": {
+    "source": "verified ignored local serving archive converted to base64",
+    "mounted_read_only": true,
+    "tracked_or_logged": false
+  },
+  "checks": {
+    "health": 200,
+    "readiness": 200,
+    "frontend_dashboard": 200,
+    "synthetic_prediction": 200,
+    "restricted_y15_minutes": 6.548007488250732,
+    "service_probabilities": null,
+    "probability_unavailable_reason": "standalone_point_incompatible",
+    "prediction_label": "synthetic fixed demo input",
+    "effective_cgroup_memory_max": 512000000,
+    "effective_memory_swap_max": 0,
+    "effective_cpu_max": "10000 100000",
+    "memory_current_initial_bytes": 266477568,
+    "memory_peak_bytes_at_sample": 270295040,
+    "docker_stats_sample": "144.3 MiB / 488.3 MiB; 0.20% CPU after smoke request",
+    "cpu_throttled_periods": 566,
+    "cpu_periods": 576,
+    "sustained_load_test": false
+  },
+  "no_commit_push_upload_deployment": true,
+  "phase7c_e": {
+    "date_local": "2026-12-16",
+    "prior_compose_timeout": {
+      "workflow": "Research page shows frozen results and limitations",
+      "initial_timeout_seconds": 30,
+      "cause": "Not determined from available logs and traces; earlier constrained smoke recorded CPU throttling during startup.",
+      "local_dev_harness_repeats": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "resolution_status": "Unresolved: local development reruns do not establish constrained Compose reliability."
+    },
+    "docker_daemon": "Unavailable during this phase; constrained cloud and Compose browser checks were unexecuted.",
+    "backend": {
+      "artifact_free": "394 passed, 9 deselected, 5 warnings",
+      "trusted_full": "403 passed, 5 warnings"
+    },
+    "frontend": {
+      "typecheck": "passed",
+      "lint": "passed",
+      "format": "passed",
+      "unit_tests": "42 passed",
+      "production_build": "passed",
+      "dependency_tree": "passed",
+      "npm_audit": "passed; zero vulnerabilities reported from local audit metadata"
+    },
+    "browser": {
+      "affected_research_workflow_local_dev_harness": "5/5 passed",
+      "constrained_cloud_browser": "unexecuted",
+      "compose_browser": "unexecuted"
+    },
+    "static_quality": {
+      "ruff_check": "passed",
+      "ruff_format": "passed; 207 files",
+      "pip_check": "passed",
+      "git_diff_check": "passed"
+    },
+    "scanner_coverage": {
+      "npm_audit": "completed; zero reported vulnerabilities",
+      "python_dependency_scanner": "not installed/available; not run",
+      "container_image_scanner": "not installed/available; not run",
+      "external_security_scanning": "not performed"
+    },
+    "containers": "No test containers were started during this phase because the Docker daemon was unavailable.",
+    "protected_outcomes_accessed": false,
+    "outcome": "NO-GO for 7C-F: constrained cloud browser verification remains unexecuted and the previous timeout cause remains unresolved."
+  },
+  "phase7c_g": {
+    "date_local": "2026-12-16",
+    "repository_head": "d0d45fe77e497b964f1c8de91513b8569c90ff91",
+    "resource_config": {
+      "memory_bytes": 512000000,
+      "swap_bytes_effective": 0,
+      "cpu_vcpus": 0.1,
+      "workers": 1,
+      "uid": 10001,
+      "root_read_only": true
+    },
+    "resource_measurements": {
+      "startup_repetitions": "unrecorded",
+      "restart_repetitions": "unrecorded",
+      "initialization_durations": "unrecorded",
+      "initial_memory_current_bytes": 266477568,
+      "smoke_peak_memory_bytes": 270295040,
+      "single_docker_stats_sample": "144.3 MiB / 488.3 MiB; 0.20% CPU",
+      "startup_cpu_throttled_periods": 566,
+      "startup_cpu_periods": 576,
+      "latency_throughput_concurrency_soak_overload": "unrecorded",
+      "constrained_security_suite": "unrecorded"
+    },
+    "browser": {
+      "phase7b_cloud_workflows_passed": 8,
+      "phase7b_compose_public": "4 pass, 1 initial timeout, one unchanged rerun pass; timeout cause unknown",
+      "phase7c_e_local_research_repeats_passed": 5,
+      "phase7c_e_constrained_cloud_compose": "unexecuted; Docker daemon unavailable"
+    },
+    "regression": {
+      "artifact_free_backend": "394 passed; 9 deselected; 5 warnings",
+      "trusted_backend": "403 passed; 5 warnings",
+      "frontend_unit": "42 passed",
+      "frontend_typecheck_lint_format_build": "passed",
+      "ruff": "lint passed; format passed for 207 files",
+      "pip_check": "passed",
+      "npm_audit_offline": "zero reported vulnerabilities from local audit metadata",
+      "python_container_external_scanners": "unavailable or not run"
+    },
+    "integrity": {
+      "eight_serving_files": "all match tracked serving manifest SHA-256",
+      "phase3d_protocol": "matches 8486aced37f4eb2ce18497f32871e29f3b8b0b8951d4493b1a1e1c5ae1547ff9",
+      "phase3a_3d_tracked_evidence": "unchanged versus HEAD",
+      "research_revision_map": "unchanged versus HEAD; documented line-ending distinction preserved",
+      "pilot_dataset_manifest_sha256_recorded": "fdb74539d70c453f7362c5042296f8191840991bd02f3f11e8526bc9aa2bc359",
+      "research_dataset_manifest_sha256_recorded": "39410238a5e6915ffb690691d2b6e5479d6088f2619b6d74b10bab0d68d496f3",
+      "dataset_files_available_for_rehash": false,
+      "protected_outcomes_accessed": false
+    },
+    "licensing": "No private cloud transfer or public model redistribution authorization recorded; full transitive/native/image notices pending.",
+    "docker_daemon_phase7c_e_g": "unavailable; no containers launched by these phases; state could not be queried",
+    "overall": "NO-GO for Phase 7D"
+  },
+  "phase7c_b": {
+    "cold_starts": [
+      {
+        "index": 1,
+        "docker_run_ms": 1744.7729999985313,
+        "liveness_ms": 59324.8894999997,
+        "readiness_ms": 59426.19270000432,
+        "idle_sample_seconds": 5,
+        "state": {
+          "oom_killed": false,
+          "exit_code": 0,
+          "restart_count": 0,
+          "memory_limit": 512000000,
+          "memory_swap": 512000000,
+          "nano_cpus": 100000000
+        },
+        "cgroup": {
+          "memory.current": "397803520",
+          "memory.peak": "398471168",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+          "cpu.stat": "usage_usec 6343649\nuser_usec 4382288\nsystem_usec 1961361\nnice_usec 0\nnr_periods 659\nnr_throttled 624\nthrottled_usec 53474089\nnr_bursts 0\nburst_usec 0"
+        },
+        "database": {
+          "locations": 2,
+          "snapshots": 22,
+          "migrations": 1
+        }
+      },
+      {
+        "index": 2,
+        "docker_run_ms": 1235.620799998287,
+        "liveness_ms": 43771.90979999432,
+        "readiness_ms": 43870.31410000054,
+        "idle_sample_seconds": 5,
+        "state": {
+          "oom_killed": false,
+          "exit_code": 0,
+          "restart_count": 0,
+          "memory_limit": 512000000,
+          "memory_swap": 512000000,
+          "nano_cpus": 100000000
+        },
+        "cgroup": {
+          "memory.current": "147693568",
+          "memory.peak": "148332544",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+          "cpu.stat": "usage_usec 4697662\nuser_usec 3796559\nsystem_usec 901103\nnice_usec 0\nnr_periods 494\nnr_throttled 463\nthrottled_usec 41649043\nnr_bursts 0\nburst_usec 0"
+        },
+        "database": {
+          "locations": 2,
+          "snapshots": 22,
+          "migrations": 1
+        }
+      },
+      {
+        "index": 3,
+        "docker_run_ms": 1186.0641999955988,
+        "liveness_ms": 44983.72439999366,
+        "readiness_ms": 45078.95949999511,
+        "idle_sample_seconds": 5,
+        "state": {
+          "oom_killed": false,
+          "exit_code": 0,
+          "restart_count": 0,
+          "memory_limit": 512000000,
+          "memory_swap": 512000000,
+          "nano_cpus": 100000000
+        },
+        "cgroup": {
+          "memory.current": "147005440",
+          "memory.peak": "147595264",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+          "cpu.stat": "usage_usec 4895883\nuser_usec 4002218\nsystem_usec 893665\nnice_usec 0\nnr_periods 518\nnr_throttled 482\nthrottled_usec 43491110\nnr_bursts 0\nburst_usec 0"
+        },
+        "database": {
+          "locations": 2,
+          "snapshots": 22,
+          "migrations": 1
+        }
+      },
+      {
+        "index": 4,
+        "docker_run_ms": 1219.528999994509,
+        "liveness_ms": 45189.1573999892,
+        "readiness_ms": 45287.753899989184,
+        "idle_sample_seconds": 5,
+        "state": {
+          "oom_killed": false,
+          "exit_code": 0,
+          "restart_count": 0,
+          "memory_limit": 512000000,
+          "memory_swap": 512000000,
+          "nano_cpus": 100000000
+        },
+        "cgroup": {
+          "memory.current": "147140608",
+          "memory.peak": "147787776",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+          "cpu.stat": "usage_usec 4952310\nuser_usec 4061197\nsystem_usec 891112\nnice_usec 0\nnr_periods 522\nnr_throttled 487\nthrottled_usec 44012647\nnr_bursts 0\nburst_usec 0"
+        },
+        "database": {
+          "locations": 2,
+          "snapshots": 22,
+          "migrations": 1
+        }
+      },
+      {
+        "index": 5,
+        "docker_run_ms": 1222.1550999965984,
+        "liveness_ms": 52292.04310000932,
+        "readiness_ms": 52391.59090000612,
+        "idle_sample_seconds": 5,
+        "state": {
+          "oom_killed": false,
+          "exit_code": 0,
+          "restart_count": 0,
+          "memory_limit": 512000000,
+          "memory_swap": 512000000,
+          "nano_cpus": 100000000
+        },
+        "cgroup": {
+          "memory.current": "147095552",
+          "memory.peak": "147763200",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+          "cpu.stat": "usage_usec 5589363\nuser_usec 4646215\nsystem_usec 943148\nnice_usec 0\nnr_periods 584\nnr_throttled 550\nthrottled_usec 49678348\nnr_bursts 0\nburst_usec 0"
+        },
+        "database": {
+          "locations": 2,
+          "snapshots": 22,
+          "migrations": 1
+        }
+      }
+    ],
+    "ordinary_restarts": [
+      {
+        "index": 1,
+        "docker_restart_ms": 7088.169300011941,
+        "liveness_ms": 45054.95459999656,
+        "readiness_ms": 45352.94579999754,
+        "database_preserved": true,
+        "database": {
+          "locations": 2,
+          "snapshots": 22,
+          "migrations": 1
+        }
+      },
+      {
+        "index": 2,
+        "docker_restart_ms": 7153.809499999625,
+        "liveness_ms": 46158.448700007284,
+        "readiness_ms": 46254.98420000076,
+        "database_preserved": true,
+        "database": {
+          "locations": 2,
+          "snapshots": 22,
+          "migrations": 1
+        }
+      },
+      {
+        "index": 3,
+        "docker_restart_ms": 6048.22100000456,
+        "liveness_ms": 41430.861200002255,
+        "readiness_ms": 41527.355199999874,
+        "database_preserved": true,
+        "database": {
+          "locations": 2,
+          "snapshots": 22,
+          "migrations": 1
+        }
+      },
+      {
+        "index": 4,
+        "docker_restart_ms": 7541.966899996623,
+        "liveness_ms": 43750.587300004554,
+        "readiness_ms": 43849.19629999786,
+        "database_preserved": true,
+        "database": {
+          "locations": 2,
+          "snapshots": 22,
+          "migrations": 1
+        }
+      },
+      {
+        "index": 5,
+        "docker_restart_ms": 6666.21650000161,
+        "liveness_ms": 39842.10009999515,
+        "readiness_ms": 39850.022699989495,
+        "database_preserved": true,
+        "database": {
+          "locations": 2,
+          "snapshots": 22,
+          "migrations": 1
+        }
+      }
+    ],
+    "failure_cases": {
+      "missing_artifact": {
+        "exit_code": 1,
+        "failed_closed": true
+      },
+      "corrupted_artifact": {
+        "exit_code": 1,
+        "failed_closed": true
+      },
+      "incompatible_database": {
+        "exit_code": 1,
+        "failed_closed": true
+      }
+    },
+    "containers_stopped": true,
+    "image": "sha256:1faab0b354f979bfb7cff13da2af4d8d98f8276dd7244af6da21b06f8cc33ec6 728537677",
+    "archive_sha256": "9bf6f07cf0ab74c4a1c48d5cc6ebaeec043d6744dc7197f8e2083d8fdec7313b",
+    "deadline_seconds_per_start": 240,
+    "restart_initial_ready": {
+      "liveness_ms": 45780.04599999986,
+      "readiness_ms": 45878.63740000466
+    },
+    "restart_final_state": {
+      "oom_killed": false,
+      "exit_code": 0,
+      "restart_count": 0,
+      "memory_limit": 512000000,
+      "memory_swap": 512000000,
+      "nano_cpus": 100000000
+    },
+    "restart_final_cgroup": {
+      "memory.current": "143020032",
+      "memory.peak": "143859712",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "cpu.stat": "usage_usec 4563259\nuser_usec 3897206\nsystem_usec 666053\nnice_usec 0\nnr_periods 455\nnr_throttled 452\nthrottled_usec 41114483\nnr_bursts 0\nburst_usec 0"
+    },
+    "all_expected_failures_closed": true,
+    "peak_bytes_all_observed": 398471168,
+    "peak_below_400_mib": true,
+    "attempt_history": [
+      {
+        "cold_starts": [],
+        "ordinary_restarts": [],
+        "failure_cases": {},
+        "containers_stopped": true,
+        "image": "sha256:1faab0b354f979bfb7cff13da2af4d8d98f8276dd7244af6da21b06f8cc33ec6 728537677",
+        "bundle_sha256": "9bf6f07cf0ab74c4a1c48d5cc6ebaeec043d6744dc7197f8e2083d8fdec7313b",
+        "resource_target": {
+          "memory_bytes": 512000000,
+          "memory_swap_bytes": 512000000,
+          "cpus": 0.1,
+          "workers": 1
+        },
+        "execution_error": "docker exec failed rc=1:   File \"<string>\", line 1\n    from pathlib import Path; p=Path('/sys/fs/cgroup'); d={}; for n in ('memory.current','memory.peak','memory.events','cpu.stat'):  d[n]=(p/n).read_text().strip() if (p/n).exists() else 'missing'; print(d)\n                                                              ^^^\nSyntaxError: invalid syntax\n"
+      }
+    ]
+  },
+  "phase7c_c1": {
+    "image_id": "sha256:1faab0b354f979bfb7cff13da2af4d8d98f8276dd7244af6da21b06f8cc33ec6",
+    "config": {
+      "memory_bytes": 512000000,
+      "swap_bytes": 0,
+      "cpu": 0.1,
+      "workers": 1
+    },
+    "startup_ready_s": 46.03100000000268,
+    "single": {
+      "empty": {
+        "status": 200,
+        "latency_ms": 2856.5078000101494,
+        "point_minutes": 0.0,
+        "probability_status": "withheld",
+        "probability_reason": "standalone_point_incompatible",
+        "interval_model_id": "phase3c_stage3_v1_interval_point"
+      },
+      "nonempty": {
+        "status": 200,
+        "latency_ms": 901.9409000029555,
+        "point_minutes": 6.548007488250732,
+        "probability_status": "withheld",
+        "probability_reason": "standalone_point_incompatible",
+        "interval_model_id": "phase3c_stage3_v1_interval_point"
+      },
+      "high_load": {
+        "status": 200,
+        "latency_ms": 999.2664000019431,
+        "point_minutes": 14.798001289367676,
+        "probability_status": "withheld",
+        "probability_reason": "standalone_point_incompatible",
+        "interval_model_id": "phase3c_stage3_v1_interval_point"
+      }
+    },
+    "batch": {
+      "4": {
+        "status": 200,
+        "latency_ms": 1095.8998999994947,
+        "returned_items": 4
+      },
+      "8": {
+        "status": 200,
+        "latency_ms": 1002.1869000047445,
+        "returned_items": 8
+      },
+      "16": {
+        "status": 200,
+        "latency_ms": 1001.20829998923,
+        "returned_items": 16
+      },
+      "17": {
+        "status": 413,
+        "latency_ms": 94.70430000510532,
+        "returned_items": null
+      }
+    },
+    "concurrency": {
+      "1": {
+        "requests": 1,
+        "wall_s": 0.9530000000086147,
+        "status_counts": {
+          "200": 1,
+          "413": 0,
+          "429": 0,
+          "503": 0
+        },
+        "successful_request_throughput_per_s": 1.0493179433273456
+      },
+      "2": {
+        "requests": 2,
+        "wall_s": 2.25,
+        "status_counts": {
+          "200": 2,
+          "413": 0,
+          "429": 0,
+          "503": 0
+        },
+        "successful_request_throughput_per_s": 0.8888888888888888
+      },
+      "4": {
+        "requests": 4,
+        "wall_s": 2.4069999999919673,
+        "status_counts": {
+          "200": 2,
+          "413": 0,
+          "429": 0,
+          "503": 2
+        },
+        "successful_request_throughput_per_s": 0.8309098462844513
+      },
+      "8": {
+        "requests": 8,
+        "wall_s": 2.687000000005355,
+        "status_counts": {
+          "200": 2,
+          "413": 0,
+          "429": 0,
+          "503": 6
+        },
+        "successful_request_throughput_per_s": 0.7443245254916315
+      },
+      "16": {
+        "requests": 16,
+        "wall_s": 4.312999999994645,
+        "status_counts": {
+          "200": 3,
+          "413": 0,
+          "429": 0,
+          "503": 13
+        },
+        "successful_request_throughput_per_s": 0.6955715279396534
+      }
+    },
+    "response_counts": {
+      "200": 16,
+      "413": 1,
+      "503": 21
+    },
+    "successful_inference_latency": {
+      "n": 16,
+      "median_ms": 2276.267300003383,
+      "p95_ms": 4293.7437999935355,
+      "max_ms": 4294.554100008099
+    },
+    "rejected_latency": {
+      "n": 22,
+      "median_ms": 1386.6693999952986,
+      "p95_ms": 3995.084225001483,
+      "max_ms": 4201.110200010589
+    },
+    "memory_peak_bytes": 157696000,
+    "memory_current_bytes": 157401088,
+    "memory_limit_bytes": 512000000,
+    "swap_limit_bytes": 0,
+    "cpu_limit": "10000 100000",
+    "cpu_usage_delta_usec": 2552683,
+    "cpu_throttled_periods_delta": 234,
+    "cpu_periods_delta": 579,
+    "oom_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "oom_killed": false,
+    "automatic_restarts": 0,
+    "container_stopped": true,
+    "request_timeout_seconds": 90,
+    "rate_window_reset_wait_seconds": 65,
+    "first_attempt": {
+      "failed_due_to": "benchmark script used obsolete API response field name",
+      "startup_ready_s": 54.21899999999732,
+      "cgroup_peak_bytes_before_failure": 398356480,
+      "container_stopped": true
+    },
+    "limitations": [
+      "short local benchmark only",
+      "no 15-minute soak",
+      "low successful sample count; P99 not reported",
+      "no hosted verification"
+    ],
+    "decision": "GO for 7C-C2 short-stage progression; sustained-load acceptance remains open"
+  },
+  "phase7c_c2": {
+    "script": "tools/benchmark_cloud_sustained.py",
+    "local_raw_receipt": "artifacts/cloud/phase7c_c2.json (ignored)",
+    "duration_target_s": 900,
+    "measured_traffic_duration_s": 1344.5,
+    "mixed_request_count": 125,
+    "bursts": 3,
+    "slow_client_results": [
+      {
+        "status_line": "HTTP/1.1 408 Request Timeout",
+        "elapsed_s": 12.0
+      }
+    ],
+    "cancellation_attempts": [
+      {
+        "sent_and_closed": true
+      }
+    ],
+    "by_kind": {
+      "frontend": {
+        "response_counts": {
+          "200": 25
+        },
+        "latency": {
+          "n": 25,
+          "median_ms": 1399.9774999974761,
+          "p95_ms": 3264.760259998728,
+          "max_ms": 4296.745200001169
+        }
+      },
+      "health": {
+        "response_counts": {
+          "200": 25
+        },
+        "latency": {
+          "n": 25,
+          "median_ms": 601.303800009191,
+          "p95_ms": 1630.341680001583,
+          "max_ms": 2165.898199993535
+        }
+      },
+      "ready": {
+        "response_counts": {
+          "200": 25
+        },
+        "latency": {
+          "n": 25,
+          "median_ms": 2456.010399997467,
+          "p95_ms": 4676.693580008575,
+          "max_ms": 471204.00689999224
+        }
+      },
+      "single": {
+        "response_counts": {
+          "200": 21,
+          "503": 1,
+          "429": 3
+        },
+        "latency": {
+          "n": 25,
+          "median_ms": 2603.1779999902938,
+          "p95_ms": 7806.495560004252,
+          "max_ms": 471203.97600000433
+        }
+      },
+      "batch16": {
+        "response_counts": {
+          "200": 22,
+          "429": 3
+        },
+        "latency": {
+          "n": 25,
+          "median_ms": 2663.171499996679,
+          "p95_ms": 7408.036200003692,
+          "max_ms": 471202.04200000444
+        }
+      }
+    },
+    "inference_response_counts": {
+      "200": 50,
+      "503": 42,
+      "429": 6
+    },
+    "successful_inference_latency": {
+      "n": 50,
+      "median_ms": 2798.4418000050937,
+      "p95_ms": 471203.1057000044,
+      "max_ms": 754307.9983999924
+    },
+    "rejected_inference_latency": {
+      "n": 48,
+      "median_ms": 1190.1640499927453,
+      "p95_ms": 752122.6526500031,
+      "max_ms": 752229.1573999973
+    },
+    "successful_inference_throughput_per_s": 0.03718854592785422,
+    "all_inference_response_throughput_per_s": 0.07288955001859428,
+    "startup_ready_s": 54.687000000005355,
+    "peak_memory_bytes": 404467712,
+    "peak_below_400_mib": true,
+    "peak_headroom_bytes": 14962688,
+    "post_load_30s_memory_current_bytes": 403808256,
+    "cpu_usage_delta_usec": 9242512,
+    "cpu_throttled_periods_delta": 905,
+    "cpu_periods_delta": 1124,
+    "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "oom_killed": false,
+    "restart_count": 0,
+    "errors": [],
+    "container_stopped": true,
+    "responsiveness_incident": "One mixed iteration recorded about 471 seconds for readiness/single/batch responses; burst inference requests reached about 754 seconds. Cause unproven and coincident with tool connection reset. Responsiveness and bounded queueing are not established.",
+    "no_unbounded_queue_claim": false,
+    "decision": "NO-GO for 7C-D until long response stall is explained and a valid sustained run confirms responsiveness"
+  },
+  "phase7c_c3": {
+    "scope": "short diagnostic comparisons only; no sustained rerun",
+    "reconciled_c2_counts": "25 completed ticks x 5 regular requests = 125; 3 bursts x 16 = 48; plus one slow and one cancellation attempt",
+    "client_timing_findings": [
+      "The C2 loop awaits every request in each tick before scheduling the next; elapsed wall time includes stalled client futures and does not prove continuous 15-minute traffic.",
+      "urllib request timeout=90 seconds is a socket inactivity timeout, not a hard wall deadline. Observed 471-754-second request durations are therefore possible if the client/host is paused or data arrives intermittently.",
+      "At C2 elapsed 115 seconds, readiness, single and batch requests started together and each reported about 471 seconds, while concurrent frontend and health returned in about 1.1 and 0.5 seconds. Burst tails reached about 754 seconds.",
+      "C2 cgroup period delta was 1124 periods, about 112.4 seconds at 100 ms/period, during 1344.5 wall seconds. This suggests an interruption in container scheduling or host time accounting; cause is not proven.",
+      "An interrupted tool connection coincided with C2; no evidence isolates the tool, Docker Desktop, operating system sleep, or application as the cause."
+    ],
+    "server_review": [
+      "CloudBoundary caps active application requests at eight and rejects excess with 503; Uvicorn has a 16-connection concurrency limit.",
+      "BoundedModels uses a nonblocking two-permit semaphore in the worker; inference capacity rejections return 503. There is no intentional unbounded inference queue.",
+      "FastAPI health and readiness are synchronous endpoints using the threadpool; readiness also checks SQLite. They can be delayed by worker/CPU contention. Existing middleware and threadpool scheduling can delay response start, but do not explain the 471-second event from available evidence.",
+      "Cloud body receive has a 10-second deadline; cancellation does not release an inference permit until work finishes."
+    ],
+    "diagnostic_comparisons": [
+      {
+        "cpu_vcpus": 0.1,
+        "memory_limit_bytes": 512000000,
+        "swap_bytes": 0,
+        "workers": 1,
+        "startup_ready_s": 53.75,
+        "idle_health_max_ms": 60.83430000580847,
+        "idle_ready_max_ms": 98.00280000490602,
+        "single_inference_max_ms": 2599.9518000026,
+        "burst_request_count": 8,
+        "burst_response_counts": {
+          "200": 2,
+          "503": 6
+        },
+        "burst_max_ms": 2788.39980000339,
+        "peak_memory_bytes": 402845696,
+        "idle_memory_bytes": 402558976,
+        "cpu_usage_delta_usec": 1083140,
+        "cpu_throttled_periods": 108,
+        "cpu_periods": 109,
+        "oom_killed": false,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "automatic_restarts": 0,
+        "error": null,
+        "stopped": true
+      },
+      {
+        "cpu_vcpus": 0.25,
+        "memory_limit_bytes": 512000000,
+        "swap_bytes": 0,
+        "workers": 1,
+        "startup_ready_s": 17.156000000002678,
+        "idle_health_max_ms": 56.48819998896215,
+        "idle_ready_max_ms": 22.133399994345382,
+        "single_inference_max_ms": 963.1276000000071,
+        "burst_request_count": 8,
+        "burst_response_counts": {
+          "200": 2,
+          "503": 6
+        },
+        "burst_max_ms": 1082.8716999967583,
+        "peak_memory_bytes": 150831104,
+        "idle_memory_bytes": 150802432,
+        "cpu_usage_delta_usec": 1061834,
+        "cpu_throttled_periods": 42,
+        "cpu_periods": 43,
+        "oom_killed": false,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "automatic_restarts": 0,
+        "error": null,
+        "stopped": true
+      },
+      {
+        "cpu_vcpus": 0.5,
+        "memory_limit_bytes": 512000000,
+        "swap_bytes": 0,
+        "workers": 1,
+        "startup_ready_s": 9.25,
+        "idle_health_max_ms": 32.906299995374866,
+        "idle_ready_max_ms": 16.238799988059327,
+        "single_inference_max_ms": 435.2579999977024,
+        "burst_request_count": 8,
+        "burst_response_counts": {
+          "200": 2,
+          "503": 6
+        },
+        "burst_max_ms": 375.1428000105079,
+        "peak_memory_bytes": 151502848,
+        "idle_memory_bytes": 151212032,
+        "cpu_usage_delta_usec": 845594,
+        "cpu_throttled_periods": 17,
+        "cpu_periods": 18,
+        "oom_killed": false,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "automatic_restarts": 0,
+        "error": null,
+        "stopped": true
+      }
+    ],
+    "request_deadlines": {
+      "startup_ready_s": 240,
+      "client_socket_inactivity_s": 90,
+      "docker_command_s": 120
+    },
+    "post_load_memory_c2_bytes": 403808256,
+    "recommendation": "Smallest fix: change the benchmark harness to a monotonic fixed-cadence producer with bounded outstanding requests, a true end-to-end deadline and client/container heartbeat timestamps. Keep server controls and acceptance criteria unchanged. Repeat sustained validation only after this is reviewed; do not attribute the prior stall without independent evidence.",
+    "decision": "NO-GO for 7C-D; C2 responsiveness and continuous traffic remain unverified"
+  },
+  "phase7c_c4a": {
+    "script": "tools/benchmark_cloud_sustained.py",
+    "focused_unittest": "5 passed",
+    "first_smoke_preserved": true,
+    "first_smoke_client_pause_flag": true,
+    "repaired_smoke": {
+      "duration_target_s": 120,
+      "traffic_wall_s": 124.75,
+      "scheduled": 138,
+      "completed": 114,
+      "skipped": 24,
+      "accounting": {
+        "scheduled": 138,
+        "skipped": 24,
+        "completed": 114,
+        "outstanding": 0
+      },
+      "invalid_interval_flags": {
+        "client_pause": false,
+        "docker_pause": false,
+        "cgroup_wall_gap": false
+      },
+      "peak_memory_bytes": 153997312,
+      "post_load_memory_bytes": 153350144,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "oom_killed": false,
+      "automatic_restarts": 0,
+      "cpu_throttled_periods": 1215,
+      "cpu_periods": 1262,
+      "errors": [],
+      "container_stopped": true
+    },
+    "targeted_probe": {
+      "duration_target_s": 30,
+      "scheduled": 40,
+      "completed": 29,
+      "skipped": 11,
+      "slow_client_status": [
+        "HTTP/1.1 408 Request Timeout"
+      ],
+      "cancel_client_status": [
+        "sent_and_closed"
+      ],
+      "invalid_interval_flags": {
+        "client_pause": false,
+        "docker_pause": false,
+        "cgroup_wall_gap": false
+      },
+      "container_stopped": true
+    },
+    "prior_c2_evidence_preserved": true,
+    "decision": "GO for a new full sustained benchmark; the original C2 failure remains unresolved"
+  },
+  "phase7c_c4b_attempt1": {
+    "raw_receipt": "artifacts/cloud/phase7c_c4b_attempt1.json (ignored)",
+    "target_seconds": 900,
+    "traffic_wall_seconds": 898.0789999999979,
+    "acceptance": "invalid: below the required 900 seconds",
+    "scheduled": 1030,
+    "completed": 942,
+    "skipped": 88,
+    "pause_flags": "client=false, docker=false, cgroup_wall_gap=false",
+    "peak_memory_bytes": 407719936,
+    "oom_events": 0,
+    "unexpected_restarts": 0,
+    "cause": "fixed-cadence loop excluded the tick at exactly 900 seconds"
+  },
+  "phase7c_c4b": {
+    "script": "tools/benchmark_cloud_sustained.py",
+    "raw_receipt": "artifacts/cloud/phase7c_c4b.json (ignored)",
+    "first_invalid_attempt_preserved": "artifacts/cloud/phase7c_c4b_attempt1.json (ignored); 898.079-second traffic window",
+    "target_duration_s": 900,
+    "scheduled_duration_s": 900.0309999999881,
+    "traffic_wall_s": 901.390000000014,
+    "minimum_duration_satisfied": true,
+    "scheduled": 1043,
+    "completed": 950,
+    "skipped": 93,
+    "accounting": {
+      "scheduled": 1043,
+      "skipped": 93,
+      "completed": 950,
+      "outstanding": 0
+    },
+    "skip_reasons": {
+      "client_capacity": 93
+    },
+    "response_counts_by_kind": {
+      "frontend": {
+        "counts": {
+          "200": 179
+        },
+        "latency": {
+          "n": 179,
+          "median_ms": 1187.000000005355,
+          "p95_ms": 2483.9999999967404,
+          "max_ms": 17983.99999999674
+        }
+      },
+      "health": {
+        "counts": {
+          "200": 179
+        },
+        "latency": {
+          "n": 179,
+          "median_ms": 390.00000001396984,
+          "p95_ms": 1280.9999999881256,
+          "max_ms": 16187.000000005355
+        }
+      },
+      "ready": {
+        "counts": {
+          "200": 178,
+          "transport_error": 1
+        },
+        "latency": {
+          "n": 179,
+          "median_ms": 1578.0000000086147,
+          "p95_ms": 3390.00000001397,
+          "max_ms": 18030.999999988126
+        }
+      },
+      "single": {
+        "counts": {
+          "200": 165,
+          "503": 10,
+          "429": 2,
+          "transport_error": 1
+        },
+        "latency": {
+          "n": 178,
+          "median_ms": 1483.9999999967404,
+          "p95_ms": 3404.100000011386,
+          "max_ms": 18030.999999988126
+        }
+      },
+      "batch16": {
+        "counts": {
+          "200": 166,
+          "503": 10,
+          "429": 1
+        },
+        "latency": {
+          "n": 177,
+          "median_ms": 1483.9999999967404,
+          "p95_ms": 3302.799999993293,
+          "max_ms": 17890.00000001397
+        }
+      },
+      "burst": {
+        "counts": {
+          "503": 30,
+          "200": 18
+        },
+        "latency": {
+          "n": 48,
+          "median_ms": 1390.0000000139698,
+          "p95_ms": 2143.6000000016065,
+          "max_ms": 3187.000000005355
+        }
+      },
+      "slow_client": {
+        "counts": {
+          "HTTP/1.1 408 Request Timeout": 5
+        },
+        "latency": {
+          "n": 5,
+          "median_ms": 12015.00000001397,
+          "p95_ms": 12015.00000001397,
+          "max_ms": 12015.00000001397
+        }
+      },
+      "cancel_client": {
+        "counts": {
+          "sent_and_closed": 5
+        },
+        "latency": {
+          "n": 5,
+          "median_ms": 15.000000013969839,
+          "p95_ms": 15.000000013969839,
+          "max_ms": 15.000000013969839
+        }
+      }
+    },
+    "inference_success_latency": {
+      "n": 349,
+      "median_ms": 1578.0000000086147,
+      "p95_ms": 3346.4000000036285,
+      "max_ms": 17890.00000001397
+    },
+    "inference_rejection_latency": {
+      "n": 53,
+      "median_ms": 875.0,
+      "p95_ms": 1569.0000000002328,
+      "max_ms": 2187.000000005355
+    },
+    "schedule_delay": {
+      "n": 940,
+      "median_ms": 0.0,
+      "p95_ms": 15.000000013969839,
+      "max_ms": 15.000000013969839
+    },
+    "successful_inference_throughput_per_s": 0.387179800086527,
+    "all_response_throughput_per_s": 1.0539278225851023,
+    "timeout_rows": [
+      {
+        "kind": "ready",
+        "tick": 136,
+        "latency_ms": 18030.999999988126,
+        "error": "curl_exit_28"
+      },
+      {
+        "kind": "single",
+        "tick": 136,
+        "latency_ms": 18030.999999988126,
+        "error": "curl_exit_28"
+      }
+    ],
+    "client_heartbeat_count": 894,
+    "container_heartbeat_count": 119,
+    "max_client_heartbeat_gap_s": 1.0310000000172295,
+    "invalid_interval_flags": {
+      "client_pause": false,
+      "docker_pause": false,
+      "cgroup_wall_gap": false
+    },
+    "memory_limit_bytes": 512000000,
+    "swap_limit_bytes": 0,
+    "cpu_limit": "10000 100000",
+    "peak_memory_bytes": 407916544,
+    "peak_below_400_mib": true,
+    "post_load_memory_current_bytes": 407207936,
+    "cpu_usage_delta_usec": 52423396,
+    "cpu_throttled_periods_delta": 5035,
+    "cpu_periods_delta": 6820,
+    "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "oom_killed": false,
+    "automatic_restarts": 0,
+    "errors": [],
+    "container_stopped": true,
+    "decision": "NO-GO for 7C-D: duration/resource/admission passed, readiness timed out once and health max latency reached 16.2 seconds; responsiveness criterion not met",
+    "hosted_verification": false
+  },
+  "phase7c_c5": {
+      "status":  "diagnostic_complete_no_application_change",
+      "method":  "Two 9-tick, 5-second-cadence mixed profiles after 16 idle probes; temporary read-only-mounted runtime instrumentation; same cloud app/security, one worker, 0.1 CPU, 512000000-byte memory, zero swap. Instrumentation adds overhead; short samples are not sustained acceptance.",
+      "startup_ready_s":  56.36,
+      "mixed_profile_wall_s":  [
+                                   40.17,
+                                   42.7
+                               ],
+      "idle_health_max_ms":  94,
+      "idle_ready_max_ms":  78,
+      "mixed_client_counts":  {
+                                  "total":  122,
+                                  "health_200":  18,
+                                  "ready_200":  18,
+                                  "single_200":  11,
+                                  "batch16_200":  12,
+                                  "frontend_200":  18,
+                                  "rate_429":  19,
+                                  "overload_503":  20,
+                                  "timeouts":  0
+                              },
+      "event_loop_lag_ms":  {
+                                "samples":  900,
+                                "p50":  1.6,
+                                "p95":  1101.9,
+                                "max":  1899.1
+                            },
+      "health_client_ms":  {
+                               "n":  18,
+                               "p95":  1766,
+                               "max":  2562
+                           },
+      "ready_client_ms":  {
+                              "n":  18,
+                              "p95":  3156,
+                              "max":  3203
+                          },
+      "ready_db_probe_ms":  {
+                                "n":  27,
+                                "p95":  2453.7,
+                                "max":  2742.3
+                            },
+      "inference_worker_entry_ms":  {
+                                        "n":  48,
+                                        "p95":  698.9,
+                                        "max":  1802.5
+                                    },
+      "inference_permit_acquire_ms":  {
+                                          "n":  48,
+                                          "max":  0
+                                      },
+      "inference_model_execution_ms":  {
+                                           "n":  29,
+                                           "p95":  3101.8,
+                                           "max":  4501.2
+                                       },
+      "cgroup":  {
+                     "memory_max_bytes":  512000000,
+                     "swap_max_bytes":  0,
+                     "cpu_max":  "10000 100000",
+                     "memory_peak_bytes":  404021248,
+                     "memory_current_after_bytes":  403693568,
+                     "oom_events":  0,
+                     "oom_kills":  0,
+                     "restart_count":  0,
+                     "cpu_periods_delta":  819,
+                     "cpu_throttled_periods_delta":  476
+                 },
+      "comparison_to_c4b":  "The valid 901.39-second C4B run remains failed for responsiveness: health max 16.187 s and one readiness timeout around 18.031 s. C5 does not replace or clear that result.",
+      "conclusion":  "At 0.1 CPU, CPU throttling and event-loop scheduling delay affect all paths. Synchronous health/readiness share FastAPI worker dispatch with inference; readiness also opens a SQLite write transaction. Nonblocking inference permit acquisition is not the long wait. Causal contribution of each factor needs an approved focused change and re-test.",
+      "proposed_targets":  "Prospective only: bounded mixed health P95 \u003c=1 s and max \u003c=3 s; readiness P95 \u003c=2 s and max \u003c=5 s; zero health/readiness timeouts. Preserve existing memory, OOM, restart and overload criteria. Re-run short profile before a new sustained acceptance test.",
+      "errors":  [
+
+                 ],
+      "container_stopped":  true
+  },
+  "phase7c_c6a": {
+      "status":  "short_profiles_pass_prospective_targets_sustained_revalidation_pending",
+      "baseline":  "phase7c_c5; original C4B 901.39-second responsiveness failure preserved",
+      "method":  "Three sequential source changes; focused tests then identical two-by-nine-tick, five-second-cadence short profiles with temporary runtime instrumentation and trusted bundle. Each used a cached local derivative of the verified phase7b image, unchanged runtime/dependencies/frontend, 0.1 CPU, 512000000-byte memory, zero swap, one worker and security controls. Per-profile P95 uses sorted index floor(0.95*(n-1)); small samples and instrumentation do not establish sustained reliability.",
+      "stages":  [
+                     {
+                         "stage":  "async_liveness",
+                         "image_id":  "sha256:33aa238a4b70b14f63240339db81c28d8b76f371ebc752bba876ab90faf14575",
+                         "startup_ready_s":  53.78,
+                         "mixed_requests":  122,
+                         "profile_wall_s":  [
+                                                40.2,
+                                                42.7
+                                            ],
+                         "health":  {
+                                        "samples":  18,
+                                        "status_200":  18,
+                                        "p95_ms":  203,
+                                        "max_ms":  500
+                                    },
+                         "readiness":  {
+                                           "samples":  18,
+                                           "status_200":  18,
+                                           "p95_ms":  3406,
+                                           "max_ms":  5094,
+                                           "request_db_probe_samples":  27
+                                       },
+                         "event_loop_lag":  {
+                                                "samples":  900,
+                                                "p95_ms":  1591.8,
+                                                "max_ms":  3494.1
+                                            },
+                         "overload":  {
+                                          "status_429":  19,
+                                          "status_503":  18,
+                                          "timeouts":  0
+                                      },
+                         "cgroup":  {
+                                        "memory_max_bytes":  "512000000",
+                                        "swap_max_bytes":  "0",
+                                        "cpu_max":  "10000 100000",
+                                        "peak_bytes":  393338880,
+                                        "post_profile_current_bytes":  392994816,
+                                        "cpu_periods_delta":  808,
+                                        "cpu_throttled_periods_delta":  488,
+                                        "memory_events":  "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+                                        "oom_killed":  false,
+                                        "restart_count":  0
+                                    },
+                         "errors":  [
+
+                                    ],
+                         "container_stopped":  true
+                     },
+                     {
+                         "stage":  "bounded_background_database_readiness",
+                         "image_id":  "sha256:86541951d0ee392a1e6e0a2a2fbcc48499bd00de680fffc438e96f2b9347d4ac",
+                         "startup_ready_s":  54.94,
+                         "mixed_requests":  122,
+                         "profile_wall_s":  [
+                                                40.26,
+                                                43.11
+                                            ],
+                         "health":  {
+                                        "samples":  18,
+                                        "status_200":  18,
+                                        "p95_ms":  656,
+                                        "max_ms":  703
+                                    },
+                         "readiness":  {
+                                           "samples":  18,
+                                           "status_200":  18,
+                                           "p95_ms":  562,
+                                           "max_ms":  765,
+                                           "request_db_probe_samples":  0
+                                       },
+                         "event_loop_lag":  {
+                                                "samples":  900,
+                                                "p95_ms":  1410.9,
+                                                "max_ms":  3104.9
+                                            },
+                         "overload":  {
+                                          "status_429":  20,
+                                          "status_503":  20,
+                                          "timeouts":  0
+                                      },
+                         "cgroup":  {
+                                        "memory_max_bytes":  "512000000",
+                                        "swap_max_bytes":  "0",
+                                        "cpu_max":  "10000 100000",
+                                        "peak_bytes":  404553728,
+                                        "post_profile_current_bytes":  404287488,
+                                        "cpu_periods_delta":  858,
+                                        "cpu_throttled_periods_delta":  508,
+                                        "memory_events":  "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+                                        "oom_killed":  false,
+                                        "restart_count":  0
+                                    },
+                         "errors":  [
+
+                                    ],
+                         "container_stopped":  true
+                     },
+                     {
+                         "stage":  "two_bounded_probe_slots",
+                         "image_id":  "sha256:941b7764f586e407d8c7a2440ad28f45ad3b4af7435ca50ccfdf96de05b4428a",
+                         "startup_ready_s":  56.89,
+                         "mixed_requests":  122,
+                         "profile_wall_s":  [
+                                                40.22,
+                                                42.52
+                                            ],
+                         "health":  {
+                                        "samples":  18,
+                                        "status_200":  18,
+                                        "p95_ms":  594,
+                                        "max_ms":  703
+                                    },
+                         "readiness":  {
+                                           "samples":  18,
+                                           "status_200":  18,
+                                           "p95_ms":  703,
+                                           "max_ms":  719,
+                                           "request_db_probe_samples":  0
+                                       },
+                         "event_loop_lag":  {
+                                                "samples":  900,
+                                                "p95_ms":  2006.8,
+                                                "max_ms":  3701.1
+                                            },
+                         "overload":  {
+                                          "status_429":  20,
+                                          "status_503":  19,
+                                          "timeouts":  0
+                                      },
+                         "cgroup":  {
+                                        "memory_max_bytes":  "512000000",
+                                        "swap_max_bytes":  "0",
+                                        "cpu_max":  "10000 100000",
+                                        "peak_bytes":  404226048,
+                                        "post_profile_current_bytes":  403927040,
+                                        "cpu_periods_delta":  835,
+                                        "cpu_throttled_periods_delta":  503,
+                                        "memory_events":  "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+                                        "oom_killed":  false,
+                                        "restart_count":  0
+                                    },
+                         "errors":  [
+
+                                    ],
+                         "container_stopped":  true
+                     }
+                 ],
+      "focused_checks":  [
+                             "After async liveness: 41 passed, 1 artifact-dependent deselected, 1 Starlette deprecation warning; Ruff format passed.",
+                             "After readiness: 50 passed, 6 artifact-dependent deselected, 1 warning; Ruff lint passed.",
+                             "After admission isolation: 50 passed, 6 artifact-dependent deselected, 1 warning; Ruff lint/format passed.",
+                             "Final focused check including periodic database failure: 51 passed, 6 artifact-dependent deselected, 1 warning; Ruff lint/format passed."
+                         ],
+      "initial_test_failure":  "First borrowed-venv command lacked clone PYTHONPATH and failed during collection with ModuleNotFoundError for queueless.cloud; rerun with clone src path passed. No test weakened.",
+      "trusted_smoke":  {
+                            "image_id":  "sha256:941b7764f586e407d8c7a2440ad28f45ad3b4af7435ca50ccfdf96de05b4428a",
+                            "ready_s":  38.53,
+                            "point_y15_minutes":  6.548007488250732,
+                            "guard_reason":  "standalone_point_incompatible",
+                            "interval_model_separate":  true,
+                            "operator_analytics_status":  403,
+                            "operator_ingestion_status":  403,
+                            "health_status":  200,
+                            "ready_status":  200,
+                            "oom_killed":  false,
+                            "restart_count":  0,
+                            "container_stopped":  true,
+                            "errors":  [
+
+                                       ]
+                        },
+      "changes":  [
+                      "health handler is async, avoiding sync worker dispatch",
+                      "readiness uses periodic database probe with 3-second max age, file identity check and fail-closed stale or changed state",
+                      "two health/readiness slots are bounded separately from eight ordinary active requests; inference concurrency remains two"
+                  ],
+      "limitations":  [
+                          "The 901.39-second C4B responsiveness failure remains valid and is not cleared by short profiles.",
+                          "Event-loop lag remains high at 0.1 CPU; measurements varied across runs.",
+                          "Readiness can report unavailable until the next bounded probe after a database change.",
+                          "The final full Dockerfile build was interrupted while the unrelated frontend npm ci stage waited; local diagnostic images derive from the verified phase7b runtime with only changed Python source.",
+                          "No full backend suite or 15-minute benchmark was run in C6A."
+                      ],
+      "decision":  "GO for C6B sustained revalidation only; NO-GO for 7C-D or cloud deployment until sustained responsiveness and full deployment build are verified."
+  },
+  "phase7c_c6b1": {
+      "status":  "verified_local_full_deployment_image",
+      "receipt":  "docs/PHASE7C_C6B1_VERIFICATION.json",
+      "image_tag":  "queueless-cloud:phase7c-c6b1",
+      "image_id":  "sha256:8c7271483044753057e2526f1c197d7fc670195672d51ef53a4d699df1f8de29",
+      "source_fingerprint_sha256":  "01498093fc14e26d9fd92fb740422a423e7b1c57b960b4c1b2ef2a0239a103d6",
+      "startup_ready_seconds":  90.62,
+      "peak_memory_bytes":  403660800,
+      "oom_killed":  false,
+      "restart_count":  0,
+      "prediction_y15_minutes":  6.548007488250732,
+      "probability_guard_reason":  "standalone_point_incompatible",
+      "operator_endpoints_status":  403,
+      "missing_database_ready_status":  503,
+      "missing_bundle_exit_code":  1,
+      "corrupt_bundle_exit_code":  1,
+      "containers_stopped":  true,
+      "sustained_benchmark_run":  false
+  },
+  "phase7c_c6b2": {
+      "script":  "tools/benchmark_cloud_sustained.py",
+      "raw_receipt":  "artifacts/cloud/phase7c_c6b2.json (ignored)",
+      "image_tag":  "queueless-cloud:phase7c-c6b1",
+      "image_id":  "sha256:8c7271483044753057e2526f1c197d7fc670195672d51ef53a4d699df1f8de29",
+      "source_fingerprint_sha256":  "01498093fc14e26d9fd92fb740422a423e7b1c57b960b4c1b2ef2a0239a103d6",
+      "target_duration_s":  900,
+      "scheduled_duration_s":  900.0620000000054,
+      "traffic_wall_s":  909.3589999999967,
+      "minimum_duration_satisfied":  true,
+      "scheduled":  1043,
+      "started":  826,
+      "completed":  826,
+      "skipped":  217,
+      "accounting":  {
+                         "scheduled":  1043,
+                         "skipped":  217,
+                         "completed":  826,
+                         "outstanding":  0
+                     },
+      "skip_reasons":  {
+                           "client_capacity":  217
+                       },
+      "response_counts_by_kind":  {
+                                      "frontend":  {
+                                                       "counts":  {
+                                                                      "200":  171,
+                                                                      "transport_error":  3,
+                                                                      "503":  3
+                                                                  },
+                                                       "latency":  {
+                                                                       "n":  177,
+                                                                       "median_ms":  4469,
+                                                                       "p95_ms":  10084,
+                                                                       "max_ms":  18078
+                                                                   }
+                                                   },
+                                      "health":  {
+                                                     "counts":  {
+                                                                    "200":  171,
+                                                                    "transport_error":  3,
+                                                                    "503":  2
+                                                                },
+                                                     "latency":  {
+                                                                     "n":  176,
+                                                                     "median_ms":  2172,
+                                                                     "p95_ms":  4840,
+                                                                     "max_ms":  18109
+                                                                 }
+                                                 },
+                                      "ready":  {
+                                                    "counts":  {
+                                                                   "200":  107,
+                                                                   "503":  57,
+                                                                   "transport_error":  2
+                                                               },
+                                                    "latency":  {
+                                                                    "n":  166,
+                                                                    "median_ms":  2172,
+                                                                    "p95_ms":  4715,
+                                                                    "max_ms":  18109
+                                                                }
+                                                },
+                                      "single":  {
+                                                     "counts":  {
+                                                                    "503":  35,
+                                                                    "200":  107,
+                                                                    "transport_error":  2
+                                                                },
+                                                     "latency":  {
+                                                                     "n":  144,
+                                                                     "median_ms":  8766,
+                                                                     "p95_ms":  12672,
+                                                                     "max_ms":  18093
+                                                                 }
+                                                 },
+                                      "batch16":  {
+                                                      "counts":  {
+                                                                     "503":  29,
+                                                                     "200":  99,
+                                                                     "transport_error":  2
+                                                                 },
+                                                      "latency":  {
+                                                                      "n":  130,
+                                                                      "median_ms":  9156.5,
+                                                                      "p95_ms":  13033.8,
+                                                                      "max_ms":  18093
+                                                                  }
+                                                  },
+                                      "burst":  {
+                                                    "counts":  {
+                                                                   "503":  13,
+                                                                   "200":  10
+                                                               },
+                                                    "latency":  {
+                                                                    "n":  23,
+                                                                    "median_ms":  5250,
+                                                                    "p95_ms":  12934.6,
+                                                                    "max_ms":  13110
+                                                                }
+                                                },
+                                      "slow_client":  {
+                                                          "counts":  {
+                                                                         "HTTP/1.1 408 Request Timeout":  4,
+                                                                         "slow_client_error":  1
+                                                                     },
+                                                          "latency":  {
+                                                                          "n":  5,
+                                                                          "median_ms":  13062,
+                                                                          "p95_ms":  24256,
+                                                                          "max_ms":  27031
+                                                                      }
+                                                      },
+                                      "cancel_client":  {
+                                                            "counts":  {
+                                                                           "sent_and_closed":  5
+                                                                       },
+                                                            "latency":  {
+                                                                            "n":  5,
+                                                                            "median_ms":  16,
+                                                                            "p95_ms":  28,
+                                                                            "max_ms":  31
+                                                                        }
+                                                        }
+                                  },
+      "inference_success_latency":  {
+                                        "n":  216,
+                                        "median_ms":  9546.5,
+                                        "p95_ms":  13004.3,
+                                        "max_ms":  15172
+                                    },
+      "inference_rejection_latency":  {
+                                          "n":  77,
+                                          "median_ms":  4469,
+                                          "p95_ms":  7062,
+                                          "max_ms":  7359
+                                      },
+      "inference_timeout_rows":  [
+                                     {
+                                         "kind":  "single",
+                                         "tick":  145,
+                                         "status":  "transport_error",
+                                         "error":  "curl_exit_28",
+                                         "latency_ms":  18093
+                                     },
+                                     {
+                                         "kind":  "batch16",
+                                         "tick":  145,
+                                         "status":  "transport_error",
+                                         "error":  "curl_exit_28",
+                                         "latency_ms":  18093
+                                     },
+                                     {
+                                         "kind":  "single",
+                                         "tick":  149,
+                                         "status":  "transport_error",
+                                         "error":  "curl_exit_28",
+                                         "latency_ms":  18078
+                                     },
+                                     {
+                                         "kind":  "batch16",
+                                         "tick":  149,
+                                         "status":  "transport_error",
+                                         "error":  "curl_exit_28",
+                                         "latency_ms":  18078
+                                     }
+                                 ],
+      "all_timeout_rows":  [
+                               {
+                                   "kind":  "frontend",
+                                   "tick":  145,
+                                   "status":  "transport_error",
+                                   "error":  "curl_exit_28",
+                                   "latency_ms":  18078
+                               },
+                               {
+                                   "kind":  "health",
+                                   "tick":  145,
+                                   "status":  "transport_error",
+                                   "error":  "curl_exit_28",
+                                   "latency_ms":  18109
+                               },
+                               {
+                                   "kind":  "ready",
+                                   "tick":  145,
+                                   "status":  "transport_error",
+                                   "error":  "curl_exit_28",
+                                   "latency_ms":  18109
+                               },
+                               {
+                                   "kind":  "single",
+                                   "tick":  145,
+                                   "status":  "transport_error",
+                                   "error":  "curl_exit_28",
+                                   "latency_ms":  18093
+                               },
+                               {
+                                   "kind":  "batch16",
+                                   "tick":  145,
+                                   "status":  "transport_error",
+                                   "error":  "curl_exit_28",
+                                   "latency_ms":  18093
+                               },
+                               {
+                                   "kind":  "frontend",
+                                   "tick":  146,
+                                   "status":  "transport_error",
+                                   "error":  "curl_exit_28",
+                                   "latency_ms":  18047
+                               },
+                               {
+                                   "kind":  "health",
+                                   "tick":  146,
+                                   "status":  "transport_error",
+                                   "error":  "curl_exit_28",
+                                   "latency_ms":  18078
+                               },
+                               {
+                                   "kind":  "frontend",
+                                   "tick":  149,
+                                   "status":  "transport_error",
+                                   "error":  "curl_exit_28",
+                                   "latency_ms":  18078
+                               },
+                               {
+                                   "kind":  "health",
+                                   "tick":  149,
+                                   "status":  "transport_error",
+                                   "error":  "curl_exit_28",
+                                   "latency_ms":  18062
+                               },
+                               {
+                                   "kind":  "ready",
+                                   "tick":  149,
+                                   "status":  "transport_error",
+                                   "error":  "curl_exit_28",
+                                   "latency_ms":  18078
+                               },
+                               {
+                                   "kind":  "single",
+                                   "tick":  149,
+                                   "status":  "transport_error",
+                                   "error":  "curl_exit_28",
+                                   "latency_ms":  18078
+                               },
+                               {
+                                   "kind":  "batch16",
+                                   "tick":  149,
+                                   "status":  "transport_error",
+                                   "error":  "curl_exit_28",
+                                   "latency_ms":  18078
+                               }
+                           ],
+      "health_timeout_count":  3,
+      "ready_timeout_count":  2,
+      "schedule_delay":  {
+                             "n":  816,
+                             "median_ms":  0,
+                             "p95_ms":  16,
+                             "max_ms":  62
+                         },
+      "client_heartbeat_count":  897,
+      "container_heartbeat_count":  58,
+      "max_client_heartbeat_gap_s":  1.047,
+      "max_container_heartbeat_gap_s":  23.593,
+      "invalid_interval_flags":  {
+                                     "client_pause":  false,
+                                     "docker_pause":  false,
+                                     "cgroup_wall_gap":  false
+                                 },
+      "memory_limit_bytes":  512000000,
+      "swap_limit_bytes":  0,
+      "cpu_limit":  "10000 100000",
+      "peak_memory_bytes":  406380544,
+      "post_load_memory_current_bytes":  405540864,
+      "memory_events":  "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "cpu_usage_delta_usec":  87922373,
+      "cpu_throttled_periods_delta":  8762,
+      "cpu_periods_delta":  9027,
+      "oom_killed":  false,
+      "automatic_restarts":  0,
+      "errors":  [
+
+                 ],
+      "container_stopped":  true,
+      "acceptance":  {
+                         "valid_uninterrupted_duration":  true,
+                         "health_p95_le_1000_ms":  false,
+                         "health_max_le_3000_ms":  false,
+                         "ready_p95_le_2000_ms":  false,
+                         "ready_max_le_5000_ms":  false,
+                         "zero_health_ready_timeouts":  false,
+                         "peak_below_400_mib":  true,
+                         "zero_oom_and_restarts":  true,
+                         "bounded_outstanding":  true,
+                         "request_count_reconciled":  true,
+                         "no_measurement_invalidating_pause":  true
+                     },
+      "comparison_to_valid_c4b":  {
+                                      "previous_traffic_wall_s":  901.390000000014,
+                                      "previous_completed":  950,
+                                      "previous_skipped":  93,
+                                      "previous_health_p95_ms":  1280.9999999881256,
+                                      "previous_health_max_ms":  16187.000000005355,
+                                      "previous_ready_p95_ms":  3390.00000001397,
+                                      "previous_ready_max_ms":  18030.999999988126,
+                                      "previous_health_timeouts":  0,
+                                      "previous_ready_timeouts":  1,
+                                      "previous_peak_memory_bytes":  407916544,
+                                      "previous_cpu_throttled_periods_delta":  5035
+                                  },
+      "overload_note":  "77 inference HTTP 503 responses and bounded client skips observed; curl discarded response bodies, so this run alone does not verify every 503 error payload. Health and readiness also returned 503 under load.",
+      "decision":  "NO-GO for 7C-D: valid duration/resource/accounting/pause checks, but health and readiness latency thresholds and zero-timeout criterion failed; readiness returned 503 on 57 of 166 completed requests.",
+      "hosted_verification":  false
+  },
+  "phase7c_h": {
+      "status":  "local_three_minute_cpu_comparison_complete",
+      "image_tag":  "queueless-cloud:phase7c-c6b1",
+      "image_id":  "sha256:8c7271483044753057e2526f1c197d7fc670195672d51ef53a4d699df1f8de29",
+      "method":  "Same corrected five-second fixed-cadence workload, 180-second target, eight max outstanding, 20-second request deadline, one worker, 512000000-byte memory, zero swap and unchanged security; only CPU varied. HTTP 503 bodies retained in ignored raw receipts and only error-code aggregates tracked. P95 uses linear interpolation over all completed endpoint requests.",
+      "focused_harness_tests":  "6 passed",
+      "profiles":  [
+                       {
+                           "cpu":  0.25,
+                           "raw_receipt":  "artifacts/cloud/phase7c_h_cpu025.json (ignored)",
+                           "image_tag":  "queueless-cloud:phase7c-c6b1",
+                           "image_id":  "sha256:8c7271483044753057e2526f1c197d7fc670195672d51ef53a4d699df1f8de29",
+                           "duration_target_s":  180,
+                           "scheduled_duration_s":  180.01600000000326,
+                           "traffic_wall_s":  181.25,
+                           "startup_ready_s":  33.296999999991385,
+                           "scheduled":  219,
+                           "started":  198,
+                           "completed":  198,
+                           "skipped":  21,
+                           "accounting":  {
+                                              "scheduled":  219,
+                                              "skipped":  21,
+                                              "completed":  198,
+                                              "outstanding":  0
+                                          },
+                           "skip_reasons":  {
+                                                "client_capacity":  21
+                                            },
+                           "response_counts_by_kind":  {
+                                                           "frontend":  {
+                                                                            "counts":  {
+                                                                                           "200":  37
+                                                                                       },
+                                                                            "latency":  {
+                                                                                            "n":  37,
+                                                                                            "median_ms":  735,
+                                                                                            "p95_ms":  1510.2,
+                                                                                            "max_ms":  2532
+                                                                                        }
+                                                                        },
+                                                           "health":  {
+                                                                          "counts":  {
+                                                                                         "200":  37
+                                                                                     },
+                                                                          "latency":  {
+                                                                                          "n":  37,
+                                                                                          "median_ms":  141,
+                                                                                          "p95_ms":  344,
+                                                                                          "max_ms":  625
+                                                                                      }
+                                                                      },
+                                                           "ready":  {
+                                                                         "counts":  {
+                                                                                        "200":  37
+                                                                                    },
+                                                                         "latency":  {
+                                                                                         "n":  37,
+                                                                                         "median_ms":  125,
+                                                                                         "p95_ms":  329,
+                                                                                         "max_ms":  625
+                                                                                     }
+                                                                     },
+                                                           "single":  {
+                                                                          "counts":  {
+                                                                                         "200":  35,
+                                                                                         "503":  2
+                                                                                     },
+                                                                          "latency":  {
+                                                                                          "n":  37,
+                                                                                          "median_ms":  1641,
+                                                                                          "p95_ms":  3035,
+                                                                                          "max_ms":  5719
+                                                                                      }
+                                                                      },
+                                                           "batch16":  {
+                                                                           "counts":  {
+                                                                                          "200":  34,
+                                                                                          "503":  1,
+                                                                                          "429":  1
+                                                                                      },
+                                                                           "latency":  {
+                                                                                           "n":  36,
+                                                                                           "median_ms":  1641,
+                                                                                           "p95_ms":  3019.2,
+                                                                                           "max_ms":  5938
+                                                                                       }
+                                                                       },
+                                                           "burst":  {
+                                                                         "counts":  {
+                                                                                        "503":  8,
+                                                                                        "200":  4
+                                                                                    },
+                                                                         "latency":  {
+                                                                                         "n":  12,
+                                                                                         "median_ms":  1047,
+                                                                                         "p95_ms":  2835.2,
+                                                                                         "max_ms":  2844
+                                                                                     }
+                                                                     },
+                                                           "slow_client":  {
+                                                                               "counts":  {
+                                                                                              "HTTP/1.1 408 Request Timeout":  1
+                                                                                          },
+                                                                               "latency":  {
+                                                                                               "n":  1,
+                                                                                               "median_ms":  12032,
+                                                                                               "p95_ms":  12032,
+                                                                                               "max_ms":  12032
+                                                                                           }
+                                                                           },
+                                                           "cancel_client":  {
+                                                                                 "counts":  {
+                                                                                                "sent_and_closed":  1
+                                                                                            },
+                                                                                 "latency":  {
+                                                                                                 "n":  1,
+                                                                                                 "median_ms":  16,
+                                                                                                 "p95_ms":  16,
+                                                                                                 "max_ms":  16
+                                                                                             }
+                                                                             }
+                                                       },
+                           "inference_success_latency":  {
+                                                             "n":  73,
+                                                             "median_ms":  1641,
+                                                             "p95_ms":  3032,
+                                                             "max_ms":  5938
+                                                         },
+                           "inference_rejection_latency":  {
+                                                               "n":  12,
+                                                               "median_ms":  1031.5,
+                                                               "p95_ms":  1480.3,
+                                                               "max_ms":  1532
+                                                           },
+                           "timeout_count":  0,
+                           "timeout_kinds":  [
+
+                                             ],
+                           "captured_http_503_count":  11,
+                           "http_503_body_codes":  {
+                                                       "http_error":  11
+                                                   },
+                           "all_503_bodies_controlled_json":  true,
+                           "client_heartbeat_count":  179,
+                           "container_heartbeat_count":  24,
+                           "max_client_heartbeat_gap_s":  1.047,
+                           "invalid_interval_flags":  {
+                                                          "client_pause":  false,
+                                                          "docker_pause":  false,
+                                                          "cgroup_wall_gap":  false
+                                                      },
+                           "effective_cgroup":  {
+                                                    "memory_max_bytes":  512000000,
+                                                    "swap_max_bytes":  0,
+                                                    "cpu_max":  "25000 100000"
+                                                },
+                           "peak_memory_bytes":  405348352,
+                           "post_load_memory_current_bytes":  404865024,
+                           "memory_events":  "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+                           "cpu_usage_delta_usec":  25151189,
+                           "cpu_throttled_periods_delta":  962,
+                           "cpu_periods_delta":  1517,
+                           "oom_killed":  false,
+                           "automatic_restarts":  0,
+                           "errors":  [
+
+                                      ],
+                           "container_stopped":  true,
+                           "three_minute_responsiveness_pass":  true
+                       },
+                       {
+                           "cpu":  0.5,
+                           "raw_receipt":  "artifacts/cloud/phase7c_h_cpu050.json (ignored)",
+                           "image_tag":  "queueless-cloud:phase7c-c6b1",
+                           "image_id":  "sha256:8c7271483044753057e2526f1c197d7fc670195672d51ef53a4d699df1f8de29",
+                           "duration_target_s":  180,
+                           "scheduled_duration_s":  180.0,
+                           "traffic_wall_s":  180.25,
+                           "startup_ready_s":  6.75,
+                           "scheduled":  219,
+                           "started":  199,
+                           "completed":  199,
+                           "skipped":  20,
+                           "accounting":  {
+                                              "scheduled":  219,
+                                              "skipped":  20,
+                                              "completed":  199,
+                                              "outstanding":  0
+                                          },
+                           "skip_reasons":  {
+                                                "client_capacity":  20
+                                            },
+                           "response_counts_by_kind":  {
+                                                           "frontend":  {
+                                                                            "counts":  {
+                                                                                           "200":  37
+                                                                                       },
+                                                                            "latency":  {
+                                                                                            "n":  37,
+                                                                                            "median_ms":  157,
+                                                                                            "p95_ms":  353.4,
+                                                                                            "max_ms":  454
+                                                                                        }
+                                                                        },
+                                                           "health":  {
+                                                                          "counts":  {
+                                                                                         "200":  37
+                                                                                     },
+                                                                          "latency":  {
+                                                                                          "n":  37,
+                                                                                          "median_ms":  32,
+                                                                                          "p95_ms":  94,
+                                                                                          "max_ms":  125
+                                                                                      }
+                                                                      },
+                                                           "ready":  {
+                                                                         "counts":  {
+                                                                                        "200":  37
+                                                                                    },
+                                                                         "latency":  {
+                                                                                         "n":  37,
+                                                                                         "median_ms":  32,
+                                                                                         "p95_ms":  69.2,
+                                                                                         "max_ms":  125
+                                                                                     }
+                                                                     },
+                                                           "single":  {
+                                                                          "counts":  {
+                                                                                         "503":  2,
+                                                                                         "200":  35
+                                                                                     },
+                                                                          "latency":  {
+                                                                                          "n":  37,
+                                                                                          "median_ms":  204,
+                                                                                          "p95_ms":  391,
+                                                                                          "max_ms":  579
+                                                                                      }
+                                                                      },
+                                                           "batch16":  {
+                                                                           "counts":  {
+                                                                                          "200":  35,
+                                                                                          "429":  1,
+                                                                                          "503":  1
+                                                                                      },
+                                                                           "latency":  {
+                                                                                           "n":  37,
+                                                                                           "median_ms":  250,
+                                                                                           "p95_ms":  425.4,
+                                                                                           "max_ms":  891
+                                                                                       }
+                                                                       },
+                                                           "burst":  {
+                                                                         "counts":  {
+                                                                                        "200":  3,
+                                                                                        "503":  6,
+                                                                                        "429":  3
+                                                                                    },
+                                                                         "latency":  {
+                                                                                         "n":  12,
+                                                                                         "median_ms":  219,
+                                                                                         "p95_ms":  643.9,
+                                                                                         "max_ms":  953
+                                                                                     }
+                                                                     },
+                                                           "slow_client":  {
+                                                                               "counts":  {
+                                                                                              "HTTP/1.1 408 Request Timeout":  1
+                                                                                          },
+                                                                               "latency":  {
+                                                                                               "n":  1,
+                                                                                               "median_ms":  12016,
+                                                                                               "p95_ms":  12016,
+                                                                                               "max_ms":  12016
+                                                                                           }
+                                                                           },
+                                                           "cancel_client":  {
+                                                                                 "counts":  {
+                                                                                                "sent_and_closed":  1
+                                                                                            },
+                                                                                 "latency":  {
+                                                                                                 "n":  1,
+                                                                                                 "median_ms":  16,
+                                                                                                 "p95_ms":  16,
+                                                                                                 "max_ms":  16
+                                                                                             }
+                                                                             }
+                                                       },
+                           "inference_success_latency":  {
+                                                             "n":  73,
+                                                             "median_ms":  250,
+                                                             "p95_ms":  459.8,
+                                                             "max_ms":  953
+                                                         },
+                           "inference_rejection_latency":  {
+                                                               "n":  13,
+                                                               "median_ms":  172,
+                                                               "p95_ms":  316,
+                                                               "max_ms":  391
+                                                           },
+                           "timeout_count":  0,
+                           "timeout_kinds":  [
+
+                                             ],
+                           "captured_http_503_count":  9,
+                           "http_503_body_codes":  {
+                                                       "http_error":  9
+                                                   },
+                           "all_503_bodies_controlled_json":  true,
+                           "client_heartbeat_count":  178,
+                           "container_heartbeat_count":  33,
+                           "max_client_heartbeat_gap_s":  1.016,
+                           "invalid_interval_flags":  {
+                                                          "client_pause":  false,
+                                                          "docker_pause":  false,
+                                                          "cgroup_wall_gap":  false
+                                                      },
+                           "effective_cgroup":  {
+                                                    "memory_max_bytes":  512000000,
+                                                    "swap_max_bytes":  0,
+                                                    "cpu_max":  "50000 100000"
+                                                },
+                           "peak_memory_bytes":  155852800,
+                           "post_load_memory_current_bytes":  153022464,
+                           "memory_events":  "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+                           "cpu_usage_delta_usec":  11033835,
+                           "cpu_throttled_periods_delta":  159,
+                           "cpu_periods_delta":  1038,
+                           "oom_killed":  false,
+                           "automatic_restarts":  0,
+                           "errors":  [
+
+                                      ],
+                           "container_stopped":  true,
+                           "three_minute_responsiveness_pass":  true
+                       },
+                       {
+                           "cpu":  1.0,
+                           "raw_receipt":  "artifacts/cloud/phase7c_h_cpu100.json (ignored)",
+                           "image_tag":  "queueless-cloud:phase7c-c6b1",
+                           "image_id":  "sha256:8c7271483044753057e2526f1c197d7fc670195672d51ef53a4d699df1f8de29",
+                           "duration_target_s":  180,
+                           "scheduled_duration_s":  180.01500000001397,
+                           "traffic_wall_s":  180.31200000000536,
+                           "startup_ready_s":  4.48499999998603,
+                           "scheduled":  219,
+                           "started":  199,
+                           "completed":  199,
+                           "skipped":  20,
+                           "accounting":  {
+                                              "scheduled":  219,
+                                              "skipped":  20,
+                                              "completed":  199,
+                                              "outstanding":  0
+                                          },
+                           "skip_reasons":  {
+                                                "client_capacity":  20
+                                            },
+                           "response_counts_by_kind":  {
+                                                           "frontend":  {
+                                                                            "counts":  {
+                                                                                           "200":  37
+                                                                                       },
+                                                                            "latency":  {
+                                                                                            "n":  37,
+                                                                                            "median_ms":  109,
+                                                                                            "p95_ms":  156,
+                                                                                            "max_ms":  156
+                                                                                        }
+                                                                        },
+                                                           "health":  {
+                                                                          "counts":  {
+                                                                                         "200":  37
+                                                                                     },
+                                                                          "latency":  {
+                                                                                          "n":  37,
+                                                                                          "median_ms":  31,
+                                                                                          "p95_ms":  66,
+                                                                                          "max_ms":  110
+                                                                                      }
+                                                                      },
+                                                           "ready":  {
+                                                                         "counts":  {
+                                                                                        "200":  37
+                                                                                    },
+                                                                         "latency":  {
+                                                                                         "n":  37,
+                                                                                         "median_ms":  31,
+                                                                                         "p95_ms":  63,
+                                                                                         "max_ms":  78
+                                                                                     }
+                                                                     },
+                                                           "single":  {
+                                                                          "counts":  {
+                                                                                         "503":  1,
+                                                                                         "200":  35,
+                                                                                         "429":  1
+                                                                                     },
+                                                                          "latency":  {
+                                                                                          "n":  37,
+                                                                                          "median_ms":  140,
+                                                                                          "p95_ms":  206.2,
+                                                                                          "max_ms":  297
+                                                                                      }
+                                                                      },
+                                                           "batch16":  {
+                                                                           "counts":  {
+                                                                                          "200":  36,
+                                                                                          "429":  1
+                                                                                      },
+                                                                           "latency":  {
+                                                                                           "n":  37,
+                                                                                           "median_ms":  140,
+                                                                                           "p95_ms":  234.6,
+                                                                                           "max_ms":  454
+                                                                                       }
+                                                                       },
+                                                           "burst":  {
+                                                                         "counts":  {
+                                                                                        "503":  7,
+                                                                                        "200":  3,
+                                                                                        "429":  2
+                                                                                    },
+                                                                         "latency":  {
+                                                                                         "n":  12,
+                                                                                         "median_ms":  140,
+                                                                                         "p95_ms":  295.4,
+                                                                                         "max_ms":  407
+                                                                                     }
+                                                                     },
+                                                           "slow_client":  {
+                                                                               "counts":  {
+                                                                                              "HTTP/1.1 408 Request Timeout":  1
+                                                                                          },
+                                                                               "latency":  {
+                                                                                               "n":  1,
+                                                                                               "median_ms":  12015,
+                                                                                               "p95_ms":  12015,
+                                                                                               "max_ms":  12015
+                                                                                           }
+                                                                           },
+                                                           "cancel_client":  {
+                                                                                 "counts":  {
+                                                                                                "sent_and_closed":  1
+                                                                                            },
+                                                                                 "latency":  {
+                                                                                                 "n":  1,
+                                                                                                 "median_ms":  15,
+                                                                                                 "p95_ms":  15,
+                                                                                                 "max_ms":  15
+                                                                                             }
+                                                                             }
+                                                       },
+                           "inference_success_latency":  {
+                                                             "n":  74,
+                                                             "median_ms":  140,
+                                                             "p95_ms":  246.3,
+                                                             "max_ms":  454
+                                                         },
+                           "inference_rejection_latency":  {
+                                                               "n":  12,
+                                                               "median_ms":  94,
+                                                               "p95_ms":  179.2,
+                                                               "max_ms":  188
+                                                           },
+                           "timeout_count":  0,
+                           "timeout_kinds":  [
+
+                                             ],
+                           "captured_http_503_count":  8,
+                           "http_503_body_codes":  {
+                                                       "http_error":  8
+                                                   },
+                           "all_503_bodies_controlled_json":  true,
+                           "client_heartbeat_count":  178,
+                           "container_heartbeat_count":  34,
+                           "max_client_heartbeat_gap_s":  1.016,
+                           "invalid_interval_flags":  {
+                                                          "client_pause":  false,
+                                                          "docker_pause":  false,
+                                                          "cgroup_wall_gap":  false
+                                                      },
+                           "effective_cgroup":  {
+                                                    "memory_max_bytes":  512000000,
+                                                    "swap_max_bytes":  0,
+                                                    "cpu_max":  "100000 100000"
+                                                },
+                           "peak_memory_bytes":  407441408,
+                           "post_load_memory_current_bytes":  404717568,
+                           "memory_events":  "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+                           "cpu_usage_delta_usec":  10981563,
+                           "cpu_throttled_periods_delta":  16,
+                           "cpu_periods_delta":  989,
+                           "oom_killed":  false,
+                           "automatic_restarts":  0,
+                           "errors":  [
+
+                                      ],
+                           "container_stopped":  true,
+                           "three_minute_responsiveness_pass":  true
+                       }
+                   ],
+      "lowest_tested_cpu_meeting_three_minute_targets":  0.25,
+      "previous_0_1_cpu_result":  "Valid 909.359-second C6B2 run failed: health P95/max 4840/18109 ms, readiness P95/max 4715/18109 ms, five health/readiness timeouts, 57 readiness HTTP 503.",
+      "provider_findings":  [
+                                {
+                                    "provider":  "Render Free",
+                                    "verified_cpu":  0.1,
+                                    "verified_memory_mb":  512,
+                                    "source":  "https://render.com/docs/compute-plans",
+                                    "conclusion":  "0.1 CPU failed local sustained acceptance"
+                                },
+                                {
+                                    "provider":  "Render paid 0.5c-512mb",
+                                    "verified_cpu":  0.5,
+                                    "verified_memory_mb":  512,
+                                    "verified_price_usd_per_month":  7,
+                                    "source":  "https://render.com/pricing",
+                                    "conclusion":  "meets local three-minute targets but violates strict zero-budget requirement"
+                                },
+                                {
+                                    "provider":  "Koyeb Free",
+                                    "verified_cpu":  0.1,
+                                    "verified_memory_mb":  512,
+                                    "source":  "https://www.koyeb.com/docs/reference/instances",
+                                    "conclusion":  "same CPU class as failed local sustained test"
+                                },
+                                {
+                                    "provider":  "Hugging Face Docker Spaces",
+                                    "source":  "https://huggingface.co/docs/hub/en/spaces-overview",
+                                    "conclusion":  "CPU Basic has no hourly hardware cost, but creating a Docker Space requires a paid plan"
+                                },
+                                {
+                                    "provider":  "Google Cloud Run",
+                                    "source":  "https://cloud.google.com/run/pricing",
+                                    "conclusion":  "Free allowance exists, but billing account and possible overage mean strict zero spend is not established"
+                                }
+                            ],
+      "recommendation":  "No verified strict-zero-budget full-stack host among reviewed options provides the locally passing 0.25 CPU or higher. Keep full-stack demo local; a free static-only portfolio page is a separate reduced-functionality option requiring approval. No public deployment.",
+      "limitation":  "Three-minute local profiles do not prove 15-minute sustained or hosted performance. Memory peaks vary substantially across runs; all were below 400 MiB but headroom is small in two runs. Provider CPU allocation and billed usage must not be inferred from local Docker limits.",
+      "decision":  "NO-GO for Render Free public full-stack deployment; no Phase 7D authorization implied."
+  }
+}

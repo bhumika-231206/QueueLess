@@ -1,5 +1,26 @@
 # QueueLess frontend (Phases 5A–5D)
 
+## Static portfolio preparation (Phase 8C1)
+
+From `frontend/`, run `npm.cmd run build:portfolio` after copying the exact
+approved `../publication/portfolio_predictions_v1.json` into ignored
+`../artifacts/portfolio/phase8b1/portfolio_predictions_v1.json`. The build
+verifies its fixed SHA-256 and writes into ignored
+`../artifacts/portfolio/site/`. The static site uses `/QueueLess/`
+as its GitHub Pages project base; set `QUEUELESS_PAGES_BASE` to a different
+`/<repository>/` only if the published repository name changes. The separate
+`portfolio/index.html` uses a hash router, so direct navigation and refresh
+work without a server rewrite. `npm.cmd run test:e2e:portfolio` previews the
+staged build locally and runs five Chromium workflows.
+
+The portfolio uses seven precomputed fictional arrival states. It never calls
+FastAPI, performs live inference, offers operator access, or accepts new
+measurements. The full-stack `npm.cmd run build` remains separate and does not
+contain the private fixture. Project, research and Docker links target the
+owner-confirmed repository URL and `main` documentation paths; that repository
+is still private. Preparation of the exact fixture is authorized, but no Git
+staging, commit, Pages deployment or public publication is authorized yet.
+
 Run these commands in `frontend/` using the installed Node.js 26 LTS and
 `npm.cmd` on Windows PowerShell. The existing npm configuration defaults to
 offline; `--offline=false` is needed when installing from the registry.

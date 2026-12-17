@@ -1,0 +1,79 @@
+{
+  "phase": "8C2",
+  "publication_head": "d0d45fe77e497b964f1c8de91513b8569c90ff91",
+  "inventory": {
+    "modified": 16,
+    "untracked": 55,
+    "deleted": 0,
+    "staged": 0,
+    "include": 42,
+    "exclude": 15,
+    "owner_review": 14,
+    "manifest": "docs/PUBLICATION_FILE_MANIFEST.md"
+  },
+  "fixture_sha256": "054a9a89366ebdedeb24ef5f9869e2884baf1d2205ea3648054fa6d90c120135",
+  "third_party_notice_sha256": "0f5283ea420986f07b38b369c48065ec06881cf05feb9e3d6d0e637e11ec53fe",
+  "licensing": {
+    "bundled_package_rows_checked": 29,
+    "bundle_license_metadata_or_text_failures": 0,
+    "named_build_tool_notices": 5,
+    "upstream_third_party_personal_mail_patterns": 15,
+    "owner_notice_approval_pending": true
+  },
+  "workflows": {
+    "reviewed": 3,
+    "action_uses": 11,
+    "nonimmutable_action_pins": 0,
+    "pull_request_target": false,
+    "pages_manual_only": true,
+    "pages_owner_variable_required": true,
+    "pages_tracked_input_gate_currently_rejects_untracked_files": true,
+    "pages_fixture_hash_gate": true,
+    "pages_notice_hash_gate": true,
+    "pages_bash_blocks_syntax_passed": 3,
+    "pages_bash_blocks_total": 3,
+    "trusted_self_hosted_workflow_has_protected_environment": false,
+    "actionlint_executed": false,
+    "github_hosted_executed": false
+  },
+  "scientific_integrity": {
+    "serving_files_matched": 8,
+    "serving_files_missing_or_mismatched": 0,
+    "phase3d_protocol_sha256": "8486aced37f4eb2ce18497f32871e29f3b8b0b8951d4493b1a1e1c5ae1547ff9",
+    "phase3_evidence_and_revision_map_unchanged_from_head": 5,
+    "revision_map_unique_pairs": 17,
+    "distinct_tracked_revision_references": 15,
+    "unmapped_tracked_revision_references": 0,
+    "phase7c_evidence_sha256": "404c41a0da1bb25391a7170b43bb74cef92acf2db471107872cc04c3a827e0b0",
+    "protected_outcomes_inspected": false
+  },
+  "security_scan": {
+    "changed_text_paths_scanned": 71,
+    "candidate_private_path_hits": 0,
+    "candidate_owner_personal_email_hits": 0,
+    "candidate_high_confidence_secret_hits": 0,
+    "built_asset_api_paths": 0,
+    "built_asset_operator_token_or_storage_markers": 0,
+    "built_asset_external_font_urls": 0,
+    "built_asset_source_maps": 0,
+    "tracked_sensitive_generated_files": 0
+  },
+  "publication_checks": {
+    "manifest_status_paths": 71,
+    "manifest_missing_or_extra_paths": 0,
+    "selective_add_command_paths": 42,
+    "include_paths_missing_from_commands": 0,
+    "readme_local_links_checked": 39,
+    "readme_missing_local_links": 0,
+    "git_diff_check": "passed; CRLF conversion warnings on README.md and docs/PROGRESS.md",
+    "changed_text_trailing_whitespace_lines": 0
+  },
+  "screenshots": {
+    "existing_full_stack_reviewed": 6,
+    "new_static_reviewed": 6,
+    "new_static_still_ignored": true,
+    "new_static_staged": false
+  },
+  "publication_staging_go": false,
+  "reason": "Mixed frontend config staging, fixture source provenance choice, trusted self-hosted workflow and owner notice/screenshot decisions remain open."
+}

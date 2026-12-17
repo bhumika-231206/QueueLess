@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@source "./portfolio";
+@source "./features/research";
+@source "./components";
 
 @theme {
 	--color-emerald-brand: #059669;

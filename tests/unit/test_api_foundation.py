@@ -1,14 +1,16 @@
 """Phase 4A transport behavior without model or database integrations."""
 
+import time
 from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from queueless.api.app import create_app
+from queueless.api.app import _database_current, _database_signature, create_app
 from queueless.api.contracts import PredictionRequest
 from queueless.api.settings import Settings
+from queueless.storage.sqlite import SQLiteOperationalRepository
 
 
 def _prediction(**changes):
@@ -32,6 +34,56 @@ def test_factory_health_readiness_and_openapi():
         assert "/api/v1/health" in schema["paths"]
         assert "/api/v1/predictions/current" in schema["paths"]
         assert client.get("/docs").status_code == 200
+
+
+def test_readiness_cache_expires_and_detects_database_changes(tmp_path):
+    database = tmp_path / "ready.sqlite3"
+    repository = SQLiteOperationalRepository(database)
+    repository.initialize()
+    with TestClient(
+        create_app(Settings(database_path=database, load_models=False))
+    ) as client:
+        app = client.app
+        assert _database_current(app)
+        app.state.database_checked_at = time.monotonic() - 4
+        assert not _database_current(app)
+        app.state.database_checked_at = time.monotonic()
+        database.write_bytes(b"corrupt")
+        assert _database_signature(database) != app.state.database_signature
+        assert not _database_current(app)
+        response = client.get("/api/v1/ready")
+        assert response.status_code == 503
+        assert response.json()["details"]["database_available"] is False
+
+
+def test_readiness_recovers_after_database_creation(tmp_path):
+    database = tmp_path / "late.sqlite3"
+    with TestClient(
+        create_app(Settings(database_path=database, load_models=False))
+    ) as client:
+        assert client.app.state.database_available is False
+        SQLiteOperationalRepository(database).initialize()
+        response = client.get("/api/v1/ready")
+        assert response.status_code == 503  # Models are intentionally unavailable.
+        assert response.json()["details"]["database_available"] is True
+
+
+def test_periodic_readiness_probe_detects_database_failure(tmp_path, monkeypatch):
+    database = tmp_path / "failure.sqlite3"
+    SQLiteOperationalRepository(database).initialize()
+    with TestClient(
+        create_app(Settings(database_path=database, load_models=False))
+    ) as client:
+        assert client.app.state.database_available is True
+        monkeypatch.setattr(SQLiteOperationalRepository, "is_ready", lambda self: False)
+        deadline = time.monotonic() + 3
+        while time.monotonic() < deadline:
+            response = client.get("/api/v1/ready")
+            if response.json()["details"]["database_available"] is False:
+                break
+            time.sleep(0.05)
+        else:
+            pytest.fail("periodic database failure was not detected")
 
 
 @pytest.mark.parametrize(

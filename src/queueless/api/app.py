@@ -1,11 +1,13 @@
 """Phase 4A FastAPI application factory and transport concerns."""
 
+import asyncio
 import json
 import logging
 import time
 from collections.abc import Callable
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from hmac import compare_digest
+from pathlib import Path
 from threading import Lock
 from uuid import UUID, uuid4
 
@@ -58,6 +60,42 @@ LIMITATIONS = [
     "Abandonment is not modeled as a competing event.",
     "Independently trained point and probability models can disagree; a feasibility guard withholds incompatible probabilities but does not establish accuracy.",
 ]
+
+DATABASE_PROBE_SECONDS = 1.0
+DATABASE_MAX_AGE_SECONDS = 3.0
+
+
+def _database_signature(path: Path) -> tuple[int, int, int, int] | None:
+    """Detect replacement or mutation between bounded database probes."""
+    try:
+        if not path.is_file():
+            return None
+        stat = path.stat()
+    except OSError:
+        return None
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns
+
+
+def _database_current(app: FastAPI) -> bool:
+    checked_at = app.state.database_checked_at
+    return bool(
+        app.state.database_available
+        and 0 <= time.monotonic() - checked_at <= DATABASE_MAX_AGE_SECONDS
+        and app.state.database_signature
+        == _database_signature(app.state.repository.path)
+    )
+
+
+async def _refresh_database(app: FastAPI) -> None:
+    try:
+        available = await asyncio.to_thread(app.state.repository.is_ready)
+    except Exception:
+        logger.error(json.dumps({"event": "database_probe_failed"}))
+        available = False
+    signature = _database_signature(app.state.repository.path) if available else None
+    app.state.database_available = available and signature is not None
+    app.state.database_signature = signature
+    app.state.database_checked_at = time.monotonic()
 
 
 def _request_id(supplied: str) -> str:
@@ -126,6 +164,7 @@ def create_app(
     settings: Settings | None = None,
     *,
     model_loader: Callable[[], FrozenModels] = load_frozen_models,
+    manage_rate_limits: bool = True,
 ) -> FastAPI:
     """Create an isolated app; load frozen models once during lifespan startup."""
     settings = settings or Settings.from_env()
@@ -140,7 +179,9 @@ def create_app(
     async def lifespan(app: FastAPI):
         app.state.model_available = False
         app.state.repository = SQLiteOperationalRepository(settings.database_path)
-        app.state.database_available = app.state.repository.is_ready()
+        app.state.database_available = False
+        app.state.database_signature = None
+        app.state.database_checked_at = 0.0
         app.state.prediction_service = None
         if settings.load_models:
             try:
@@ -148,10 +189,23 @@ def create_app(
                 app.state.model_available = True
             except (ArtifactUnavailableError, OSError, ValueError, TypeError):
                 logger.error(json.dumps({"event": "model_startup_failed"}))
-        yield
-        app.state.prediction_service = None
-        app.state.model_available = False
-        app.state.database_available = False
+        await _refresh_database(app)
+
+        async def monitor_database() -> None:
+            while True:
+                await asyncio.sleep(DATABASE_PROBE_SECONDS)
+                await _refresh_database(app)
+
+        monitor = asyncio.create_task(monitor_database())
+        try:
+            yield
+        finally:
+            monitor.cancel()
+            with suppress(asyncio.CancelledError):
+                await monitor
+            app.state.prediction_service = None
+            app.state.model_available = False
+            app.state.database_available = False
 
     app = FastAPI(
         title="QueueLess API",
@@ -181,7 +235,7 @@ def create_app(
             path = request.url.path
             client = request.client.host if request.client else "unknown"
             limited = False
-            if path not in {"/api/v1/health", "/api/v1/ready"}:
+            if manage_rate_limits and path not in {"/api/v1/health", "/api/v1/ready"}:
                 now = time.monotonic()
                 with rate_lock:
                     window, count = rate_windows.get(client, (now, 0))
@@ -280,17 +334,20 @@ def create_app(
     router = APIRouter(prefix="/api/v1")
 
     @router.get("/health", response_model=HealthResponse)
-    def health() -> HealthResponse:
+    async def health() -> HealthResponse:
         return HealthResponse()
 
     @router.get(
         "/ready", response_model=ReadinessResponse, responses={503: {"model": ApiError}}
     )
-    def ready(request: Request):
-        request.app.state.database_available = request.app.state.repository.is_ready()
-        if not (
-            request.app.state.model_available and request.app.state.database_available
-        ):
+    async def ready(request: Request):
+        database_available = _database_current(request.app)
+        if not database_available and not request.app.state.database_available:
+            # A database created after startup can become ready without a restart.
+            if _database_signature(request.app.state.repository.path) is not None:
+                await _refresh_database(request.app)
+                database_available = _database_current(request.app)
+        if not (request.app.state.model_available and database_available):
             return _error(
                 request,
                 503,
@@ -298,7 +355,7 @@ def create_app(
                 "Required integrations unavailable",
                 {
                     "model_available": request.app.state.model_available,
-                    "database_available": request.app.state.database_available,
+                    "database_available": database_available,
                 },
             )
         return ReadinessResponse(

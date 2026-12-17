@@ -10,10 +10,12 @@
 	"scripts": {
 		"dev": "vite",
 		"typecheck": "tsc --noEmit",
-		"lint": "biome lint src tests vite.config.ts vitest.config.ts playwright.config.ts",
+		"lint": "biome lint src tests vite.config.ts vitest.config.ts playwright.config.ts playwright.portfolio.config.ts portfolio-fixture-identity.ts",
 		"test": "vitest run",
 		"test:e2e": "playwright test",
-		"build": "tsc --noEmit && vite build"
+		"build": "tsc --noEmit && vite build",
+		"build:portfolio": "tsc --noEmit && vite build --mode portfolio",
+		"test:e2e:portfolio": "playwright test --config playwright.portfolio.config.ts"
 	},
 	"dependencies": {
 		"@tanstack/react-query": "^5.108.7",

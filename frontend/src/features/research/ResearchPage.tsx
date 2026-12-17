@@ -37,7 +37,11 @@ function SectionHeading({
 	);
 }
 
-export function ResearchPage() {
+export function ResearchPage({
+	staticPortfolio = false,
+}: {
+	staticPortfolio?: boolean;
+}) {
 	return (
 		<>
 			<section className="relative overflow-hidden bg-slate-ink text-white">
@@ -69,13 +73,25 @@ export function ResearchPage() {
 						synthetic queues. It does not establish accuracy for a real
 						cafeteria, a live queue, or a future arrival.
 					</p>
-					<a
-						href="#results"
+					<button
+						type="button"
+						onClick={() => {
+							const results = document.getElementById("results");
+							if (!results) return;
+							results.scrollIntoView({
+								behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+									.matches
+									? "auto"
+									: "smooth",
+								block: "start",
+							});
+							results.focus({ preventScroll: true });
+						}}
 						className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-slate-ink hover:bg-teal-50"
 					>
 						Explore measured results{" "}
 						<ArrowRight className="size-4" aria-hidden="true" />
-					</a>
+					</button>
 				</div>
 			</section>
 
@@ -169,7 +185,12 @@ export function ResearchPage() {
 				</div>
 			</section>
 
-			<section id="results" className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+			<section
+				id="results"
+				tabIndex={-1}
+				aria-label="Measured research results"
+				className="mx-auto max-w-6xl px-5 py-16 sm:px-8"
+			>
 				<SectionHeading
 					eyebrow="Measured results"
 					title="The simpler baseline was strong. ML improved it in this simulator."
@@ -353,7 +374,9 @@ export function ResearchPage() {
 							"All training, validation, ID and OOD observations are simulated; no campus pilot or real-world predictive accuracy is established.",
 							"Nonempty queues show interval undercoverage. The nominal 90% figure is not an individual guarantee or a promise for new settings.",
 							"Abandonment was not simulated as a competing event; censored and unknown outcomes are not completed waiting times.",
-							"Current-arrival Y15 predictions cannot forecast future queue states or recommend a visit time. Operational snapshots are measured, not a live feed.",
+							staticPortfolio
+								? "Current-arrival Y15 predictions cannot forecast future queue states or recommend a visit time. This static portfolio contains only precomputed fictional examples."
+								: "Current-arrival Y15 predictions cannot forecast future queue states or recommend a visit time. Operational snapshots are measured, not a live feed.",
 						].map((text) => (
 							<div
 								key={text}
@@ -406,7 +429,9 @@ export function ResearchPage() {
 					to="/dashboard"
 					className="mt-8 inline-flex min-h-11 items-center gap-2 font-bold text-emerald-800 hover:text-emerald-950"
 				>
-					Explore measured locations{" "}
+					{staticPortfolio
+						? "Explore fictional scenarios"
+						: "Explore measured locations"}{" "}
 					<ArrowDownRight className="size-4" aria-hidden="true" />
 				</Link>
 			</section>
