@@ -1,5 +1,7 @@
 # QueueLess
 
+[![Clean-checkout CI](https://github.com/bhumika-231206/QueueLess/actions/workflows/ci.yml/badge.svg)](https://github.com/bhumika-231206/QueueLess/actions/workflows/ci.yml)
+
 **Know before you go.** A queue intelligence research prototype that pairs
 timestamped crowd measurements with clearly bounded current-arrival predictions.
 
@@ -8,6 +10,14 @@ learning, or a hybrid better estimate a customer's wait? It connects a
 reproducible discrete-event simulator and frozen synthetic research to a
 FastAPI service, SQLite operational snapshots, and a responsive React UI.
 It has **no live queue feed or demonstrated real-world accuracy**.
+
+## At a glance
+
+- **Research:** 97,238 synthetic observations across 700 independent simulation runs and 35 configurations; held-configuration evaluation.
+- **Result:** XGBoost achieved 0.5605 minutes MAE versus 1.0457 minutes for the historical queue-state baseline on scoreable held-configuration synthetic arrivals, using the 15-minute restricted wait target.
+- **Engineering:** FastAPI, React, SQLite, Docker and artifact-free GitHub Actions CI. Real-world performance and public full-stack hosting remain unverified.
+
+[Research results](#research-measured-only-in-simulation) · [Model card](docs/MODEL_CARD.md) · [Architecture](#architecture) · [Static screenshots](#static-portfolio-captures) · [Verified CI run](https://github.com/bhumika-231206/QueueLess/actions/runs/50117489666)
 
 ## Choose an edition
 
@@ -205,8 +215,8 @@ runs). An isolated checkout also passed **365 artifact-free backend tests**
 before trusted model provisioning. The
 [Phase 6D report](docs/PHASE6D_REPORT.md) records exact results and release
 limits; [Phase 6C evidence](docs/PHASE6C_REPORT.md) covers container behavior.
-Public artifact-free [CI](docs/CI_CD.md) is configured, but **has not run on
-GitHub**. The historical self-hosted trusted workflow is archived and cannot
+Public artifact-free [CI](docs/CI_CD.md) passed on GitHub at commit
+`c0704c0e12b693f6fee8b0533ea403058b9d44df` ([run #2](https://github.com/bhumika-231206/QueueLess/actions/runs/50117489666)). The successful run covered artifact-free backend checks, frontend typecheck/lint/format/unit/build/dependency checks, and artifact-free Docker builds. This is not verification of private model inference, real-world accuracy, or deployment. The historical self-hosted trusted workflow is archived and cannot
 execute from `.github/workflows/`; full frozen-artifact verification remains a
 separate local task with private, hash-verified inputs. Windows and Linux
 dependency locks are platform-specific; the
