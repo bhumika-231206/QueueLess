@@ -1,5 +1,11 @@
 # Phase 6B CI and clean-checkout protocol
 
+## Hosted verification update — 24 December 2026
+
+The public artifact-free workflow successfully completed on GitHub at commit `c0704c0e12b693f6fee8b0533ea403058b9d44df`: [clean-checkout CI run #2](https://github.com/bhumika-231206/QueueLess/actions/runs/50117489666).
+
+All three jobs reported success: Windows backend dependency integrity, lint/format and artifact-free tests; frontend typecheck, lint/format, unit tests, dependency checks and production build; and artifact-free Docker builds. This run did not validate private frozen artifacts, a live deployment or real-world predictive accuracy. The statements below about unexecuted hosted workflows describe earlier candidate snapshots, not the verified public commit.
+
 ## Phase 8C3 publication safety update
 
 The historical trusted self-hosted workflow is archived byte-for-byte at
@@ -120,4 +126,4 @@ covers the runtime container, not the full scientific test environment;
 therefore the public backend pytest job uses Windows. Docker builds validate
 the Linux runtime dependency set. Cross-platform browser execution is coded
 for both operating systems, but Linux Chromium execution must be measured
-before claiming browser parity. Hosted GitHub Actions have not been run yet.
+before claiming browser parity. Hosted GitHub Actions had not been run at the Phase 6B checkpoint; see the later hosted verification update above.
