@@ -17,18 +17,20 @@ It has **no live queue feed or demonstrated real-world accuracy**.
 - **Result:** XGBoost achieved 0.5605 minutes MAE versus 1.0457 minutes for the historical queue-state baseline on scoreable held-configuration synthetic arrivals, using the 15-minute restricted wait target.
 - **Engineering:** FastAPI, React, SQLite, Docker and artifact-free GitHub Actions CI. Real-world performance and public full-stack hosting remain unverified.
 
-[Research results](#research-measured-only-in-simulation) · [Model card](docs/MODEL_CARD.md) · [Architecture](#architecture) · [Static screenshots](#static-portfolio-captures) · [Verified CI run](https://github.com/bhumika-231206/QueueLess/actions/runs/50117489666)
+[Live portfolio](https://bhumika-231206.github.io/QueueLess/) · [Research results](#research-measured-only-in-simulation) · [Model card](docs/MODEL_CARD.md) · [Architecture](#architecture) · [Static screenshots](#static-portfolio-captures) · [Verified CI run](https://github.com/bhumika-231206/QueueLess/actions/runs/50117489666)
 
 ## Choose an edition
 
 | Edition | What it does | Requirements |
 | --- | --- | --- |
-| Interactive static portfolio | Explore seven **precomputed, fictional** arrival states and the frozen research; no live inference, operator access, or API calls | Node.js 26 and npm to build locally; a static web server to preview |
+| Interactive static portfolio | Explore seven **precomputed, fictional** arrival states and the frozen research; no live inference, operator access, or API calls | [Open in browser](https://bhumika-231206.github.io/QueueLess/) · Node.js 26 and npm only for local builds |
 | Full-stack local demo | Run the React UI, FastAPI, SQLite and verified frozen inference with explicitly seeded synthetic data | Docker Compose and a separately provisioned trusted serving bundle |
 
-The intended GitHub Pages address is
-`https://bhumika-231206.github.io/QueueLess/` **after a separately authorized
-deployment**. It is not deployed or verified yet. The public static edition
+**[Open the live QueueLess portfolio](https://bhumika-231206.github.io/QueueLess/).**
+The owner-approved GitHub Pages deployment passed on December 24, 2026 at commit
+`4021ce6` ([verified build and deployment run](https://github.com/bhumika-231206/QueueLess/actions/runs/51514797158)).
+The hosted landing page, seven scenario selections, probability guard and research
+navigation were checked in a browser. The public static edition
 does not distribute model binaries or research datasets. Full-stack cloud
 hosting is deferred: constrained 0.1-vCPU sustained tests failed the declared
 responsiveness criteria ([resource evidence](docs/PHASE7C_CHECKPOINT.md)).
