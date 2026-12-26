@@ -48,11 +48,27 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & .\.venv\Scripts\python.exe -m ruff format --check .
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Install isolated coverage tool
+        shell: pwsh
+        run: |
+          & .\.venv\Scripts\python.exe -m pip install --only-binary=:all: --no-deps --require-hashes -r requirements/coverage-windows-py312.lock
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Artifact-free backend tests
         shell: pwsh
         run: |
-          & .\.venv\Scripts\python.exe -m pytest -q -m 'not frozen_artifacts'
+          & .\.venv\Scripts\python.exe -m coverage run --branch --source=src/queueless -m pytest -q -m 'not frozen_artifacts'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Backend coverage report
+        shell: pwsh
+        run: |
+          $report = & .\.venv\Scripts\python.exe -m coverage report -m
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $report | Write-Output
+          '## Artifact-free backend branch coverage' >> $env:GITHUB_STEP_SUMMARY
+          '```text' >> $env:GITHUB_STEP_SUMMARY
+          $report >> $env:GITHUB_STEP_SUMMARY
+          '```' >> $env:GITHUB_STEP_SUMMARY
 
   frontend:
     name: Frontend contract, unit and build checks

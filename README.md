@@ -253,3 +253,11 @@ alone does not grant rights to distribute trained models or datasets. See the
 ## Publication research provenance
 
 The publication clone has privacy-sanitized Git history. Frozen scientific receipts retain their original revision IDs; see the [research provenance bridge](docs/RESEARCH_PROVENANCE.md) and [17-commit revision map](docs/RESEARCH_REVISION_MAP.json). Trusted model binaries and research datasets are provisioned separately.
+
+## Project walkthrough
+
+![Animated walkthrough of QueueLess synthetic scenario screens](docs/demo-walkthrough.gif)
+
+A three-frame slideshow of the previously reviewed public screenshots, not a live recording. [Quality checks and measured coverage](docs/quality-checks.md).
+
+[![CodeQL](https://github.com/bhumika-231206/QueueLess/actions/workflows/codeql.yml/badge.svg)](https://github.com/bhumika-231206/QueueLess/actions/workflows/codeql.yml) [![Documentation evidence](https://github.com/bhumika-231206/QueueLess/actions/workflows/docs-check.yml/badge.svg)](https://github.com/bhumika-231206/QueueLess/actions/workflows/docs-check.yml)
